@@ -31,9 +31,23 @@ class RetentionSafe(InstrumentedSafe):
                 for rid in self._ids.values() if rid in self._last_dominant
             }
 
+    def _create_rule(self, x, y, sigma):
+        # Let the original method add the rule without applying the budget, then remove the rule chosen by this policy.
+        limit = self.max_rules
+        self.max_rules = None
+        try:
+            super()._create_rule(x, y, sigma)
+        finally:
+            self.max_rules = limit
+        if limit is not None and self.n_rules_ > limit:
+            del self.rules[self._eviction_index()]
+
     def _eviction_index(self):
         if self.policy == "support":
-            return super()._eviction_index()
+            # Same choice as the original model: lowest support, first on ties.
+            supports = np.array([rule.support for rule in self.rules], dtype=int)
+            return int(np.argmin(supports))
+        
         residents = [self._ids[id(rule)] for rule in self.rules[:-1]]
         if not residents:
             return 0
