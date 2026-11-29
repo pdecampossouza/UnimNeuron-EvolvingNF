@@ -218,3 +218,4 @@ __marimo__/
 /results/4_rule_memory/*.csv
 /results/5_complexity/*.csv
 /results/6_retention/*.csv
+/results/6_recurring_drift/*.csv
