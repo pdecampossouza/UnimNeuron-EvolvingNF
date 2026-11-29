@@ -145,8 +145,13 @@ Original baseline files are kept unchanged for comparison.
 All project code lives in `src/`; outputs go to `results/`.
 
 The T29 rule-memory analysis reuses the T16 event logs without changing the
-classifier. See `docs/point3_rule_memory.md` for the method, preliminary
-findings, limitations, and reproduction commands.
+classifier. See `docs/point3_rule_memory.md` and `experiments/3_rule_memory.ipynb`
+for the method, preliminary findings, limitations, and reproduction commands.
+
+Recurring A–B–A and A–B–A–B–A experiments, with AAA/ABB controls and fresh-model
+comparisons, are in `experiments/recurring_drift.py`. The executed notebook is
+`experiments/6_recurring_drift.ipynb`; reproducible outputs are in
+`results/6_recurring_drift/`.
 
 Setup:
     python -m venv venv

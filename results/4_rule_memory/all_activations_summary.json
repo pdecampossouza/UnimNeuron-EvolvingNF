@@ -15,8 +15,8 @@
     ]
   },
   "versions": {
-    "python": "3.14.7",
-    "numpy": "2.5.3",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
     "river": "0.27.0"
   },
   "semantics": "all active rules, pre-update; relative activation is raw activation divided by the sample total",
@@ -25,7 +25,7 @@
       "samples": 20000,
       "exact_match_to_T16": true,
       "final_rules": 5,
-      "seconds": 1.8,
+      "seconds": 2.2,
       "phase_weight_sums": {
         "before": 0.9994997498749373,
         "drift": 1.0000000000000004,
@@ -54,7 +54,7 @@
       "samples": 20000,
       "exact_match_to_T16": true,
       "final_rules": 165,
-      "seconds": 27.6,
+      "seconds": 35.3,
       "phase_weight_sums": {
         "before": 0.9994997498749373,
         "drift": 0.9999999999999998,

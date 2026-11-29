@@ -1,0 +1,5007 @@
+{
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "generator": "src.streams.recurring_stream",
+  "concepts": {
+    "A": {
+      "x1_range": [
+        0.0,
+        0.6
+      ],
+      "threshold": 0.8
+    },
+    "B": {
+      "x1_range": [
+        0.4,
+        1.0
+      ],
+      "threshold": 1.2
+    }
+  },
+  "scenarios": [
+    "AAA",
+    "ABB",
+    "ABA",
+    "ABABA"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "phase_size": 3000,
+  "limits": {
+    "five": 5,
+    "none": null
+  },
+  "parameters": {
+    "safe_threshold": 0.07,
+    "min_firing_for_update": 0.05,
+    "tau_merge": 0.62,
+    "drift_sensitivity": 0.35
+  },
+  "scaling": "none; features already in [0,1]",
+  "protocol": "predict before updating each observation",
+  "recovery": {
+    "target": "0.9 x late F1 of previous occurrence",
+    "early": 500,
+    "window": 250,
+    "consecutive_windows": 2
+  },
+  "runs": [
+    {
+      "scenario": "AAA",
+      "seed": 0,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5658224083667376,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5043333333333333,
+          "macro_f1": 0.5903732218563049,
+          "early_f1": 0.5871991574400101,
+          "late_f1": 0.5460875208984591,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2474,
+            "update_consequent": 14932,
+            "adapt": 526,
+            "evict": 2469,
+            "class_change": 317
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49966666666666665,
+          "macro_f1": 0.5651339557624757,
+          "early_f1": 0.5463252343986289,
+          "late_f1": 0.5528616852146264,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2616,
+            "evict": 2616,
+            "update_consequent": 15000,
+            "class_change": 429,
+            "adapt": 384
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000002,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5106666666666667,
+          "macro_f1": 0.5376437608584311,
+          "early_f1": 0.4886405142815399,
+          "late_f1": 0.5282450299470887,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2696,
+            "evict": 2696,
+            "update_consequent": 15000,
+            "adapt": 304,
+            "class_change": 454
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0,
+            "dominant_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "AAA",
+      "seed": 0,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 67,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.751937657787577,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5043333333333333,
+          "macro_f1": 0.5476187681324962,
+          "early_f1": 0.3565545641729581,
+          "late_f1": 0.7877921899441793,
+          "rules_at_start": 0,
+          "rules_at_end": 51,
+          "events": {
+            "create": 51,
+            "update_consequent": 92141,
+            "adapt": 2949,
+            "class_change": 1434
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49966666666666665,
+          "macro_f1": 0.8288831606854095,
+          "early_f1": 0.816235122112771,
+          "late_f1": 0.8370083588552755,
+          "rules_at_start": 51,
+          "rules_at_end": 64,
+          "events": {
+            "adapt": 2987,
+            "update_consequent": 144881,
+            "class_change": 2091,
+            "create": 13
+          },
+          "a1_cohort": {
+            "surviving_at_start": 51,
+            "surviving_at_end": 51,
+            "relative_activation_share": 0.878267054525064,
+            "dominant_fraction": 0.9383333333333334
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5106666666666667,
+          "macro_f1": 0.8370083588552755,
+          "early_f1": 0.8198375262054507,
+          "late_f1": 0.8579721625438586,
+          "rules_at_start": 64,
+          "rules_at_end": 67,
+          "events": {
+            "adapt": 2997,
+            "update_consequent": 160574,
+            "class_change": 1928,
+            "create": 3
+          },
+          "a1_cohort": {
+            "surviving_at_start": 51,
+            "surviving_at_end": 51,
+            "relative_activation_share": 0.7923278778663438,
+            "dominant_fraction": 0.907
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "AAA",
+      "seed": 1,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.6501660933154163,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5086666666666667,
+          "macro_f1": 0.6775039319971586,
+          "early_f1": 0.72,
+          "late_f1": 0.601018675721562,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2081,
+            "update_consequent": 14392,
+            "class_change": 123,
+            "evict": 2076,
+            "adapt": 919
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5093333333333333,
+          "macro_f1": 0.633446785986576,
+          "early_f1": 0.6843178837966035,
+          "late_f1": 0.6557913631084362,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2300,
+            "evict": 2300,
+            "update_consequent": 14619,
+            "adapt": 700,
+            "class_change": 128
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000009,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.48733333333333334,
+          "macro_f1": 0.6200300881151946,
+          "early_f1": 0.5761993558230208,
+          "late_f1": 0.6146822804107822,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2374,
+            "evict": 2374,
+            "update_consequent": 14651,
+            "adapt": 626,
+            "class_change": 199
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000004,
+            "dominant_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "AAA",
+      "seed": 1,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 60,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.6525652870079306,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5086666666666667,
+          "macro_f1": 0.7043686377096965,
+          "early_f1": 0.5578128158479887,
+          "late_f1": 0.7545824683371152,
+          "rules_at_start": 0,
+          "rules_at_end": 40,
+          "events": {
+            "create": 40,
+            "update_consequent": 85946,
+            "class_change": 1174,
+            "adapt": 2960
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5093333333333333,
+          "macro_f1": 0.7022023177432014,
+          "early_f1": 0.653560821038788,
+          "late_f1": 0.6653620020671309,
+          "rules_at_start": 40,
+          "rules_at_end": 54,
+          "events": {
+            "adapt": 2986,
+            "update_consequent": 117939,
+            "class_change": 1351,
+            "create": 14
+          },
+          "a1_cohort": {
+            "surviving_at_start": 40,
+            "surviving_at_end": 40,
+            "relative_activation_share": 0.8762573650217178,
+            "dominant_fraction": 0.9416666666666667
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.48733333333333334,
+          "macro_f1": 0.5195599633302775,
+          "early_f1": 0.39546543615227614,
+          "late_f1": 0.686433875175597,
+          "rules_at_start": 54,
+          "rules_at_end": 60,
+          "events": {
+            "adapt": 2994,
+            "update_consequent": 142685,
+            "class_change": 1870,
+            "create": 6
+          },
+          "a1_cohort": {
+            "surviving_at_start": 40,
+            "surviving_at_end": 40,
+            "relative_activation_share": 0.7167849245699718,
+            "dominant_fraction": 0.897
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "AAA",
+      "seed": 2,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.50958170913635,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.45734739951113523,
+          "early_f1": 0.5285048170729058,
+          "late_f1": 0.4787121122773912,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2423,
+            "update_consequent": 14351,
+            "class_change": 243,
+            "evict": 2418,
+            "adapt": 577
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.5228156838530411,
+          "early_f1": 0.50997150997151,
+          "late_f1": 0.5393363872831132,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2764,
+            "evict": 2764,
+            "update_consequent": 14471,
+            "adapt": 236,
+            "class_change": 240
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49766666666666665,
+          "macro_f1": 0.5399305555555556,
+          "early_f1": 0.4635611735330837,
+          "late_f1": 0.5159640115801596,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2819,
+            "evict": 2819,
+            "update_consequent": 14572,
+            "adapt": 181,
+            "class_change": 138
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0,
+            "dominant_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "AAA",
+      "seed": 2,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 67,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.8162788705759352,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.7721493235683043,
+          "early_f1": 0.791996671946751,
+          "late_f1": 0.8556674578228238,
+          "rules_at_start": 0,
+          "rules_at_end": 45,
+          "events": {
+            "create": 45,
+            "update_consequent": 92192,
+            "class_change": 1442,
+            "adapt": 2955
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.8249673077827092,
+          "early_f1": 0.8259937357744879,
+          "late_f1": 0.832,
+          "rules_at_start": 45,
+          "rules_at_end": 63,
+          "events": {
+            "adapt": 2982,
+            "update_consequent": 131299,
+            "class_change": 1649,
+            "create": 18
+          },
+          "a1_cohort": {
+            "surviving_at_start": 45,
+            "surviving_at_end": 45,
+            "relative_activation_share": 0.8614443962246188,
+            "dominant_fraction": 0.9246666666666666
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49766666666666665,
+          "macro_f1": 0.8493091558245567,
+          "early_f1": 0.8637820512820513,
+          "late_f1": 0.8279311724689876,
+          "rules_at_start": 63,
+          "rules_at_end": 67,
+          "events": {
+            "adapt": 2996,
+            "update_consequent": 161725,
+            "class_change": 2158,
+            "create": 4
+          },
+          "a1_cohort": {
+            "surviving_at_start": 45,
+            "surviving_at_end": 45,
+            "relative_activation_share": 0.6950218113171456,
+            "dominant_fraction": 0.8663333333333333
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "AAA",
+      "seed": 3,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.592619005170262,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.5930300549643317,
+          "early_f1": 0.6869565217391305,
+          "late_f1": 0.5773897508001554,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2709,
+            "update_consequent": 14633,
+            "adapt": 291,
+            "evict": 2704,
+            "class_change": 257
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5,
+          "macro_f1": 0.5863879801901494,
+          "early_f1": 0.5523528769516323,
+          "late_f1": 0.5671954676545277,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2814,
+            "evict": 2814,
+            "update_consequent": 14918,
+            "class_change": 252,
+            "adapt": 186
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000009,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.4886666666666667,
+          "macro_f1": 0.5832209279203375,
+          "early_f1": 0.5053965642200936,
+          "late_f1": 0.5718458973003757,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2813,
+            "evict": 2813,
+            "update_consequent": 14936,
+            "class_change": 302,
+            "adapt": 187
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999989,
+            "dominant_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "AAA",
+      "seed": 3,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 65,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.6630667124171052,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.6955645996558111,
+          "early_f1": 0.6077832758788835,
+          "late_f1": 0.5042889779731885,
+          "rules_at_start": 0,
+          "rules_at_end": 44,
+          "events": {
+            "create": 44,
+            "update_consequent": 84671,
+            "adapt": 2956,
+            "class_change": 1093
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5,
+          "macro_f1": 0.5532846309853302,
+          "early_f1": 0.6405680316472315,
+          "late_f1": 0.5404411764705883,
+          "rules_at_start": 44,
+          "rules_at_end": 55,
+          "events": {
+            "adapt": 2989,
+            "update_consequent": 126673,
+            "class_change": 2011,
+            "create": 11
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.8835244872639957,
+            "dominant_fraction": 0.944
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.4886666666666667,
+          "macro_f1": 0.7259505691305622,
+          "early_f1": 0.40966140864300465,
+          "late_f1": 0.7964981061864576,
+          "rules_at_start": 55,
+          "rules_at_end": 65,
+          "events": {
+            "adapt": 2990,
+            "update_consequent": 149129,
+            "class_change": 1616,
+            "create": 10
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.7449073387842954,
+            "dominant_fraction": 0.8893333333333333
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "AAA",
+      "seed": 4,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5840988929904604,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.499,
+          "macro_f1": 0.5473560517038778,
+          "early_f1": 0.36191660947151677,
+          "late_f1": 0.5305247887361549,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2366,
+            "update_consequent": 14512,
+            "adapt": 634,
+            "class_change": 337,
+            "evict": 2361
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.5784989876843133,
+          "early_f1": 0.6001673910611516,
+          "late_f1": 0.5414462081128748,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2737,
+            "evict": 2737,
+            "update_consequent": 14770,
+            "adapt": 263,
+            "class_change": 330
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999999,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.495,
+          "macro_f1": 0.6079075757332864,
+          "early_f1": 0.6208945284449454,
+          "late_f1": 0.6146822804107822,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2719,
+            "evict": 2719,
+            "update_consequent": 14828,
+            "class_change": 228,
+            "adapt": 281
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000009,
+            "dominant_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "AAA",
+      "seed": 4,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 67,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.7840187210688628,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.499,
+          "macro_f1": 0.6806425892235474,
+          "early_f1": 0.6487157702110973,
+          "late_f1": 0.8156430850125844,
+          "rules_at_start": 0,
+          "rules_at_end": 44,
+          "events": {
+            "create": 44,
+            "update_consequent": 86607,
+            "adapt": 2956,
+            "class_change": 1062
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.8212569902078177,
+          "early_f1": 0.8217425963090703,
+          "late_f1": 0.8098288459613652,
+          "rules_at_start": 44,
+          "rules_at_end": 54,
+          "events": {
+            "adapt": 2990,
+            "update_consequent": 122608,
+            "class_change": 1400,
+            "create": 10
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.8963219513974736,
+            "dominant_fraction": 0.9443333333333334
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.495,
+          "macro_f1": 0.8397081976789746,
+          "early_f1": 0.8127408696072391,
+          "late_f1": 0.8463561832417617,
+          "rules_at_start": 54,
+          "rules_at_end": 67,
+          "events": {
+            "adapt": 2987,
+            "update_consequent": 147641,
+            "class_change": 1856,
+            "create": 13
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.7450064359956483,
+            "dominant_fraction": 0.8726666666666667
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABB",
+      "seed": 0,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5285247221588352,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5043333333333333,
+          "macro_f1": 0.5903732218563049,
+          "early_f1": 0.5871991574400101,
+          "late_f1": 0.5460875208984591,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2474,
+            "update_consequent": 14932,
+            "adapt": 526,
+            "evict": 2469,
+            "class_change": 317
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49966666666666665,
+          "macro_f1": 0.3863034671940289,
+          "early_f1": 0.4974086574816946,
+          "late_f1": 0.3418165862220272,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2358,
+            "evict": 2358,
+            "update_consequent": 13817,
+            "class_change": 425,
+            "adapt": 642
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000004,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5106666666666667,
+          "macro_f1": 0.49995318529333954,
+          "early_f1": 0.49144219977553305,
+          "late_f1": 0.350263905154573,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "adapt": 1386,
+            "update_consequent": 13768,
+            "create": 1614,
+            "evict": 1614,
+            "class_change": 399
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.999999999999999,
+            "dominant_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABB",
+      "seed": 0,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 88,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.7508215540760111,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5043333333333333,
+          "macro_f1": 0.5476187681324962,
+          "early_f1": 0.3565545641729581,
+          "late_f1": 0.7877921899441793,
+          "rules_at_start": 0,
+          "rules_at_end": 51,
+          "events": {
+            "create": 51,
+            "update_consequent": 92141,
+            "adapt": 2949,
+            "class_change": 1434
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49966666666666665,
+          "macro_f1": 0.8332087217160911,
+          "early_f1": 0.8279752284328943,
+          "late_f1": 0.8339940237848562,
+          "rules_at_start": 51,
+          "rules_at_end": 80,
+          "events": {
+            "adapt": 2971,
+            "update_consequent": 168267,
+            "create": 29,
+            "class_change": 2036
+          },
+          "a1_cohort": {
+            "surviving_at_start": 51,
+            "surviving_at_end": 51,
+            "relative_activation_share": 0.6610824890232637,
+            "dominant_fraction": 0.35833333333333334
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5106666666666667,
+          "macro_f1": 0.8201957031332094,
+          "early_f1": 0.8165137614678899,
+          "late_f1": 0.8352381411647458,
+          "rules_at_start": 80,
+          "rules_at_end": 88,
+          "events": {
+            "adapt": 2992,
+            "update_consequent": 205539,
+            "class_change": 3305,
+            "create": 8
+          },
+          "a1_cohort": {
+            "surviving_at_start": 51,
+            "surviving_at_end": 51,
+            "relative_activation_share": 0.5349183814500805,
+            "dominant_fraction": 0.294
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABB",
+      "seed": 1,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.6045760191657785,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5086666666666667,
+          "macro_f1": 0.6775039319971586,
+          "early_f1": 0.72,
+          "late_f1": 0.601018675721562,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2081,
+            "update_consequent": 14392,
+            "class_change": 123,
+            "evict": 2076,
+            "adapt": 919
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5093333333333333,
+          "macro_f1": 0.574516010465829,
+          "early_f1": 0.5391378332387975,
+          "late_f1": 0.5206092579213072,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2051,
+            "evict": 2051,
+            "update_consequent": 12438,
+            "adapt": 949,
+            "class_change": 91
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999994,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.48733333333333334,
+          "macro_f1": 0.4785014841595511,
+          "early_f1": 0.35801290791746204,
+          "late_f1": 0.6311077553661957,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "adapt": 1522,
+            "update_consequent": 13057,
+            "create": 1478,
+            "evict": 1478,
+            "class_change": 216
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999992,
+            "dominant_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABB",
+      "seed": 1,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 83,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.7494663156111931,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5086666666666667,
+          "macro_f1": 0.7043686377096965,
+          "early_f1": 0.5578128158479887,
+          "late_f1": 0.7545824683371152,
+          "rules_at_start": 0,
+          "rules_at_end": 40,
+          "events": {
+            "create": 40,
+            "update_consequent": 85946,
+            "class_change": 1174,
+            "adapt": 2960
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5093333333333333,
+          "macro_f1": 0.805357893140141,
+          "early_f1": 0.8037830625539597,
+          "late_f1": 0.8379993519974079,
+          "rules_at_start": 40,
+          "rules_at_end": 74,
+          "events": {
+            "adapt": 2966,
+            "update_consequent": 154724,
+            "class_change": 1803,
+            "create": 34
+          },
+          "a1_cohort": {
+            "surviving_at_start": 40,
+            "surviving_at_end": 40,
+            "relative_activation_share": 0.5745534565245168,
+            "dominant_fraction": 0.2866666666666667
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.48733333333333334,
+          "macro_f1": 0.7339733674249387,
+          "early_f1": 0.6476556265429649,
+          "late_f1": 0.8318277916586585,
+          "rules_at_start": 74,
+          "rules_at_end": 83,
+          "events": {
+            "adapt": 2991,
+            "update_consequent": 205900,
+            "create": 9,
+            "class_change": 2879
+          },
+          "a1_cohort": {
+            "surviving_at_start": 40,
+            "surviving_at_end": 40,
+            "relative_activation_share": 0.43167362648062846,
+            "dominant_fraction": 0.245
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABB",
+      "seed": 2,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5566593474439869,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.45734739951113523,
+          "early_f1": 0.5285048170729058,
+          "late_f1": 0.4787121122773912,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2423,
+            "update_consequent": 14351,
+            "class_change": 243,
+            "evict": 2418,
+            "adapt": 577
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.5254600701252552,
+          "early_f1": 0.5469895395766411,
+          "late_f1": 0.5677487288534893,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2005,
+            "evict": 2005,
+            "update_consequent": 12997,
+            "class_change": 272,
+            "adapt": 995
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999997,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49766666666666665,
+          "macro_f1": 0.5320455226115604,
+          "early_f1": 0.5544317578215883,
+          "late_f1": 0.43760831470762873,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "adapt": 1618,
+            "update_consequent": 13001,
+            "create": 1382,
+            "evict": 1382,
+            "class_change": 287
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999999,
+            "dominant_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABB",
+      "seed": 2,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 90,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.8148885598018841,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.7721493235683043,
+          "early_f1": 0.791996671946751,
+          "late_f1": 0.8556674578228238,
+          "rules_at_start": 0,
+          "rules_at_end": 45,
+          "events": {
+            "create": 45,
+            "update_consequent": 92192,
+            "class_change": 1442,
+            "adapt": 2955
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.8294778992212155,
+          "early_f1": 0.8436973981628433,
+          "late_f1": 0.8209104189891299,
+          "rules_at_start": 45,
+          "rules_at_end": 83,
+          "events": {
+            "adapt": 2962,
+            "update_consequent": 158420,
+            "create": 38,
+            "class_change": 1979
+          },
+          "a1_cohort": {
+            "surviving_at_start": 45,
+            "surviving_at_end": 45,
+            "relative_activation_share": 0.6262589758216136,
+            "dominant_fraction": 0.32766666666666666
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49766666666666665,
+          "macro_f1": 0.8376620472649409,
+          "early_f1": 0.8357371794871795,
+          "late_f1": 0.8272009773191237,
+          "rules_at_start": 83,
+          "rules_at_end": 90,
+          "events": {
+            "adapt": 2993,
+            "update_consequent": 216393,
+            "class_change": 2576,
+            "create": 7
+          },
+          "a1_cohort": {
+            "surviving_at_start": 45,
+            "surviving_at_end": 45,
+            "relative_activation_share": 0.4461677216102212,
+            "dominant_fraction": 0.23633333333333334
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABB",
+      "seed": 3,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5309544625782038,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.5930300549643317,
+          "early_f1": 0.6869565217391305,
+          "late_f1": 0.5773897508001554,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2709,
+            "update_consequent": 14633,
+            "adapt": 291,
+            "evict": 2704,
+            "class_change": 257
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5,
+          "macro_f1": 0.42028188191767724,
+          "early_f1": 0.567062818336163,
+          "late_f1": 0.4134795757254788,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2011,
+            "evict": 2011,
+            "update_consequent": 13261,
+            "class_change": 389,
+            "adapt": 989
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000002,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.4886666666666667,
+          "macro_f1": 0.424518349897285,
+          "early_f1": 0.35732647814910024,
+          "late_f1": 0.4858822791104074,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 1238,
+            "evict": 1238,
+            "update_consequent": 13225,
+            "adapt": 1762,
+            "class_change": 269
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000002,
+            "dominant_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABB",
+      "seed": 3,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 83,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.747616649353599,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.6955645996558111,
+          "early_f1": 0.6077832758788835,
+          "late_f1": 0.5042889779731885,
+          "rules_at_start": 0,
+          "rules_at_end": 44,
+          "events": {
+            "create": 44,
+            "update_consequent": 84671,
+            "adapt": 2956,
+            "class_change": 1093
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5,
+          "macro_f1": 0.7595622711100672,
+          "early_f1": 0.7900007747544232,
+          "late_f1": 0.7921557120500782,
+          "rules_at_start": 44,
+          "rules_at_end": 76,
+          "events": {
+            "create": 32,
+            "update_consequent": 154729,
+            "adapt": 2968,
+            "class_change": 2146
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.6335526906739761,
+            "dominant_fraction": 0.3993333333333333
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.4886666666666667,
+          "macro_f1": 0.7869413765239228,
+          "early_f1": 0.6383943752364805,
+          "late_f1": 0.8006512060602033,
+          "rules_at_start": 76,
+          "rules_at_end": 83,
+          "events": {
+            "adapt": 2993,
+            "update_consequent": 203498,
+            "class_change": 2517,
+            "create": 7
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.47283600705133455,
+            "dominant_fraction": 0.31533333333333335
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABB",
+      "seed": 4,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.547562414175765,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.499,
+          "macro_f1": 0.5473560517038778,
+          "early_f1": 0.36191660947151677,
+          "late_f1": 0.5305247887361549,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2366,
+            "update_consequent": 14512,
+            "adapt": 634,
+            "class_change": 337,
+            "evict": 2361
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.5115243063919575,
+          "early_f1": 0.485718446778686,
+          "late_f1": 0.597157543627838,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2025,
+            "evict": 2025,
+            "update_consequent": 13313,
+            "adapt": 975,
+            "class_change": 214
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000002,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.495,
+          "macro_f1": 0.4596838351151156,
+          "early_f1": 0.33774834437086093,
+          "late_f1": 0.3849736768733702,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 1066,
+            "evict": 1066,
+            "update_consequent": 13397,
+            "adapt": 1934,
+            "class_change": 133
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000004,
+            "dominant_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABB",
+      "seed": 4,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 80,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.7887561683343423,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.499,
+          "macro_f1": 0.6806425892235474,
+          "early_f1": 0.6487157702110973,
+          "late_f1": 0.8156430850125844,
+          "rules_at_start": 0,
+          "rules_at_end": 44,
+          "events": {
+            "create": 44,
+            "update_consequent": 86607,
+            "adapt": 2956,
+            "class_change": 1062
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.8444462112282182,
+          "early_f1": 0.849681926957442,
+          "late_f1": 0.8457278639520114,
+          "rules_at_start": 44,
+          "rules_at_end": 76,
+          "events": {
+            "create": 32,
+            "update_consequent": 156257,
+            "adapt": 2968,
+            "class_change": 1807
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.6125897149893766,
+            "dominant_fraction": 0.337
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 6000,
+          "end": 9000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.495,
+          "macro_f1": 0.8336576033351425,
+          "early_f1": 0.8114104855770019,
+          "late_f1": 0.8150483396385035,
+          "rules_at_start": 76,
+          "rules_at_end": 80,
+          "events": {
+            "adapt": 2996,
+            "update_consequent": 198316,
+            "class_change": 2998,
+            "create": 4
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.4816890736755402,
+            "dominant_fraction": 0.2813333333333333
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABA",
+      "seed": 0,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": true,
+      "global_macro_f1": 0.5525194959702768,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5043333333333333,
+          "macro_f1": 0.5903732218563049,
+          "early_f1": 0.5871991574400101,
+          "late_f1": 0.5460875208984591,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2474,
+            "update_consequent": 14932,
+            "adapt": 526,
+            "evict": 2469,
+            "class_change": 317
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49966666666666665,
+          "macro_f1": 0.3863034671940289,
+          "early_f1": 0.4974086574816946,
+          "late_f1": 0.3418165862220272,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2358,
+            "evict": 2358,
+            "update_consequent": 13817,
+            "class_change": 425,
+            "adapt": 642
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000004,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.5106666666666667,
+          "macro_f1": 0.5345167825275521,
+          "early_f1": 0.5316383498682342,
+          "late_f1": 0.554059671255211,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "adapt": 568,
+            "update_consequent": 15000,
+            "create": 2432,
+            "evict": 2432,
+            "class_change": 458
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000009,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.5460875208984591,
+            "target_f1": 0.49147876880861324,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.5316383498682342,
+            "fresh_early_f1": 0.41443835093457704,
+            "early_f1_difference": 0.11719999893365718,
+            "continuing_recovery_delay": 2000,
+            "fresh_recovery_delay": 2250,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0000000000000009,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.05473503814094913,
+              "median_sigma_ratio": 1.142692809405625
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABA",
+      "seed": 0,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 83,
+      "instrumentation_checked": true,
+      "global_macro_f1": 0.7265650312729268,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5043333333333333,
+          "macro_f1": 0.5476187681324962,
+          "early_f1": 0.3565545641729581,
+          "late_f1": 0.7877921899441793,
+          "rules_at_start": 0,
+          "rules_at_end": 51,
+          "events": {
+            "create": 51,
+            "update_consequent": 92141,
+            "adapt": 2949,
+            "class_change": 1434
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49966666666666665,
+          "macro_f1": 0.8332087217160911,
+          "early_f1": 0.8279752284328943,
+          "late_f1": 0.8339940237848562,
+          "rules_at_start": 51,
+          "rules_at_end": 80,
+          "events": {
+            "adapt": 2971,
+            "update_consequent": 168267,
+            "create": 29,
+            "class_change": 2036
+          },
+          "a1_cohort": {
+            "surviving_at_start": 51,
+            "surviving_at_end": 51,
+            "relative_activation_share": 0.6610824890232637,
+            "dominant_fraction": 0.35833333333333334
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.5106666666666667,
+          "macro_f1": 0.7532285353202826,
+          "early_f1": 0.7598071773792665,
+          "late_f1": 0.8062140688586008,
+          "rules_at_start": 80,
+          "rules_at_end": 83,
+          "events": {
+            "adapt": 2997,
+            "update_consequent": 208661,
+            "class_change": 3194,
+            "create": 3
+          },
+          "a1_cohort": {
+            "surviving_at_start": 51,
+            "surviving_at_end": 51,
+            "relative_activation_share": 0.6545141643221121,
+            "dominant_fraction": 0.8593333333333333
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.7877921899441793,
+            "target_f1": 0.7090129709497615,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.7598071773792665,
+            "fresh_early_f1": 0.7618390031661403,
+            "early_f1_difference": -0.0020318257868737755,
+            "continuing_recovery_delay": 1750,
+            "fresh_recovery_delay": 750,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 51,
+              "surviving_at_end": 51,
+              "relative_activation_share": 0.6545141643221121,
+              "dominant_fraction": 0.8593333333333333
+            },
+            "first_to_return_memory": {
+              "survived": 51,
+              "born": 32,
+              "removed": 0,
+              "median_center_l2": 0.01669177000637027,
+              "median_sigma_ratio": 1.1420593743579999
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABA",
+      "seed": 1,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.6302944184814779,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5086666666666667,
+          "macro_f1": 0.6775039319971586,
+          "early_f1": 0.72,
+          "late_f1": 0.601018675721562,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2081,
+            "update_consequent": 14392,
+            "class_change": 123,
+            "evict": 2076,
+            "adapt": 919
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5093333333333333,
+          "macro_f1": 0.574516010465829,
+          "early_f1": 0.5391378332387975,
+          "late_f1": 0.5206092579213072,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2051,
+            "evict": 2051,
+            "update_consequent": 12438,
+            "adapt": 949,
+            "class_change": 91
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999994,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.48733333333333334,
+          "macro_f1": 0.6050412293853074,
+          "early_f1": 0.4112387971826686,
+          "late_f1": 0.6851024848276652,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "adapt": 1031,
+            "update_consequent": 14795,
+            "create": 1969,
+            "evict": 1969,
+            "class_change": 258
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000004,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.601018675721562,
+            "target_f1": 0.5409168081494058,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.4112387971826686,
+            "fresh_early_f1": 0.42060733050780197,
+            "early_f1_difference": -0.009368533325133377,
+            "continuing_recovery_delay": 1000,
+            "fresh_recovery_delay": 1000,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0000000000000004,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.05947928329629231,
+              "median_sigma_ratio": 1.1563768246310628
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABA",
+      "seed": 1,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 81,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.7794364560919844,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5086666666666667,
+          "macro_f1": 0.7043686377096965,
+          "early_f1": 0.5578128158479887,
+          "late_f1": 0.7545824683371152,
+          "rules_at_start": 0,
+          "rules_at_end": 40,
+          "events": {
+            "create": 40,
+            "update_consequent": 85946,
+            "class_change": 1174,
+            "adapt": 2960
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5093333333333333,
+          "macro_f1": 0.805357893140141,
+          "early_f1": 0.8037830625539597,
+          "late_f1": 0.8379993519974079,
+          "rules_at_start": 40,
+          "rules_at_end": 74,
+          "events": {
+            "adapt": 2966,
+            "update_consequent": 154724,
+            "class_change": 1803,
+            "create": 34
+          },
+          "a1_cohort": {
+            "surviving_at_start": 40,
+            "surviving_at_end": 40,
+            "relative_activation_share": 0.5745534565245168,
+            "dominant_fraction": 0.2866666666666667
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.48733333333333334,
+          "macro_f1": 0.8257266879340317,
+          "early_f1": 0.7821667150740633,
+          "late_f1": 0.825487012987013,
+          "rules_at_start": 74,
+          "rules_at_end": 81,
+          "events": {
+            "adapt": 2993,
+            "update_consequent": 198387,
+            "class_change": 3405,
+            "create": 7
+          },
+          "a1_cohort": {
+            "surviving_at_start": 40,
+            "surviving_at_end": 40,
+            "relative_activation_share": 0.5551740558004163,
+            "dominant_fraction": 0.8283333333333334
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.7545824683371152,
+            "target_f1": 0.6791242215034037,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.7821667150740633,
+            "fresh_early_f1": 0.6998444264069263,
+            "early_f1_difference": 0.08232228866713698,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 2000,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 40,
+              "surviving_at_end": 40,
+              "relative_activation_share": 0.5551740558004163,
+              "dominant_fraction": 0.8283333333333334
+            },
+            "first_to_return_memory": {
+              "survived": 40,
+              "born": 41,
+              "removed": 0,
+              "median_center_l2": 0.01355771853222909,
+              "median_sigma_ratio": 1.1577126848634884
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABA",
+      "seed": 2,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5512929728763148,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.45734739951113523,
+          "early_f1": 0.5285048170729058,
+          "late_f1": 0.4787121122773912,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2423,
+            "update_consequent": 14351,
+            "class_change": 243,
+            "evict": 2418,
+            "adapt": 577
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.5254600701252552,
+          "early_f1": 0.5469895395766411,
+          "late_f1": 0.5677487288534893,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2005,
+            "evict": 2005,
+            "update_consequent": 12997,
+            "class_change": 272,
+            "adapt": 995
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999997,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.49766666666666665,
+          "macro_f1": 0.5447159157461825,
+          "early_f1": 0.5642183662150384,
+          "late_f1": 0.49274982071329865,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2335,
+            "evict": 2335,
+            "update_consequent": 14998,
+            "adapt": 665,
+            "class_change": 306
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.4787121122773912,
+            "target_f1": 0.43084090104965206,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.5642183662150384,
+            "fresh_early_f1": 0.5135158001607513,
+            "early_f1_difference": 0.050702566054287135,
+            "continuing_recovery_delay": 1750,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.0819214382831249,
+              "median_sigma_ratio": 1.1401946453306049
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABA",
+      "seed": 2,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 89,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.8114722713033522,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.7721493235683043,
+          "early_f1": 0.791996671946751,
+          "late_f1": 0.8556674578228238,
+          "rules_at_start": 0,
+          "rules_at_end": 45,
+          "events": {
+            "create": 45,
+            "update_consequent": 92192,
+            "class_change": 1442,
+            "adapt": 2955
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.8294778992212155,
+          "early_f1": 0.8436973981628433,
+          "late_f1": 0.8209104189891299,
+          "rules_at_start": 45,
+          "rules_at_end": 83,
+          "events": {
+            "adapt": 2962,
+            "update_consequent": 158420,
+            "create": 38,
+            "class_change": 1979
+          },
+          "a1_cohort": {
+            "surviving_at_start": 45,
+            "surviving_at_end": 45,
+            "relative_activation_share": 0.6262589758216136,
+            "dominant_fraction": 0.32766666666666666
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.49766666666666665,
+          "macro_f1": 0.8289196872976481,
+          "early_f1": 0.8436973981628433,
+          "late_f1": 0.8075566104304317,
+          "rules_at_start": 83,
+          "rules_at_end": 89,
+          "events": {
+            "adapt": 2994,
+            "update_consequent": 215072,
+            "class_change": 3240,
+            "create": 6
+          },
+          "a1_cohort": {
+            "surviving_at_start": 45,
+            "surviving_at_end": 45,
+            "relative_activation_share": 0.5643353231402016,
+            "dominant_fraction": 0.774
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.8556674578228238,
+            "target_f1": 0.7701007120405414,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.8436973981628433,
+            "fresh_early_f1": 0.5434555754323196,
+            "early_f1_difference": 0.3002418227305237,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 1500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 45,
+              "surviving_at_end": 45,
+              "relative_activation_share": 0.5643353231402016,
+              "dominant_fraction": 0.774
+            },
+            "first_to_return_memory": {
+              "survived": 45,
+              "born": 44,
+              "removed": 0,
+              "median_center_l2": 0.013682373055787438,
+              "median_sigma_ratio": 1.1398553890779077
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABA",
+      "seed": 3,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5656483869203567,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.5930300549643317,
+          "early_f1": 0.6869565217391305,
+          "late_f1": 0.5773897508001554,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2709,
+            "update_consequent": 14633,
+            "adapt": 291,
+            "evict": 2704,
+            "class_change": 257
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5,
+          "macro_f1": 0.42028188191767724,
+          "early_f1": 0.567062818336163,
+          "late_f1": 0.4134795757254788,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2011,
+            "evict": 2011,
+            "update_consequent": 13261,
+            "class_change": 389,
+            "adapt": 989
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000002,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.4886666666666667,
+          "macro_f1": 0.5781670989235275,
+          "early_f1": 0.35732647814910024,
+          "late_f1": 0.5711922481313331,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2370,
+            "evict": 2370,
+            "update_consequent": 15000,
+            "adapt": 630,
+            "class_change": 289
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.5773897508001554,
+            "target_f1": 0.5196507757201398,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.35732647814910024,
+            "fresh_early_f1": 0.40481297185998627,
+            "early_f1_difference": -0.047486493710886035,
+            "continuing_recovery_delay": 1500,
+            "fresh_recovery_delay": 1000,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.11721028737498561,
+              "median_sigma_ratio": 1.1359672545247066
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABA",
+      "seed": 3,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 80,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.7577559928361559,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.6955645996558111,
+          "early_f1": 0.6077832758788835,
+          "late_f1": 0.5042889779731885,
+          "rules_at_start": 0,
+          "rules_at_end": 44,
+          "events": {
+            "create": 44,
+            "update_consequent": 84671,
+            "adapt": 2956,
+            "class_change": 1093
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5,
+          "macro_f1": 0.7595622711100672,
+          "early_f1": 0.7900007747544232,
+          "late_f1": 0.7921557120500782,
+          "rules_at_start": 44,
+          "rules_at_end": 76,
+          "events": {
+            "create": 32,
+            "update_consequent": 154729,
+            "adapt": 2968,
+            "class_change": 2146
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.6335526906739761,
+            "dominant_fraction": 0.3993333333333333
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.4886666666666667,
+          "macro_f1": 0.812900269361022,
+          "early_f1": 0.6871741397288842,
+          "late_f1": 0.8375939849624061,
+          "rules_at_start": 76,
+          "rules_at_end": 80,
+          "events": {
+            "adapt": 2996,
+            "update_consequent": 197626,
+            "class_change": 2900,
+            "create": 4
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.601765825034545,
+            "dominant_fraction": 0.8633333333333333
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.5042889779731885,
+            "target_f1": 0.45386008017586965,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.6871741397288842,
+            "fresh_early_f1": 0.7162738098591832,
+            "early_f1_difference": -0.029099670130299016,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 44,
+              "surviving_at_end": 44,
+              "relative_activation_share": 0.601765825034545,
+              "dominant_fraction": 0.8633333333333333
+            },
+            "first_to_return_memory": {
+              "survived": 44,
+              "born": 36,
+              "removed": 0,
+              "median_center_l2": 0.014970674950581735,
+              "median_sigma_ratio": 1.1355810308282455
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABA",
+      "seed": 4,
+      "budget": "five",
+      "samples": 9000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5710580934216557,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.499,
+          "macro_f1": 0.5473560517038778,
+          "early_f1": 0.36191660947151677,
+          "late_f1": 0.5305247887361549,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2366,
+            "update_consequent": 14512,
+            "adapt": 634,
+            "class_change": 337,
+            "evict": 2361
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.5115243063919575,
+          "early_f1": 0.485718446778686,
+          "late_f1": 0.597157543627838,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2025,
+            "evict": 2025,
+            "update_consequent": 13313,
+            "adapt": 975,
+            "class_change": 214
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000002,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.495,
+          "macro_f1": 0.587048559881968,
+          "early_f1": 0.5554531085353003,
+          "late_f1": 0.6094255840862857,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2140,
+            "evict": 2140,
+            "update_consequent": 14999,
+            "adapt": 860,
+            "class_change": 218
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999993,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.5305247887361549,
+            "target_f1": 0.47747230986253947,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.5554531085353003,
+            "fresh_early_f1": 0.6794871794871795,
+            "early_f1_difference": -0.12403407095187924,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 0.9999999999999993,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.07281354859425193,
+              "median_sigma_ratio": 1.1406720882103092
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABA",
+      "seed": 4,
+      "budget": "none",
+      "samples": 9000,
+      "final_rules": 79,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.7887813047711782,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.499,
+          "macro_f1": 0.6806425892235474,
+          "early_f1": 0.6487157702110973,
+          "late_f1": 0.8156430850125844,
+          "rules_at_start": 0,
+          "rules_at_end": 44,
+          "events": {
+            "create": 44,
+            "update_consequent": 86607,
+            "adapt": 2956,
+            "class_change": 1062
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.8444462112282182,
+          "early_f1": 0.849681926957442,
+          "late_f1": 0.8457278639520114,
+          "rules_at_start": 44,
+          "rules_at_end": 76,
+          "events": {
+            "create": 32,
+            "update_consequent": 156257,
+            "adapt": 2968,
+            "class_change": 1807
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.6125897149893766,
+            "dominant_fraction": 0.337
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.495,
+          "macro_f1": 0.8306558286396997,
+          "early_f1": 0.8057194588986496,
+          "late_f1": 0.8463379917184266,
+          "rules_at_start": 76,
+          "rules_at_end": 79,
+          "events": {
+            "adapt": 2997,
+            "update_consequent": 197015,
+            "class_change": 2837,
+            "create": 3
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.6002501664824846,
+            "dominant_fraction": 0.8336666666666667
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.8156430850125844,
+            "target_f1": 0.734078776511326,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.8057194588986496,
+            "fresh_early_f1": 0.7159954559272949,
+            "early_f1_difference": 0.08972400297135474,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 750,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 44,
+              "surviving_at_end": 44,
+              "relative_activation_share": 0.6002501664824846,
+              "dominant_fraction": 0.8336666666666667
+            },
+            "first_to_return_memory": {
+              "survived": 44,
+              "born": 35,
+              "removed": 0,
+              "median_center_l2": 0.015287257316487016,
+              "median_sigma_ratio": 1.139725431382005
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 0,
+      "budget": "five",
+      "samples": 15000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5539024208729058,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5043333333333333,
+          "macro_f1": 0.5903732218563049,
+          "early_f1": 0.5871991574400101,
+          "late_f1": 0.5460875208984591,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2474,
+            "update_consequent": 14932,
+            "adapt": 526,
+            "evict": 2469,
+            "class_change": 317
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49966666666666665,
+          "macro_f1": 0.3863034671940289,
+          "early_f1": 0.4974086574816946,
+          "late_f1": 0.3418165862220272,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2358,
+            "evict": 2358,
+            "update_consequent": 13817,
+            "class_change": 425,
+            "adapt": 642
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000004,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.5106666666666667,
+          "macro_f1": 0.5345167825275521,
+          "early_f1": 0.5316383498682342,
+          "late_f1": 0.554059671255211,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "adapt": 568,
+            "update_consequent": 15000,
+            "create": 2432,
+            "evict": 2432,
+            "class_change": 458
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000009,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.5460875208984591,
+            "target_f1": 0.49147876880861324,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.5316383498682342,
+            "fresh_early_f1": 0.41443835093457704,
+            "early_f1_difference": 0.11719999893365718,
+            "continuing_recovery_delay": 2000,
+            "fresh_recovery_delay": 2250,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0000000000000009,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.05473503814094913,
+              "median_sigma_ratio": 1.142692809405625
+            }
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 9000,
+          "end": 12000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.503,
+          "macro_f1": 0.5356695309702828,
+          "early_f1": 0.5677487288534893,
+          "late_f1": 0.5536863098301595,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2520,
+            "evict": 2520,
+            "update_consequent": 15000,
+            "adapt": 480,
+            "class_change": 402
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000002,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "B1",
+            "reference_late_f1": 0.3418165862220272,
+            "target_f1": 0.30763492759982447,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.5677487288534893,
+            "fresh_early_f1": 0.570155196597439,
+            "early_f1_difference": -0.002406467743949703,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0000000000000002,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.02330926338732118,
+              "median_sigma_ratio": 0.9959868558941095
+            }
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 12000,
+          "end": 15000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.49366666666666664,
+          "macro_f1": 0.560186785366142,
+          "early_f1": 0.46236559139784944,
+          "late_f1": 0.544127993871748,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2547,
+            "evict": 2547,
+            "update_consequent": 15000,
+            "class_change": 415,
+            "adapt": 453
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.000000000000001,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A2",
+            "reference_late_f1": 0.554059671255211,
+            "target_f1": 0.49865370412968996,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.46236559139784944,
+            "fresh_early_f1": 0.489889705882353,
+            "early_f1_difference": -0.027524114484503537,
+            "continuing_recovery_delay": 1250,
+            "fresh_recovery_delay": 1000,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.000000000000001,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.07665864337201675,
+              "median_sigma_ratio": 1.1541687285597941
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 0,
+      "budget": "none",
+      "samples": 15000,
+      "final_rules": 94,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.7607623626388547,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5043333333333333,
+          "macro_f1": 0.5476187681324962,
+          "early_f1": 0.3565545641729581,
+          "late_f1": 0.7877921899441793,
+          "rules_at_start": 0,
+          "rules_at_end": 51,
+          "events": {
+            "create": 51,
+            "update_consequent": 92141,
+            "adapt": 2949,
+            "class_change": 1434
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.49966666666666665,
+          "macro_f1": 0.8332087217160911,
+          "early_f1": 0.8279752284328943,
+          "late_f1": 0.8339940237848562,
+          "rules_at_start": 51,
+          "rules_at_end": 80,
+          "events": {
+            "adapt": 2971,
+            "update_consequent": 168267,
+            "create": 29,
+            "class_change": 2036
+          },
+          "a1_cohort": {
+            "surviving_at_start": 51,
+            "surviving_at_end": 51,
+            "relative_activation_share": 0.6610824890232637,
+            "dominant_fraction": 0.35833333333333334
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.5106666666666667,
+          "macro_f1": 0.7532285353202826,
+          "early_f1": 0.7598071773792665,
+          "late_f1": 0.8062140688586008,
+          "rules_at_start": 80,
+          "rules_at_end": 83,
+          "events": {
+            "adapt": 2997,
+            "update_consequent": 208661,
+            "class_change": 3194,
+            "create": 3
+          },
+          "a1_cohort": {
+            "surviving_at_start": 51,
+            "surviving_at_end": 51,
+            "relative_activation_share": 0.6545141643221121,
+            "dominant_fraction": 0.8593333333333333
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.7877921899441793,
+            "target_f1": 0.7090129709497615,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.7598071773792665,
+            "fresh_early_f1": 0.7618390031661403,
+            "early_f1_difference": -0.0020318257868737755,
+            "continuing_recovery_delay": 1750,
+            "fresh_recovery_delay": 750,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 51,
+              "surviving_at_end": 51,
+              "relative_activation_share": 0.6545141643221121,
+              "dominant_fraction": 0.8593333333333333
+            },
+            "first_to_return_memory": {
+              "survived": 51,
+              "born": 32,
+              "removed": 0,
+              "median_center_l2": 0.01669177000637027,
+              "median_sigma_ratio": 1.1420593743579999
+            }
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 9000,
+          "end": 12000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.503,
+          "macro_f1": 0.8196632803438197,
+          "early_f1": 0.8279008709016393,
+          "late_f1": 0.7787062640338802,
+          "rules_at_start": 83,
+          "rules_at_end": 91,
+          "events": {
+            "adapt": 2992,
+            "update_consequent": 228513,
+            "class_change": 4007,
+            "create": 8
+          },
+          "a1_cohort": {
+            "surviving_at_start": 51,
+            "surviving_at_end": 51,
+            "relative_activation_share": 0.5248482374634542,
+            "dominant_fraction": 0.32066666666666666
+          },
+          "return_analysis": {
+            "reference_phase": "B1",
+            "reference_late_f1": 0.8339940237848562,
+            "target_f1": 0.7505946214063706,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.8279008709016393,
+            "fresh_early_f1": 0.5923393068104295,
+            "early_f1_difference": 0.23556156409120987,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": null,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 80,
+              "surviving_at_end": 80,
+              "relative_activation_share": 0.9071816356628427,
+              "dominant_fraction": 0.958
+            },
+            "first_to_return_memory": {
+              "survived": 80,
+              "born": 11,
+              "removed": 0,
+              "median_center_l2": 0.012280104438532837,
+              "median_sigma_ratio": 1.001159296165146
+            }
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 12000,
+          "end": 15000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.49366666666666664,
+          "macro_f1": 0.7955986936785715,
+          "early_f1": 0.839874461577877,
+          "late_f1": 0.7600088612112783,
+          "rules_at_start": 91,
+          "rules_at_end": 94,
+          "events": {
+            "adapt": 2997,
+            "update_consequent": 238538,
+            "class_change": 4398,
+            "create": 3
+          },
+          "a1_cohort": {
+            "surviving_at_start": 51,
+            "surviving_at_end": 51,
+            "relative_activation_share": 0.5790013442612566,
+            "dominant_fraction": 0.8023333333333333
+          },
+          "return_analysis": {
+            "reference_phase": "A2",
+            "reference_late_f1": 0.8062140688586008,
+            "target_f1": 0.7255926619727407,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.839874461577877,
+            "fresh_early_f1": 0.5923142370958593,
+            "early_f1_difference": 0.24756022448201775,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 1000,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 51,
+              "surviving_at_end": 51,
+              "relative_activation_share": 0.5790013442612566,
+              "dominant_fraction": 0.8023333333333333
+            },
+            "first_to_return_memory": {
+              "survived": 51,
+              "born": 43,
+              "removed": 0,
+              "median_center_l2": 0.022446096540791858,
+              "median_sigma_ratio": 1.154115840164535
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 1,
+      "budget": "five",
+      "samples": 15000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.6304722666641345,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5086666666666667,
+          "macro_f1": 0.6775039319971586,
+          "early_f1": 0.72,
+          "late_f1": 0.601018675721562,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2081,
+            "update_consequent": 14392,
+            "class_change": 123,
+            "evict": 2076,
+            "adapt": 919
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5093333333333333,
+          "macro_f1": 0.574516010465829,
+          "early_f1": 0.5391378332387975,
+          "late_f1": 0.5206092579213072,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2051,
+            "evict": 2051,
+            "update_consequent": 12438,
+            "adapt": 949,
+            "class_change": 91
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999994,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.48733333333333334,
+          "macro_f1": 0.6050412293853074,
+          "early_f1": 0.4112387971826686,
+          "late_f1": 0.6851024848276652,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "adapt": 1031,
+            "update_consequent": 14795,
+            "create": 1969,
+            "evict": 1969,
+            "class_change": 258
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000004,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.601018675721562,
+            "target_f1": 0.5409168081494058,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.4112387971826686,
+            "fresh_early_f1": 0.42060733050780197,
+            "early_f1_difference": -0.009368533325133377,
+            "continuing_recovery_delay": 1000,
+            "fresh_recovery_delay": 1000,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0000000000000004,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.05947928329629231,
+              "median_sigma_ratio": 1.1563768246310628
+            }
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 9000,
+          "end": 12000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.49566666666666664,
+          "macro_f1": 0.5903275591864948,
+          "early_f1": 0.6570944050276195,
+          "late_f1": 0.6449540172154004,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2137,
+            "evict": 2137,
+            "update_consequent": 14606,
+            "adapt": 863,
+            "class_change": 245
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000007,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "B1",
+            "reference_late_f1": 0.5206092579213072,
+            "target_f1": 0.46854833212917646,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.6570944050276195,
+            "fresh_early_f1": 0.5919262300074306,
+            "early_f1_difference": 0.0651681750201889,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0000000000000007,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.03653968721470228,
+              "median_sigma_ratio": 1.063131464910309
+            }
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 12000,
+          "end": 15000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.5026666666666667,
+          "macro_f1": 0.654063644907572,
+          "early_f1": 0.7077006855019541,
+          "late_f1": 0.6098134118967452,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2120,
+            "evict": 2120,
+            "update_consequent": 14771,
+            "adapt": 880,
+            "class_change": 196
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.999999999999999,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A2",
+            "reference_late_f1": 0.6851024848276652,
+            "target_f1": 0.6165922363448987,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.7077006855019541,
+            "fresh_early_f1": 0.6786567447726143,
+            "early_f1_difference": 0.0290439407293398,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 0.999999999999999,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.08761800062634065,
+              "median_sigma_ratio": 1.1613769548805357
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 1,
+      "budget": "none",
+      "samples": 15000,
+      "final_rules": 93,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.7865293033762893,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5086666666666667,
+          "macro_f1": 0.7043686377096965,
+          "early_f1": 0.5578128158479887,
+          "late_f1": 0.7545824683371152,
+          "rules_at_start": 0,
+          "rules_at_end": 40,
+          "events": {
+            "create": 40,
+            "update_consequent": 85946,
+            "class_change": 1174,
+            "adapt": 2960
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5093333333333333,
+          "macro_f1": 0.805357893140141,
+          "early_f1": 0.8037830625539597,
+          "late_f1": 0.8379993519974079,
+          "rules_at_start": 40,
+          "rules_at_end": 74,
+          "events": {
+            "adapt": 2966,
+            "update_consequent": 154724,
+            "class_change": 1803,
+            "create": 34
+          },
+          "a1_cohort": {
+            "surviving_at_start": 40,
+            "surviving_at_end": 40,
+            "relative_activation_share": 0.5745534565245168,
+            "dominant_fraction": 0.2866666666666667
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.48733333333333334,
+          "macro_f1": 0.8257266879340317,
+          "early_f1": 0.7821667150740633,
+          "late_f1": 0.825487012987013,
+          "rules_at_start": 74,
+          "rules_at_end": 81,
+          "events": {
+            "adapt": 2993,
+            "update_consequent": 198387,
+            "class_change": 3405,
+            "create": 7
+          },
+          "a1_cohort": {
+            "surviving_at_start": 40,
+            "surviving_at_end": 40,
+            "relative_activation_share": 0.5551740558004163,
+            "dominant_fraction": 0.8283333333333334
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.7545824683371152,
+            "target_f1": 0.6791242215034037,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.7821667150740633,
+            "fresh_early_f1": 0.6998444264069263,
+            "early_f1_difference": 0.08232228866713698,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 2000,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 40,
+              "surviving_at_end": 40,
+              "relative_activation_share": 0.5551740558004163,
+              "dominant_fraction": 0.8283333333333334
+            },
+            "first_to_return_memory": {
+              "survived": 40,
+              "born": 41,
+              "removed": 0,
+              "median_center_l2": 0.01355771853222909,
+              "median_sigma_ratio": 1.1577126848634884
+            }
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 9000,
+          "end": 12000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.49566666666666664,
+          "macro_f1": 0.7727116641197194,
+          "early_f1": 0.8159735001840265,
+          "late_f1": 0.830565909861064,
+          "rules_at_start": 81,
+          "rules_at_end": 91,
+          "events": {
+            "adapt": 2990,
+            "update_consequent": 236879,
+            "class_change": 3446,
+            "create": 10
+          },
+          "a1_cohort": {
+            "surviving_at_start": 40,
+            "surviving_at_end": 40,
+            "relative_activation_share": 0.4059568846418202,
+            "dominant_fraction": 0.2673333333333333
+          },
+          "return_analysis": {
+            "reference_phase": "B1",
+            "reference_late_f1": 0.8379993519974079,
+            "target_f1": 0.7541994167976671,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.8159735001840265,
+            "fresh_early_f1": 0.7096788601545402,
+            "early_f1_difference": 0.1062946400294863,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 2500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 74,
+              "surviving_at_end": 74,
+              "relative_activation_share": 0.8343543553960109,
+              "dominant_fraction": 0.8966666666666666
+            },
+            "first_to_return_memory": {
+              "survived": 74,
+              "born": 17,
+              "removed": 0,
+              "median_center_l2": 0.011801015112113638,
+              "median_sigma_ratio": 1.0014513028589076
+            }
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 12000,
+          "end": 15000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.5026666666666667,
+          "macro_f1": 0.8168793641944788,
+          "early_f1": 0.8097252432512548,
+          "late_f1": 0.8372022912270123,
+          "rules_at_start": 91,
+          "rules_at_end": 93,
+          "events": {
+            "adapt": 2998,
+            "update_consequent": 235852,
+            "class_change": 3689,
+            "create": 2
+          },
+          "a1_cohort": {
+            "surviving_at_start": 40,
+            "surviving_at_end": 40,
+            "relative_activation_share": 0.4696730302336297,
+            "dominant_fraction": 0.7743333333333333
+          },
+          "return_analysis": {
+            "reference_phase": "A2",
+            "reference_late_f1": 0.825487012987013,
+            "target_f1": 0.7429383116883117,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.8097252432512548,
+            "fresh_early_f1": 0.7251986793489816,
+            "early_f1_difference": 0.0845265639022732,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 1250,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 40,
+              "surviving_at_end": 40,
+              "relative_activation_share": 0.4696730302336297,
+              "dominant_fraction": 0.7743333333333333
+            },
+            "first_to_return_memory": {
+              "survived": 40,
+              "born": 53,
+              "removed": 0,
+              "median_center_l2": 0.01768736323487169,
+              "median_sigma_ratio": 1.1618329671211098
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 2,
+      "budget": "five",
+      "samples": 15000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5670412561576355,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.45734739951113523,
+          "early_f1": 0.5285048170729058,
+          "late_f1": 0.4787121122773912,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2423,
+            "update_consequent": 14351,
+            "class_change": 243,
+            "evict": 2418,
+            "adapt": 577
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.5254600701252552,
+          "early_f1": 0.5469895395766411,
+          "late_f1": 0.5677487288534893,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2005,
+            "evict": 2005,
+            "update_consequent": 12997,
+            "class_change": 272,
+            "adapt": 995
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999997,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.49766666666666665,
+          "macro_f1": 0.5447159157461825,
+          "early_f1": 0.5642183662150384,
+          "late_f1": 0.49274982071329865,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2335,
+            "evict": 2335,
+            "update_consequent": 14998,
+            "adapt": 665,
+            "class_change": 306
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.4787121122773912,
+            "target_f1": 0.43084090104965206,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.5642183662150384,
+            "fresh_early_f1": 0.5135158001607513,
+            "early_f1_difference": 0.050702566054287135,
+            "continuing_recovery_delay": 1750,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.0819214382831249,
+              "median_sigma_ratio": 1.1401946453306049
+            }
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 9000,
+          "end": 12000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.507,
+          "macro_f1": 0.6032083565834235,
+          "early_f1": 0.5861180317975526,
+          "late_f1": 0.5263184913127278,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2456,
+            "evict": 2456,
+            "update_consequent": 14698,
+            "class_change": 307,
+            "adapt": 544
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999991,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "B1",
+            "reference_late_f1": 0.5677487288534893,
+            "target_f1": 0.5109738559681404,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.5861180317975526,
+            "fresh_early_f1": 0.39927704298042166,
+            "early_f1_difference": 0.18684098881713096,
+            "continuing_recovery_delay": 750,
+            "fresh_recovery_delay": 2500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 0.9999999999999991,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.019651941402033395,
+              "median_sigma_ratio": 0.9973112624780216
+            }
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 12000,
+          "end": 15000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.49433333333333335,
+          "macro_f1": 0.5688255337348085,
+          "early_f1": 0.5532118657311498,
+          "late_f1": 0.5274751352003964,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2461,
+            "evict": 2461,
+            "update_consequent": 15000,
+            "adapt": 539,
+            "class_change": 325
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999989,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A2",
+            "reference_late_f1": 0.49274982071329865,
+            "target_f1": 0.4434748386419688,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.5532118657311498,
+            "fresh_early_f1": 0.5606842797854034,
+            "early_f1_difference": -0.007472414054253584,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 0.9999999999999989,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.09316035325670463,
+              "median_sigma_ratio": 1.149794282194797
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 2,
+      "budget": "none",
+      "samples": 15000,
+      "final_rules": 101,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.8135591619988443,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.7721493235683043,
+          "early_f1": 0.791996671946751,
+          "late_f1": 0.8556674578228238,
+          "rules_at_start": 0,
+          "rules_at_end": 45,
+          "events": {
+            "create": 45,
+            "update_consequent": 92192,
+            "class_change": 1442,
+            "adapt": 2955
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.8294778992212155,
+          "early_f1": 0.8436973981628433,
+          "late_f1": 0.8209104189891299,
+          "rules_at_start": 45,
+          "rules_at_end": 83,
+          "events": {
+            "adapt": 2962,
+            "update_consequent": 158420,
+            "create": 38,
+            "class_change": 1979
+          },
+          "a1_cohort": {
+            "surviving_at_start": 45,
+            "surviving_at_end": 45,
+            "relative_activation_share": 0.6262589758216136,
+            "dominant_fraction": 0.32766666666666666
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.49766666666666665,
+          "macro_f1": 0.8289196872976481,
+          "early_f1": 0.8436973981628433,
+          "late_f1": 0.8075566104304317,
+          "rules_at_start": 83,
+          "rules_at_end": 89,
+          "events": {
+            "adapt": 2994,
+            "update_consequent": 215072,
+            "class_change": 3240,
+            "create": 6
+          },
+          "a1_cohort": {
+            "surviving_at_start": 45,
+            "surviving_at_end": 45,
+            "relative_activation_share": 0.5643353231402016,
+            "dominant_fraction": 0.774
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.8556674578228238,
+            "target_f1": 0.7701007120405414,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.8436973981628433,
+            "fresh_early_f1": 0.5434555754323196,
+            "early_f1_difference": 0.3002418227305237,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 1500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 45,
+              "surviving_at_end": 45,
+              "relative_activation_share": 0.5643353231402016,
+              "dominant_fraction": 0.774
+            },
+            "first_to_return_memory": {
+              "survived": 45,
+              "born": 44,
+              "removed": 0,
+              "median_center_l2": 0.013682373055787438,
+              "median_sigma_ratio": 1.1398553890779077
+            }
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 9000,
+          "end": 12000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.507,
+          "macro_f1": 0.8177549816976157,
+          "early_f1": 0.8418576719047143,
+          "late_f1": 0.7476000431452918,
+          "rules_at_start": 89,
+          "rules_at_end": 98,
+          "events": {
+            "adapt": 2991,
+            "update_consequent": 248899,
+            "class_change": 3374,
+            "create": 9
+          },
+          "a1_cohort": {
+            "surviving_at_start": 45,
+            "surviving_at_end": 45,
+            "relative_activation_share": 0.4247074647083988,
+            "dominant_fraction": 0.251
+          },
+          "return_analysis": {
+            "reference_phase": "B1",
+            "reference_late_f1": 0.8209104189891299,
+            "target_f1": 0.7388193770902169,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.8418576719047143,
+            "fresh_early_f1": 0.747983870967742,
+            "early_f1_difference": 0.09387380093697228,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 1750,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 83,
+              "surviving_at_end": 83,
+              "relative_activation_share": 0.8660479258093746,
+              "dominant_fraction": 0.929
+            },
+            "first_to_return_memory": {
+              "survived": 83,
+              "born": 15,
+              "removed": 0,
+              "median_center_l2": 0.011764170380537422,
+              "median_sigma_ratio": 0.9978001952344204
+            }
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 12000,
+          "end": 15000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.49433333333333335,
+          "macro_f1": 0.8149619849678007,
+          "early_f1": 0.7978180362326093,
+          "late_f1": 0.8279311724689876,
+          "rules_at_start": 98,
+          "rules_at_end": 101,
+          "events": {
+            "adapt": 2997,
+            "update_consequent": 253906,
+            "class_change": 4385,
+            "create": 3
+          },
+          "a1_cohort": {
+            "surviving_at_start": 45,
+            "surviving_at_end": 45,
+            "relative_activation_share": 0.4820133442545924,
+            "dominant_fraction": 0.7246666666666667
+          },
+          "return_analysis": {
+            "reference_phase": "A2",
+            "reference_late_f1": 0.8075566104304317,
+            "target_f1": 0.7268009493873886,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.7978180362326093,
+            "fresh_early_f1": 0.6587253904222405,
+            "early_f1_difference": 0.13909264581036873,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 1750,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 45,
+              "surviving_at_end": 45,
+              "relative_activation_share": 0.4820133442545924,
+              "dominant_fraction": 0.7246666666666667
+            },
+            "first_to_return_memory": {
+              "survived": 45,
+              "born": 56,
+              "removed": 0,
+              "median_center_l2": 0.017742004625609153,
+              "median_sigma_ratio": 1.1498047698891871
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 3,
+      "budget": "five",
+      "samples": 15000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5778434485535244,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.5930300549643317,
+          "early_f1": 0.6869565217391305,
+          "late_f1": 0.5773897508001554,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2709,
+            "update_consequent": 14633,
+            "adapt": 291,
+            "evict": 2704,
+            "class_change": 257
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5,
+          "macro_f1": 0.42028188191767724,
+          "early_f1": 0.567062818336163,
+          "late_f1": 0.4134795757254788,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2011,
+            "evict": 2011,
+            "update_consequent": 13261,
+            "class_change": 389,
+            "adapt": 989
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000002,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.4886666666666667,
+          "macro_f1": 0.5781670989235275,
+          "early_f1": 0.35732647814910024,
+          "late_f1": 0.5711922481313331,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2370,
+            "evict": 2370,
+            "update_consequent": 15000,
+            "adapt": 630,
+            "class_change": 289
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.5773897508001554,
+            "target_f1": 0.5196507757201398,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.35732647814910024,
+            "fresh_early_f1": 0.40481297185998627,
+            "early_f1_difference": -0.047486493710886035,
+            "continuing_recovery_delay": 1500,
+            "fresh_recovery_delay": 1000,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.11721028737498561,
+              "median_sigma_ratio": 1.1359672545247066
+            }
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 9000,
+          "end": 12000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.5233333333333333,
+          "macro_f1": 0.5941565230890811,
+          "early_f1": 0.5754398113798618,
+          "late_f1": 0.5807153862995138,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2465,
+            "evict": 2465,
+            "update_consequent": 14897,
+            "class_change": 336,
+            "adapt": 535
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000002,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "B1",
+            "reference_late_f1": 0.4134795757254788,
+            "target_f1": 0.3721316181529309,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.5754398113798618,
+            "fresh_early_f1": 0.622373272913057,
+            "early_f1_difference": -0.04693346153319522,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0000000000000002,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.010182258322688416,
+              "median_sigma_ratio": 0.9996169696731175
+            }
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 12000,
+          "end": 15000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.504,
+          "macro_f1": 0.5730529774600795,
+          "early_f1": 0.568922305764411,
+          "late_f1": 0.44561113069781466,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "adapt": 516,
+            "update_consequent": 15000,
+            "create": 2484,
+            "evict": 2484,
+            "class_change": 396
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000007,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A2",
+            "reference_late_f1": 0.5711922481313331,
+            "target_f1": 0.5140730233181998,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.568922305764411,
+            "fresh_early_f1": 0.5544293105268715,
+            "early_f1_difference": 0.014492995237539552,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 750,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0000000000000007,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.1368745557586978,
+              "median_sigma_ratio": 1.1492573409475775
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 3,
+      "budget": "none",
+      "samples": 15000,
+      "final_rules": 93,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.7763178588163295,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.501,
+          "macro_f1": 0.6955645996558111,
+          "early_f1": 0.6077832758788835,
+          "late_f1": 0.5042889779731885,
+          "rules_at_start": 0,
+          "rules_at_end": 44,
+          "events": {
+            "create": 44,
+            "update_consequent": 84671,
+            "adapt": 2956,
+            "class_change": 1093
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5,
+          "macro_f1": 0.7595622711100672,
+          "early_f1": 0.7900007747544232,
+          "late_f1": 0.7921557120500782,
+          "rules_at_start": 44,
+          "rules_at_end": 76,
+          "events": {
+            "create": 32,
+            "update_consequent": 154729,
+            "adapt": 2968,
+            "class_change": 2146
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.6335526906739761,
+            "dominant_fraction": 0.3993333333333333
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.4886666666666667,
+          "macro_f1": 0.812900269361022,
+          "early_f1": 0.6871741397288842,
+          "late_f1": 0.8375939849624061,
+          "rules_at_start": 76,
+          "rules_at_end": 80,
+          "events": {
+            "adapt": 2996,
+            "update_consequent": 197626,
+            "class_change": 2900,
+            "create": 4
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.601765825034545,
+            "dominant_fraction": 0.8633333333333333
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.5042889779731885,
+            "target_f1": 0.45386008017586965,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.6871741397288842,
+            "fresh_early_f1": 0.7162738098591832,
+            "early_f1_difference": -0.029099670130299016,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 44,
+              "surviving_at_end": 44,
+              "relative_activation_share": 0.601765825034545,
+              "dominant_fraction": 0.8633333333333333
+            },
+            "first_to_return_memory": {
+              "survived": 44,
+              "born": 36,
+              "removed": 0,
+              "median_center_l2": 0.014970674950581735,
+              "median_sigma_ratio": 1.1355810308282455
+            }
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 9000,
+          "end": 12000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.5233333333333333,
+          "macro_f1": 0.7911788372280801,
+          "early_f1": 0.8477051571843088,
+          "late_f1": 0.7699769976997699,
+          "rules_at_start": 80,
+          "rules_at_end": 90,
+          "events": {
+            "adapt": 2990,
+            "update_consequent": 225990,
+            "class_change": 3024,
+            "create": 10
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.45589255993118794,
+            "dominant_fraction": 0.335
+          },
+          "return_analysis": {
+            "reference_phase": "B1",
+            "reference_late_f1": 0.7921557120500782,
+            "target_f1": 0.7129401408450704,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.8477051571843088,
+            "fresh_early_f1": 0.6650666666666667,
+            "early_f1_difference": 0.18263849051764214,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 750,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 76,
+              "surviving_at_end": 76,
+              "relative_activation_share": 0.88176177372796,
+              "dominant_fraction": 0.9196666666666666
+            },
+            "first_to_return_memory": {
+              "survived": 76,
+              "born": 14,
+              "removed": 0,
+              "median_center_l2": 0.01156830245437513,
+              "median_sigma_ratio": 1.001149457136791
+            }
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 12000,
+          "end": 15000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.504,
+          "macro_f1": 0.80999923999696,
+          "early_f1": 0.7624645219446238,
+          "late_f1": 0.7897576592741852,
+          "rules_at_start": 90,
+          "rules_at_end": 93,
+          "events": {
+            "adapt": 2997,
+            "update_consequent": 232594,
+            "class_change": 3251,
+            "create": 3
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.5147641281910617,
+            "dominant_fraction": 0.8356666666666667
+          },
+          "return_analysis": {
+            "reference_phase": "A2",
+            "reference_late_f1": 0.8375939849624061,
+            "target_f1": 0.7538345864661655,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.7624645219446238,
+            "fresh_early_f1": 0.6895517126730999,
+            "early_f1_difference": 0.07291280927152388,
+            "continuing_recovery_delay": 750,
+            "fresh_recovery_delay": 1500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 44,
+              "surviving_at_end": 44,
+              "relative_activation_share": 0.5147641281910617,
+              "dominant_fraction": 0.8356666666666667
+            },
+            "first_to_return_memory": {
+              "survived": 44,
+              "born": 49,
+              "removed": 0,
+              "median_center_l2": 0.02043112481635425,
+              "median_sigma_ratio": 1.148886982299576
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 4,
+      "budget": "five",
+      "samples": 15000,
+      "final_rules": 5,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.5685573973663481,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.499,
+          "macro_f1": 0.5473560517038778,
+          "early_f1": 0.36191660947151677,
+          "late_f1": 0.5305247887361549,
+          "rules_at_start": 0,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2366,
+            "update_consequent": 14512,
+            "adapt": 634,
+            "class_change": 337,
+            "evict": 2361
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.5115243063919575,
+          "early_f1": 0.485718446778686,
+          "late_f1": 0.597157543627838,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2025,
+            "evict": 2025,
+            "update_consequent": 13313,
+            "adapt": 975,
+            "class_change": 214
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000002,
+            "dominant_fraction": 1.0
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.495,
+          "macro_f1": 0.587048559881968,
+          "early_f1": 0.5554531085353003,
+          "late_f1": 0.6094255840862857,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2140,
+            "evict": 2140,
+            "update_consequent": 14999,
+            "adapt": 860,
+            "class_change": 218
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 0.9999999999999993,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.5305247887361549,
+            "target_f1": 0.47747230986253947,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.5554531085353003,
+            "fresh_early_f1": 0.6794871794871795,
+            "early_f1_difference": -0.12403407095187924,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 0.9999999999999993,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.07281354859425193,
+              "median_sigma_ratio": 1.1406720882103092
+            }
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 9000,
+          "end": 12000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.493,
+          "macro_f1": 0.4750129083904735,
+          "early_f1": 0.4067120295698925,
+          "late_f1": 0.5055071599853684,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "create": 2239,
+            "evict": 2239,
+            "update_consequent": 14817,
+            "adapt": 761,
+            "class_change": 222
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000004,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "B1",
+            "reference_late_f1": 0.597157543627838,
+            "target_f1": 0.5374417892650543,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.4067120295698925,
+            "fresh_early_f1": 0.6686868686868687,
+            "early_f1_difference": -0.26197483911697617,
+            "continuing_recovery_delay": 1000,
+            "fresh_recovery_delay": 500,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0000000000000004,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.014679974351489702,
+              "median_sigma_ratio": 1.0007369021626487
+            }
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 12000,
+          "end": 15000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.5143333333333333,
+          "macro_f1": 0.5543912571776349,
+          "early_f1": 0.5214123652864435,
+          "late_f1": 0.5518587391734097,
+          "rules_at_start": 5,
+          "rules_at_end": 5,
+          "events": {
+            "adapt": 754,
+            "update_consequent": 15000,
+            "create": 2246,
+            "evict": 2246,
+            "class_change": 388
+          },
+          "a1_cohort": {
+            "surviving_at_start": 5,
+            "surviving_at_end": 5,
+            "relative_activation_share": 1.0000000000000002,
+            "dominant_fraction": 1.0
+          },
+          "return_analysis": {
+            "reference_phase": "A2",
+            "reference_late_f1": 0.6094255840862857,
+            "target_f1": 0.5484830256776572,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.5214123652864435,
+            "fresh_early_f1": 0.44893102372034954,
+            "early_f1_difference": 0.07248134156609398,
+            "continuing_recovery_delay": 1750,
+            "fresh_recovery_delay": null,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 5,
+              "surviving_at_end": 5,
+              "relative_activation_share": 1.0000000000000002,
+              "dominant_fraction": 1.0
+            },
+            "first_to_return_memory": {
+              "survived": 5,
+              "born": 0,
+              "removed": 0,
+              "median_center_l2": 0.09469134995252869,
+              "median_sigma_ratio": 1.1476201876182839
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 4,
+      "budget": "none",
+      "samples": 15000,
+      "final_rules": 94,
+      "instrumentation_checked": false,
+      "global_macro_f1": 0.8032239467300719,
+      "phases": [
+        {
+          "name": "A1",
+          "concept": "A",
+          "start": 0,
+          "end": 3000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.499,
+          "macro_f1": 0.6806425892235474,
+          "early_f1": 0.6487157702110973,
+          "late_f1": 0.8156430850125844,
+          "rules_at_start": 0,
+          "rules_at_end": 44,
+          "events": {
+            "create": 44,
+            "update_consequent": 86607,
+            "adapt": 2956,
+            "class_change": 1062
+          },
+          "a1_cohort": null
+        },
+        {
+          "name": "B1",
+          "concept": "B",
+          "start": 3000,
+          "end": 6000,
+          "returning": false,
+          "samples": 3000,
+          "class_1_fraction": 0.5076666666666667,
+          "macro_f1": 0.8444462112282182,
+          "early_f1": 0.849681926957442,
+          "late_f1": 0.8457278639520114,
+          "rules_at_start": 44,
+          "rules_at_end": 76,
+          "events": {
+            "create": 32,
+            "update_consequent": 156257,
+            "adapt": 2968,
+            "class_change": 1807
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.6125897149893766,
+            "dominant_fraction": 0.337
+          }
+        },
+        {
+          "name": "A2",
+          "concept": "A",
+          "start": 6000,
+          "end": 9000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.495,
+          "macro_f1": 0.8306558286396997,
+          "early_f1": 0.8057194588986496,
+          "late_f1": 0.8463379917184266,
+          "rules_at_start": 76,
+          "rules_at_end": 79,
+          "events": {
+            "adapt": 2997,
+            "update_consequent": 197015,
+            "class_change": 2837,
+            "create": 3
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.6002501664824846,
+            "dominant_fraction": 0.8336666666666667
+          },
+          "return_analysis": {
+            "reference_phase": "A1",
+            "reference_late_f1": 0.8156430850125844,
+            "target_f1": 0.734078776511326,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.8057194588986496,
+            "fresh_early_f1": 0.7159954559272949,
+            "early_f1_difference": 0.08972400297135474,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 750,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 44,
+              "surviving_at_end": 44,
+              "relative_activation_share": 0.6002501664824846,
+              "dominant_fraction": 0.8336666666666667
+            },
+            "first_to_return_memory": {
+              "survived": 44,
+              "born": 35,
+              "removed": 0,
+              "median_center_l2": 0.015287257316487016,
+              "median_sigma_ratio": 1.139725431382005
+            }
+          }
+        },
+        {
+          "name": "B2",
+          "concept": "B",
+          "start": 9000,
+          "end": 12000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.493,
+          "macro_f1": 0.8243028304655726,
+          "early_f1": 0.8241760060235233,
+          "late_f1": 0.8436397459747258,
+          "rules_at_start": 79,
+          "rules_at_end": 91,
+          "events": {
+            "adapt": 2988,
+            "update_consequent": 226487,
+            "class_change": 3138,
+            "create": 12
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.45730254234114126,
+            "dominant_fraction": 0.277
+          },
+          "return_analysis": {
+            "reference_phase": "B1",
+            "reference_late_f1": 0.8457278639520114,
+            "target_f1": 0.7611550775568102,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.8241760060235233,
+            "fresh_early_f1": 0.6370537510276189,
+            "early_f1_difference": 0.1871222549959044,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": 1000,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 76,
+              "surviving_at_end": 76,
+              "relative_activation_share": 0.870297906142181,
+              "dominant_fraction": 0.9323333333333333
+            },
+            "first_to_return_memory": {
+              "survived": 76,
+              "born": 15,
+              "removed": 0,
+              "median_center_l2": 0.011391357783981731,
+              "median_sigma_ratio": 1.0052437579055113
+            }
+          }
+        },
+        {
+          "name": "A3",
+          "concept": "A",
+          "start": 12000,
+          "end": 15000,
+          "returning": true,
+          "samples": 3000,
+          "class_1_fraction": 0.5143333333333333,
+          "macro_f1": 0.8181730473084046,
+          "early_f1": 0.8284425854519313,
+          "late_f1": 0.8003064684402712,
+          "rules_at_start": 91,
+          "rules_at_end": 94,
+          "events": {
+            "adapt": 2997,
+            "update_consequent": 233805,
+            "class_change": 3543,
+            "create": 3
+          },
+          "a1_cohort": {
+            "surviving_at_start": 44,
+            "surviving_at_end": 44,
+            "relative_activation_share": 0.5118147290058648,
+            "dominant_fraction": 0.7816666666666666
+          },
+          "return_analysis": {
+            "reference_phase": "A2",
+            "reference_late_f1": 0.8463379917184266,
+            "target_f1": 0.761704192546584,
+            "consecutive_windows": 2,
+            "window": 250,
+            "continuing_early_f1": 0.8284425854519313,
+            "fresh_early_f1": 0.713015956312829,
+            "early_f1_difference": 0.11542662913910229,
+            "continuing_recovery_delay": 500,
+            "fresh_recovery_delay": null,
+            "first_occurrence_cohort": {
+              "surviving_at_start": 44,
+              "surviving_at_end": 44,
+              "relative_activation_share": 0.5118147290058648,
+              "dominant_fraction": 0.7816666666666666
+            },
+            "first_to_return_memory": {
+              "survived": 44,
+              "born": 50,
+              "removed": 0,
+              "median_center_l2": 0.02082405011714344,
+              "median_sigma_ratio": 1.1471007859991154
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
