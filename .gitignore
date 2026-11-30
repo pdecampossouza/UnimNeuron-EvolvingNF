@@ -219,3 +219,10 @@ __marimo__/
 /results/5_complexity/*.csv
 /results/6_retention/*.csv
 /results/6_recurring_drift/*.csv
+
+# Point 7: keep compact evidence; regenerate per-run details when needed.
+/results/7_rule_budget/quick/
+/results/7_rule_budget/full/*_seed*_limit*/
+/results/7_rule_budget/**/*.csv
+/results/7_rule_budget/**/*.csv.gz
+/results/7_rule_budget/**/*.zip

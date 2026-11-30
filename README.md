@@ -153,6 +153,36 @@ comparisons, are in `experiments/recurring_drift.py`. The executed notebook is
 `experiments/6_recurring_drift.ipynb`; reproducible outputs are in
 `results/6_recurring_drift/`.
 
+### Point 7: compare rule budgets
+
+`experiments/rule_budget.py` compares `max_rules=5`, `10`, `20`, and `None`
+on the same AAA/ABB/ABA/ABABA streams as point 6, using five paired seeds and
+3,000 observations per phase (80 runs; 840,000 evaluated observations). It keeps
+the original support-based eviction policy and uses no stream-wide scaling.
+
+The Portuguese walkthrough is `experiments/7_rule_budget.ipynb`. It explains
+the existing pipeline, review findings, experimental design, results and limits.
+See `docs/revisao_pontos_foto.md` for the review of the photographed checklist.
+
+```bash
+python experiments/rule_budget.py --workers 4 --output results/7_rule_budget/new_run
+python -m unittest discover -s tests -v
+```
+
+Full outputs go to `results/7_rule_budget/full/`; `--quick` uses a separate
+`quick/` directory with one seed and 500 observations per phase. Both refuse to
+overwrite existing directories; use `--output results/7_rule_budget/new_run`
+to repeat. Default outputs are compact JSON summaries and figures, without CSVs.
+The notebook reads its tables directly from the JSON. Optional `--details`
+enables local audit logs, which are ignored by Git. The completed run's logs
+are retained in one local `local_details.zip`, also ignored by Git.
+The verifier reads that archive or optional logs to recompute F1 and lifecycles.
+For a new independent audit, run the experiment with `--details` first.
+For notebook execution, also install `requirements-notebooks.txt`.
+
+Point-7 implementation, review and walkthrough received OpenAI Codex assistance
+on 2026-11-30. Review and understand the code and results before submission.
+
 Setup:
     python -m venv venv
     .\venv\Scripts\Activate.ps1

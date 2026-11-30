@@ -1,0 +1,417 @@
+{
+  "passed": true,
+  "runs_verified": 80,
+  "observations_verified": 840000,
+  "published_point6_matches": 40,
+  "checks": [
+    "F1 from independent 2x2 confusion matrix",
+    "phase F1",
+    "event ID replay per sample",
+    "budget after every update",
+    "immediate/resident eviction accounting",
+    "paired stream hashes",
+    "published point-6 F1 and final rule counts"
+  ],
+  "runs": [
+    {
+      "case": "AAA_seed0_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "AAA_seed0_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "AAA_seed0_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "AAA_seed0_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "AAA_seed1_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "AAA_seed1_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "AAA_seed1_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "AAA_seed1_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "AAA_seed2_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "AAA_seed2_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "AAA_seed2_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "AAA_seed2_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "AAA_seed3_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "AAA_seed3_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "AAA_seed3_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "AAA_seed3_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "AAA_seed4_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "AAA_seed4_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "AAA_seed4_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "AAA_seed4_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABB_seed0_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABB_seed0_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABB_seed0_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABB_seed0_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABB_seed1_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABB_seed1_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABB_seed1_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABB_seed1_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABB_seed2_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABB_seed2_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABB_seed2_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABB_seed2_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABB_seed3_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABB_seed3_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABB_seed3_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABB_seed3_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABB_seed4_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABB_seed4_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABB_seed4_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABB_seed4_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABA_seed0_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABA_seed0_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABA_seed0_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABA_seed0_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABA_seed1_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABA_seed1_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABA_seed1_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABA_seed1_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABA_seed2_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABA_seed2_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABA_seed2_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABA_seed2_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABA_seed3_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABA_seed3_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABA_seed3_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABA_seed3_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABA_seed4_limit5",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABA_seed4_limit10",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABA_seed4_limit20",
+      "samples": 9000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABA_seed4_limitnone",
+      "samples": 9000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABABA_seed0_limit5",
+      "samples": 15000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABABA_seed0_limit10",
+      "samples": 15000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABABA_seed0_limit20",
+      "samples": 15000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABABA_seed0_limitnone",
+      "samples": 15000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABABA_seed1_limit5",
+      "samples": 15000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABABA_seed1_limit10",
+      "samples": 15000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABABA_seed1_limit20",
+      "samples": 15000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABABA_seed1_limitnone",
+      "samples": 15000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABABA_seed2_limit5",
+      "samples": 15000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABABA_seed2_limit10",
+      "samples": 15000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABABA_seed2_limit20",
+      "samples": 15000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABABA_seed2_limitnone",
+      "samples": 15000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABABA_seed3_limit5",
+      "samples": 15000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABABA_seed3_limit10",
+      "samples": 15000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABABA_seed3_limit20",
+      "samples": 15000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABABA_seed3_limitnone",
+      "samples": 15000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABABA_seed4_limit5",
+      "samples": 15000,
+      "published_point6_match": true
+    },
+    {
+      "case": "ABABA_seed4_limit10",
+      "samples": 15000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABABA_seed4_limit20",
+      "samples": 15000,
+      "published_point6_match": null
+    },
+    {
+      "case": "ABABA_seed4_limitnone",
+      "samples": 15000,
+      "published_point6_match": true
+    }
+  ]
+}
