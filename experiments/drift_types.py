@@ -24,7 +24,7 @@ drift types (same seed, start and rule limit). None means it never got there.
 Run:          python experiments/drift_types.py
 Quick check:  python experiments/drift_types.py --quick
 The seeds run in parallel, one per processor core.
-Results:      results/7_drift_types/
+Results:      results/5_drift_types/
 """
 
 import csv
@@ -43,7 +43,7 @@ from ENF_UnimNeuron_Safe import EvolvingNeuroFuzzyUnimSafe
 from src.instrumented import InstrumentedSafe
 from src.streams import CONCEPTS, DRIFT_TYPES, drift_stream
 
-OUT = ROOT / "results" / "7_drift_types"
+OUT = ROOT / "results" / "5_drift_types"
 SIZE = 20000
 POSITIONS = {"early": 2000, "late": 10000}
 WIDTH = 2000
@@ -268,7 +268,7 @@ def latex_table(report):
 def setup(quick):
     global OUT, SIZE, POSITIONS, WIDTH, SEEDS
     if quick:
-        OUT, SIZE, SEEDS = ROOT / "results" / "7_drift_types" / "quick", 4000, (0,)
+        OUT, SIZE, SEEDS = ROOT / "results" / "5_drift_types" / "quick", 4000, (0,)
         POSITIONS, WIDTH = {"early": 1000, "late": 2000}, 500
 
 
