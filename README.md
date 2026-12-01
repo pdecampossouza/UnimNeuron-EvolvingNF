@@ -73,8 +73,6 @@ python experiments/retention_recurring.py
 ```
  
 Scripts with a `--quick` option run a short version for testing.
-`rule_budget.py` does not overwrite an existing results folder; use
-`--output <new folder>` to run it again.
  
 ## Protocol
  

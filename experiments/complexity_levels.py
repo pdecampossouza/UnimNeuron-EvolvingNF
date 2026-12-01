@@ -23,6 +23,7 @@ import numpy as np
 from baseline_sine import PARAMETERS, ROOT, plt
 from ENF_UnimNeuron_Safe import EvolvingNeuroFuzzyUnimSafe
 from src.instrumented import InstrumentedSafe
+from src.preprocessing import causal_minmax
 from src.streams import COMPLEXITY_LEVELS, bayes_accuracy, gaussian_clouds
 
 OUT = ROOT / "results" / "5_complexity"
@@ -39,9 +40,7 @@ COLOURS = {"simple": "#1e8449", "medium": "#d68910", "overlap": "#c0392b"}
 
 def load(level, size):
     x, y = gaussian_clouds(size, COMPLEXITY_LEVELS[level], SEED)
-    span = np.ptp(x, axis=0)
-    span[span == 0] = 1
-    return (x - x.min(axis=0)) / span, y
+    return causal_minmax(x), y
 
 
 def run(tag, x, y, limit):
@@ -169,6 +168,7 @@ def plot_results(curves, size):
                      lw=1.2, label=level)
         for ax, limit in ((axes[1], "uncapped"), (axes[2], "capped")):
             ax.plot(t, curves[level][limit]["f1"], color=colour, lw=1.0, label=level)
+            # Balanced, symmetric classes: the Bayes classifier has the same macro-F1 as accuracy.
             ax.axhline(bayes_accuracy(COMPLEXITY_LEVELS[level]), color=colour, ls=":", lw=1.0)
     axes[0].set(ylabel="Active rules", title="Without a rule limit")
     axes[1].set(ylabel=f"Macro-F1 (last {WINDOW})", ylim=(0, 1.02), title="Without a rule limit")
@@ -178,7 +178,7 @@ def plot_results(curves, size):
         ax.grid(alpha=0.3)
         ax.legend(loc="lower right", fontsize=8)
     fig.suptitle("UnimNeuron-Safe on three streams of increasing class overlap "
-                 "(dotted: best possible accuracy)", fontsize=10)
+                 "(dotted: Bayes classifier, whose macro-F1 equals its accuracy here)", fontsize=10)
     for ext in ("pdf", "png"):
         fig.savefig(OUT / f"complexity_rule_evolution.{ext}", dpi=200)
     plt.close(fig)

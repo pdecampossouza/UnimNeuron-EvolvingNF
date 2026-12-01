@@ -25,6 +25,7 @@ from river.datasets import synth
 from baseline_sine import PARAMETERS, ROOT, plt
 from ENF_UnimNeuron_Safe import EvolvingNeuroFuzzyUnimSafe
 from src.instrumented import InstrumentedSafe
+from src.preprocessing import causal_minmax
 
 OUT = ROOT / "results" / "3_drift_agrawal"
 SIZE = 20000
@@ -43,7 +44,7 @@ EVENT_FIELDS = ("sample", "event", "rule_id", "related_rule_id", "previous_class
 
 
 def agrawal_drift_data():
-    """Same preparation as exp_sota_comparison: first-seen label codes, stream-wide min-max."""
+    """First-seen label codes as in exp_sota_comparison; min-max only uses samples already seen."""
     stream = synth.ConceptDriftStream(
         stream=synth.Agrawal(classification_function=0, seed=1),
         drift_stream=synth.Agrawal(classification_function=2, seed=2),
@@ -53,9 +54,7 @@ def agrawal_drift_data():
     features = tuple(rows[0])
     x = np.array([[row[key] for key in features] for row in rows], dtype=float)
     codes = {label: i for i, label in enumerate(dict.fromkeys(labels))}
-    span = np.ptp(x, axis=0)
-    span[span == 0] = 1
-    return (x - x.min(axis=0)) / span, np.array([codes[y] for y in labels]), features
+    return causal_minmax(x), np.array([codes[y] for y in labels]), features
 
 
 def run(name, x, y, limit):

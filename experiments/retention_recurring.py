@@ -15,7 +15,7 @@ from src.streams import CONCEPTS, recurring_stream
 OUT = ROOT / "results" / "6_retention"
 BUDGET = 5
 SCENARIOS = ("ABA", "ABABA")
-NAMES = {"support": "Suporte", "lru": "LRU", "fifo": "FIFO"}
+NAMES = {"support": "Support", "lru": "LRU", "fifo": "FIFO"}
 
 
 def run(x, y, phases, seed, policy):
@@ -123,9 +123,9 @@ def plot(cases):
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.5), layout="constrained")
     phases = ("A2", "B2", "A3")
     for ax, metric, title, ylabel in (
-        (axes[0], lambda r: r["early_f1"], "Desempenho logo após o regresso", "Macro-F1 nos primeiros 500"),
+        (axes[0], lambda r: r["early_f1"], "Performance right after the return", "Macro-F1 in the first 500 samples"),
         (axes[1], lambda r: len(r["cohort"]["survived_at_start_ids"]),
-         "Retenção das regras anteriores", "IDs sobreviventes no regresso"),
+         "Rules kept from earlier phases", "Surviving rule IDs at the return"),
     ):
         for j, policy in enumerate(POLICIES):
             for i, phase in enumerate(phases):

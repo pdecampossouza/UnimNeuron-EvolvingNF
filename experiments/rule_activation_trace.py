@@ -15,7 +15,7 @@ from time import perf_counter
 import numpy as np
 import river
 
-from baseline_sine import PARAMETERS, ROOT
+from baseline_sine import PARAMETERS
 from drift_agrawal import agrawal_drift_data
 from rule_memory import OUT, PHASES, SOURCE, write_rows
 from src.instrumented import InstrumentedSafe

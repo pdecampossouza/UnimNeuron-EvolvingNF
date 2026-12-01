@@ -1,11 +1,11 @@
-"""Point 7: paired comparisons of max_rules=5, 10, 20 and None.
+"""Point 7: compare max_rules = 5, 10, 20 and None on the point-6 streams.
 
-Reuse the point-6 generator, concepts, phases, seeds and Safe parameters. Only
-the rule budget changes; the original support-based eviction policy is kept.
-Run from the repository root: python experiments/rule_budget.py --workers 4
-Default outputs are compact JSON and figures. --details additionally writes
-local per-run logs for independent auditing; these are excluded from Git.
-Use --quick for a separate smoke run. Existing outputs are never overwritten.
+Same generator, phases, seeds and parameters as point 6; only the rule limit
+changes, and the original support-based eviction is kept.
+
+Run from the repository root:
+    python experiments/rule_budget.py --workers 4
+    python experiments/rule_budget.py --quick      # one seed, short phases
 """
 
 import argparse
@@ -14,7 +14,6 @@ import gzip
 import hashlib
 import json
 import platform
-import subprocess
 import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -183,11 +182,11 @@ def run_budget(scenario, seed, limit, phase_size, out, check_reference=False):
 
 
 def run_job(job):
-    scenario, seed, phase_size, out, details = job
+    # All four limits for one scenario and seed; seed 0 is also checked against the original model.
+    scenario, seed, phase_size = job
     runs, windows = [], []
     for limit in LIMITS:
-        case_out = out / f"{scenario}_seed{seed}_limit{budget_name(limit)}" if details else None
-        case, rows = run_budget(scenario, seed, limit, phase_size, case_out,
+        case, rows = run_budget(scenario, seed, limit, phase_size, None,
                                 check_reference=(seed == SEEDS[0]))
         runs.append(case)
         windows.extend(rows)
@@ -235,18 +234,18 @@ def plot_results(runs, windows, phase_size, out):
                                    for seed in seeds])
                 mean = matrix.mean(axis=0)
                 sd = matrix.std(axis=0, ddof=1) if len(seeds) > 1 else np.zeros(len(times))
-                label = "Sem limite" if limit is None else f"Limite {limit}"
+                label = "No limit" if limit is None else f"Limit {limit}"
                 ax.plot(times, mean, color=COLOURS[limit], label=label, lw=1.2)
                 ax.fill_between(times, mean - sd, mean + sd, color=COLOURS[limit], alpha=0.10)
         for ax in axes[row]:
             for boundary in range(phase_size, len(scenario) * phase_size, phase_size):
                 ax.axvline(boundary, color="0.6", ls="--", lw=0.7)
-            ax.set(xlabel="Observação", title=scenario, xlim=(0, len(scenario) * phase_size))
+            ax.set(xlabel="Sample", title=scenario, xlim=(0, len(scenario) * phase_size))
             ax.grid(alpha=0.2)
-        axes[row, 0].set(ylabel=f"Macro-F1 por {WINDOW} exemplos", ylim=(0, 1))
-        axes[row, 1].set(ylabel="Regras ativas no fim da janela")
+        axes[row, 0].set(ylabel=f"Macro-F1 per {WINDOW} samples", ylim=(0, 1))
+        axes[row, 1].set(ylabel="Active rules at the end of the window")
     axes[0, 0].legend(ncol=2, fontsize=8)
-    fig.suptitle("Ponto 7: efeito do limite de regras (média ± desvio padrão entre seeds)")
+    fig.suptitle("Effect of the rule limit (mean ± SD over seeds)")
     for ext in ("png", "pdf"):
         fig.savefig(out / f"budget_evolution.{ext}", dpi=160)
     plt.close(fig)
@@ -257,16 +256,16 @@ def plot_results(runs, windows, phase_size, out):
         cases = [r for r in selected if r["max_rules"] == limit]
         for j, case in enumerate(cases):
             axes[0].scatter(i, case["events"].get("create", 0), color=COLOURS[limit], alpha=0.7,
-                            label="Criações (cada seed)" if i == j == 0 else None)
+                            label="Created (each seed)" if i == j == 0 else None)
             axes[0].scatter(i + 0.17, case["events"].get("immediate_eviction", 0), marker="x",
                             color="0.25", alpha=0.7,
-                            label="Remoções imediatas" if i == j == 0 else None)
+                            label="Removed immediately" if i == j == 0 else None)
             axes[1].scatter(case["mean_active_rules"], case["global_macro_f1"],
                             color=COLOURS[limit], label=budget_name(limit) if j == 0 else None)
-    axes[0].set(xticks=range(4), xticklabels=["5", "10", "20", "Sem limite"],
-                xlabel="Limite de regras", ylabel="Número de eventos", title="ABABA: criações e rejeições")
-    axes[1].set(xlabel="Média de regras ativas", ylabel="Macro-F1 global",
-                title="ABABA: desempenho e tamanho da base de regras")
+    axes[0].set(xticks=range(4), xticklabels=["5", "10", "20", "None"],
+                xlabel="Rule limit", ylabel="Number of events", title="ABABA: created and rejected rules")
+    axes[1].set(xlabel="Mean active rules", ylabel="Overall macro-F1",
+                title="ABABA: performance and rule base size")
     for ax in axes:
         ax.grid(alpha=0.2)
         ax.legend(fontsize=8)
@@ -278,27 +277,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quick", action="store_true", help="one seed, 500 observations per phase")
     parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--details", action="store_true", help="save local per-run audit logs (ignored by Git)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers must be positive")
     out = args.output or ROOT / "results" / "7_rule_budget" / ("quick" if args.quick else "full")
     out = out.resolve()
-    out.mkdir(parents=True, exist_ok=False)
+    out.mkdir(parents=True, exist_ok=True)
     seeds = SEEDS[:1] if args.quick else SEEDS
     phase_size = 500 if args.quick else PHASE_SIZE
-    revision = None
-    if (ROOT / ".git").exists():
-        try:
-            revision = subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], cwd=ROOT, stderr=subprocess.DEVNULL, text=True
-            ).strip()
-        except (FileNotFoundError, subprocess.CalledProcessError):
-            pass  # The source hashes also identify runs outside a Git checkout.
-    sources = ("ENF_UnimNeuron_Safe.py", "src/instrumented.py", "src/streams.py",
-               "experiments/recurring_drift.py", "experiments/rule_budget.py")
-    manifest = dict(base_revision=revision, quick=args.quick, scenarios=SCENARIOS, seeds=seeds,
+    manifest = dict(quick=args.quick, scenarios=SCENARIOS, seeds=seeds,
                     phase_size=phase_size, window=WINDOW, limits=LIMITS, parameters=PARAMETERS,
                     concepts=CONCEPTS, scaling="none; generator is already in [0,1]",
                     eviction_policy="original: minimum accumulated support; first on ties",
@@ -306,9 +294,8 @@ def main():
                     reference_checks="predictions/counts at every step and final parameters, seed 0, all scenarios/budgets",
                     versions=dict(python=platform.python_version(), numpy=np.__version__,
                                   matplotlib=matplotlib.__version__),
-                    source_sha256={p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in sources},
                     runs=[])
-    jobs = [(scenario, seed, phase_size, out, args.details) for scenario in SCENARIOS for seed in seeds]
+    jobs = [(scenario, seed, phase_size) for scenario in SCENARIOS for seed in seeds]
     windows = []
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for job, (cases, rows) in zip(jobs, pool.map(run_job, jobs)):
@@ -319,7 +306,6 @@ def main():
     aggregates, differences = aggregate(manifest["runs"], SCENARIOS, seeds)
     manifest["aggregates"] = aggregates
     manifest["paired_differences"] = differences
-    manifest["detailed_logs_saved"] = args.details
     plot_results(manifest["runs"], windows, phase_size, out)
     manifest["total_observations"] = sum(r["samples"] for r in manifest["runs"])
     (out / "summary.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

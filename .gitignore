@@ -224,9 +224,5 @@ __marimo__/
 # Point 5: quick test run
 /results/5_drift_types/quick/
 
-# Point 7: keep compact evidence; regenerate per-run details when needed.
+# Point 7: quick test run
 /results/7_rule_budget/quick/
-/results/7_rule_budget/full/*_seed*_limit*/
-/results/7_rule_budget/**/*.csv
-/results/7_rule_budget/**/*.csv.gz
-/results/7_rule_budget/**/*.zip

@@ -13,13 +13,14 @@ from river.datasets import synth
 from baseline_sine import PARAMETERS, ROOT, plt
 from drift_agrawal import agrawal_drift_data
 from src.eviction import POLICIES, RetentionSafe
+from src.preprocessing import causal_minmax
 
 OUT = ROOT / "results" / "6_retention"
 PHASE = 5000
 WINDOW = 250
 REFERENCE = 1000
 FRACTION = 0.90
-NAMES = dict(support="Suporte", lru="LRU", fifo="FIFO")
+NAMES = dict(support="Support", lru="LRU", fifo="FIFO")
 
 
 def recurrent_data(seed):
@@ -29,9 +30,7 @@ def recurrent_data(seed):
         for features, label in stream.take(PHASE):
             x.append(list(features.values()))
             y.append(label)
-    x = np.asarray(x, dtype=float)
-    span = np.ptp(x, axis=0)
-    return (x - x.min(axis=0)) / np.where(span == 0, 1, span), np.asarray(y, dtype=int)
+    return causal_minmax(x), np.asarray(y, dtype=int)
 
 
 def macro_f1(y, pred):
@@ -156,8 +155,8 @@ def write_csv(path, header, rows):
 def plot(report, curves):
     fig, axes = plt.subplots(2, 2, figsize=(11.5, 7), layout="constrained")
     for name, ax, title in (
-        ("ab_42_5", axes[0, 0], "A→B gradual · 5 regras"),
-        ("aba_42_5", axes[0, 1], "A–B–A abrupto · 5 regras · seed 42"),
+        ("ab_42_5", axes[0, 0], "A→B gradual · 5 rules"),
+        ("aba_42_5", axes[0, 1], "A–B–A abrupt · 5 rules · seed 42"),
     ):
         for policy, rows in curves[name].items():
             y, p = np.array([(r[1], r[2]) for r in rows]).T
@@ -168,7 +167,7 @@ def plot(report, curves):
         else:
             for boundary in (5000, 10000):
                 ax.axvline(boundary, color="0.5", linestyle=":")
-        ax.set(title=title, xlabel="Observação", ylabel="Macro-F1 por 250 observações", ylim=(0, 1))
+        ax.set(title=title, xlabel="Sample", ylabel="Macro-F1 per 250 samples", ylim=(0, 1))
         ax.legend()
 
     aba = [case for case in report["cases"] if case["scenario"] == "aba"]
@@ -182,11 +181,11 @@ def plot(report, curves):
         axes[1, 1].plot([c["budget"] for c in selected],
                         [c["runs"][policy]["phase_f1"]["A2"] for c in selected],
                         marker="o", label=NAMES[policy])
-    axes[1, 0].set(title="A2 · peso das regras presentes no fim de A1",
+    axes[1, 0].set(title="A2 · weight of the rules kept from A1",
                    xticks=range(3), xticklabels=list(NAMES.values()),
-                   ylabel="Fração média da ativação", ylim=(-0.03, 1.03))
-    axes[1, 1].set(title="A2 · sensibilidade ao orçamento · seed 42",
-                   xlabel="Limite de regras", ylabel="Macro-F1", xticks=[5, 10, 20], ylim=(0, 1))
+                   ylabel="Mean share of activation", ylim=(-0.03, 1.03))
+    axes[1, 1].set(title="A2 · effect of the rule limit · seed 42",
+                   xlabel="Rule limit", ylabel="Macro-F1", xticks=[5, 10, 20], ylim=(0, 1))
     for ax in axes[1]:
         ax.legend()
     fig.savefig(OUT / "retention.png", dpi=150)
@@ -210,7 +209,7 @@ def main():
             phases = dict(A1=(0, PHASE), B=(PHASE, 2*PHASE), A2=(2*PHASE, 3*PHASE))
         else:
             x, y, _ = agrawal_drift_data()
-            phases = {"A": (0, 1999), "Transição": (1999, 3000), "B": (3000, len(y))}
+            phases = {"A": (0, 1999), "Transition": (1999, 3000), "B": (3000, len(y))}
         case = dict(scenario=scenario, seed=seed, budget=budget, samples=len(y), phases=phases, runs={})
         key = f"{scenario}_{seed}_{budget}"
         curves[key] = {}

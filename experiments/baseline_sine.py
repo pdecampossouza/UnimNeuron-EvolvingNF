@@ -18,6 +18,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from ENF_UnimNeuron_Safe import EvolvingNeuroFuzzyUnimSafe
+from src.preprocessing import causal_minmax
 
 OUT = ROOT / "results" / "1_baseline_sine"
 SEED = 42
@@ -26,14 +27,12 @@ PARAMETERS = dict(safe_threshold=0.07, min_firing_for_update=0.05,
 
 
 def sine_data(size):
-    # Match the original experiment: first-seen label encoding and stream-wide min-max.
+    # First-seen label encoding as in the original; min-max only uses samples already seen.
     rows, labels = zip(*synth.Sine(seed=SEED).take(size))
     features = tuple(rows[0])
     x = np.array([[row[key] for key in features] for row in rows], dtype=float)
     codes = {label: i for i, label in enumerate(dict.fromkeys(labels))}
-    span = np.ptp(x, axis=0)
-    span[span == 0] = 1
-    return (x - x.min(axis=0)) / span, np.array([codes[y] for y in labels])
+    return causal_minmax(x), np.array([codes[y] for y in labels])
 
 
 def run(x, y, limit):

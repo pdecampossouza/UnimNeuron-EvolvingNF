@@ -124,23 +124,23 @@ def plot(short_runs):
     fig, axes = plt.subplots(2, 2, figsize=(11, 6.8), constrained_layout=True)
     for ax, (summary, _, churn, _) in zip(axes[0], short_runs):
         edges = 250 * np.arange(churn.shape[1] + 1)
-        ax.stairs(churn[0], edges, baseline=None, label="Criações")
-        ax.stairs(churn[1], edges, baseline=None, linestyle="--", label="Saídas")
-        ax.set(title="Limite de 5" if summary["max_rules"] else "Sem limite",
-               xlabel="Observação", ylabel="Eventos por 250 observações", xlim=(0, 5000))
+        ax.stairs(churn[0], edges, baseline=None, label="Created")
+        ax.stairs(churn[1], edges, baseline=None, linestyle="--", label="Removed")
+        ax.set(title="Limit of 5" if summary["max_rules"] else "No limit",
+               xlabel="Sample", ylabel="Events per 250 samples", xlim=(0, 5000))
         ax.legend()
     ax = axes[1, 0]
     summary, lifetimes, _, first_rule = short_runs[1]
     for rule in lifetimes.values():
         end = rule["ended_at"] or summary["samples"]
         ax.hlines(rule["rule_id"], rule["created_at"], end, color="#286078")
-    ax.set(title="Tempo de vida das regras sem limite", xlabel="Observação", ylabel="ID da regra")
+    ax.set(title="Rule lifetimes without a limit", xlabel="Sample", ylabel="Rule ID")
     ax = axes[1, 1]
     samples = [row["sample"] for row in first_rule]
-    ax.plot(samples, [row["center"][0] for row in first_rule], label="Centro (1.ª dimensão)")
-    ax.plot(samples, [row["center"][1] for row in first_rule], label="Centro (2.ª dimensão)")
+    ax.plot(samples, [row["center"][0] for row in first_rule], label="Centre (dimension 1)")
+    ax.plot(samples, [row["center"][1] for row in first_rule], label="Centre (dimension 2)")
     ax.plot(samples, [row["sigma"] for row in first_rule], label="Sigma")
-    ax.set(title="Parâmetros da regra 1 sem limite", xlabel="Observação", ylabel="Valor")
+    ax.set(title="Parameters of rule 1 without a limit", xlabel="Sample", ylabel="Value")
     ax.legend()
     fig.savefig(OUT / "timeline.png", dpi=155)
     plt.close(fig)
