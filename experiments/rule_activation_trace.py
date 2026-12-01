@@ -1,6 +1,7 @@
-"""Replay the T16 stream to summarize all rules' pre-update activations.
+"""Point 3: replay the AGRAWAL stream and record the activation of every rule.
 
-The existing T16 sample CSV is checked observation by observation. This is
+The predictions are checked against the sample CSV of drift_agrawal.py at every
+observation. This is
 slower than the event-log replay in rule_memory.py (about three minutes for
 both configurations), but records the activation of every active rule while
 keeping only per-phase aggregates in memory.
@@ -55,7 +56,7 @@ def trace(run, limit, x, y):
     actual_winners = {(row["phase"], row["rule_id"]): row["dominant_count"]
                       for row in rows if row["dominant_count"]}
     if actual_winners != dict(expected_winners):
-        raise AssertionError(f"{run}: dominant rule IDs differ from T16")
+        raise AssertionError(f"{run}: dominant rule IDs differ from drift_agrawal.py")
     write_rows(OUT / f"{run}_all_activations.csv", FIELDS, rows)
     # Relative weights across active rules sum to one on each prediction with
     # positive total activation. The first prediction has no rules yet.

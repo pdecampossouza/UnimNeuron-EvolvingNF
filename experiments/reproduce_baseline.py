@@ -1,23 +1,21 @@
-"""
-M3 - Documented reproduction of the UnimNeuron baseline (full stream lengths)
-================================================================
+"""Reproduce Experiment 1 of the original repository (full stream lengths).
 
-Runs the eight streams of Experiment 1 of the official repository, with the same
-stream lengths as its "complete" mode, WITHOUT modifying any baseline file:
+Runs the eight streams with the same lengths as the original "complete" mode,
+without changing any baseline file:
+  - exp_sota_comparison.py is imported as a library, so its data loading,
+    scaling, prequential loop and rule export are reused as they are;
+  - the two UnimNeuron models are wrapped by small subclasses that only count
+    rule creations, evictions and merges, without changing any decision;
+  - the paper parameters are used (max_rules=5, tau_merge=0.62/0.68).
 
-  * the official exp_sota_comparison.py is imported as a library (its data
-    loading, scaling, prequential loop and rule export are reused as-is);
-  * the two UnimNeuron models are wrapped by thin *instrumented* subclasses
-    that only COUNT structural events (rule creation, eviction by max_rules,
-    merging). They do not change any decision of the model;
-  * the paper hyper-parameters are used (max_rules=5, tau_merge=0.62/0.68).
+Extra runs: an online majority-class predictor, to put accuracies in context,
+and UnimNeuron-Safe with max_rules=None, to see how the rules grow without a limit.
 
-Extra (diagnostic) runs:
-  * an online majority-class predictor, to put accuracies in context;
-  * UnimNeuron-Safe with max_rules=None, to inspect uncapped rule growth.
+This script keeps the original stream-wide min-max on purpose, because its goal
+is to reproduce the original results.
 
-Usage (from the project root):
-    .venv/Scripts/python experiments/reproduce_baseline.py
+Run from the repository root:
+    python experiments/reproduce_baseline.py
 """
 
 from __future__ import annotations
@@ -36,13 +34,11 @@ REPO = os.path.abspath(os.path.join(HERE, ".."))
 OUTDIR = os.path.join(HERE, "results_repro")
 os.makedirs(OUTDIR, exist_ok=True)
 
-# ---------------------------------------------------------------------------
 # Import the official experiment script as a library.
-# It contains a non-optional import of a module that is NOT in the repository
+# It contains a non-optional import of a module that is not in the repository
 # (`enfs_uni0_evolving`), so we register an empty stub before importing.
 # The module also creates "results_exp/" in the CWD at import time, so we
 # import it from inside OUTDIR to keep the baseline folder untouched.
-# ---------------------------------------------------------------------------
 _stub = types.ModuleType("enfs_uni0_evolving")
 _stub.ENFSUni0Evolving = None
 sys.modules["enfs_uni0_evolving"] = _stub
@@ -64,9 +60,7 @@ from river import datasets  # noqa: E402
 from river.datasets import synth  # noqa: E402
 
 
-# ---------------------------------------------------------------------------
 # Instrumentation (observation only)
-# ---------------------------------------------------------------------------
 class _EventCounterMixin:
     """Counts structural events without altering the model's behaviour."""
 
@@ -122,9 +116,7 @@ class OnlineMajority:
         self.counts[int(y[0])] += 1
 
 
-# ---------------------------------------------------------------------------
 # Configuration
-# ---------------------------------------------------------------------------
 # Same stream definitions and lengths as the official "complete" mode
 # (STREAM_LENGTHS_COMPLETE; Phishing has only 1250 samples), except RandomRBFDrift, whose
 # official definition has no seed (non-reproducible) and change_speed=0
@@ -148,7 +140,7 @@ STREAMS = {
 
 # Hyper-parameters copied from exp_sota_comparison.main().
 # NOTE: safe_threshold, min_firing_for_update, drift_sensitivity, use_PA_I,
-# margin_threshold and decay_rate are NOT parameters of the models: they are
+# margin_threshold and decay_rate are not parameters of the models: they are
 # silently swallowed by **kwargs. We pass them anyway to be faithful.
 SAFE_KW = dict(max_rules=5, safe_threshold=0.07, min_firing_for_update=0.05,
                tau_merge=0.62, drift_sensitivity=0.35)

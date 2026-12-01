@@ -1,4 +1,4 @@
-"""Evaluate rule retention on matched AGRAWAL streams."""
+"""Point 8: compare the support, LRU and FIFO eviction policies on AGRAWAL streams."""
 
 import csv
 import json

@@ -1,4 +1,4 @@
-"""Checks for the complexity-level streams (point 4)."""
+"""Checks for the synthetic streams: complexity levels, recurring concepts and drift types."""
 
 import sys
 import unittest

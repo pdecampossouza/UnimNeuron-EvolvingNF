@@ -17,9 +17,10 @@ Reaction to the change (no rule limit is the interesting case):
               mean windowed macro-F1 over the 1,000 samples before the change.
   time below  samples, within the 5,000 after the start of the change, where the
               windowed macro-F1 is below 90% of the level before.
-A first recovery measure (samples until the windowed macro-F1 reaches 90% of a
-common level, the best macro-F1 over the last 2,000 samples among the three
-drift types (same seed, start and rule limit). None means it never got there.
+The summary also keeps a first recovery measure (samples until the windowed
+macro-F1 reaches 90% of the best final level among the three drift types). It
+was almost always 500, the window size, so the notebook reports drop and time
+below instead. None means the level was never reached.
 
 Run:          python experiments/drift_types.py
 Quick check:  python experiments/drift_types.py --quick

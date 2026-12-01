@@ -1,7 +1,7 @@
-"""T29 point 3: inspect rule geometry and dominance around the known AGRAWAL drift.
+"""Point 3: how the rules' centre, sigma and dominance change around the AGRAWAL drift.
 
-Uses T16's existing passive event and sample logs. No training, predictions or
-baseline code are changed. Run ``python experiments/rule_memory.py`` from repo root.
+Reads the event and sample logs written by drift_agrawal.py, so nothing is trained
+again. Run ``python experiments/rule_memory.py`` from the repository root.
 Outputs are written to results/4_rule_memory/.
 """
 

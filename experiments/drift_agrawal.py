@@ -1,9 +1,9 @@
-"""T16 minimum viable experiment: rule-evolution timeline around a known concept drift.
+"""Point 3: rule-evolution timeline around a known concept drift.
 
 Stream: ConceptDrift_Agrawal with Agrawal function 0 before the drift and function 2
 after it (gradual drift centred at t=2,500, width 1,000, 20,000 samples). The baseline
 repository uses function 0 on both sides, so its labels never change; this is the only
-change to the stream, as described in the M5 proposal.
+change we made to the stream.
 
 For max_rules=5 and max_rules=None, the original UnimNeuron-Safe and the instrumented
 copy (src/instrumented.py) run side by side on the same samples. The script stops if a
