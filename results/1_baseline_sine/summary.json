@@ -12,7 +12,7 @@
   "river": "0.26.1",
   "matplotlib": "3.11.2",
   "revision": "0a147a47c1be9099c94a5178ca054391b404adc9",
-  "preprocessing": "First-seen labels; stream-wide min-max scaling",
+  "preprocessing": "First-seen labels; online min-max (only past samples)",
   "protocol": "Predict before update; first prediction is encoded class 0",
   "historical_capped_accuracy": 0.5672,
   "historical_capped_final_rules": 5,

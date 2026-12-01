@@ -92,7 +92,7 @@ def main():
                   river=river.__version__, matplotlib=matplotlib.__version__,
                   revision=subprocess.check_output(["git", "rev-parse", "HEAD"],
                                                    cwd=ROOT, text=True).strip(),
-                  preprocessing="First-seen labels; stream-wide min-max scaling",
+                  preprocessing="First-seen labels; online min-max (only past samples)",
                   protocol="Predict before update; first prediction is encoded class 0",
                   historical_capped_accuracy=float(reference["acc_final"]),
                   historical_capped_final_rules=int(reference["rules_final"]), runs=summary)

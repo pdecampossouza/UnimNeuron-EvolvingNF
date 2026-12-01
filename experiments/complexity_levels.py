@@ -4,7 +4,7 @@ Three stationary streams (simple, medium, overlap) of 30,000 samples. For each o
 the original UnimNeuron-Safe and the instrumented copy run side by side, with
 max_rules=5 and without a limit. The script stops if their predictions differ.
 
-Scaling is the same as in the other scripts: min-max over the whole stream.
+Features are scaled with an online min-max that only uses samples already seen.
 
 Run:          python experiments/complexity_levels.py
 Quick check:  python experiments/complexity_levels.py --quick
@@ -204,7 +204,7 @@ def main():
         size, OUT = 3000, OUT / "quick"
     OUT.mkdir(parents=True, exist_ok=True)
 
-    report = dict(samples=size, seed=SEED, scaling="min-max over the whole stream",
+    report = dict(samples=size, seed=SEED, scaling="online min-max (only past samples)",
                   f1_window=WINDOW, parameters=PARAMETERS, levels={})
     curves = {}
     for level, d in COMPLEXITY_LEVELS.items():

@@ -1,7 +1,7 @@
 {
   "samples": 30000,
   "seed": 42,
-  "scaling": "min-max over the whole stream",
+  "scaling": "online min-max (only past samples)",
   "f1_window": 500,
   "parameters": {
     "safe_threshold": 0.07,

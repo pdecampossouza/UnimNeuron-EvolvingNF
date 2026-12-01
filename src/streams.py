@@ -1,7 +1,8 @@
 """Synthetic streams for the experiments.
 
-Complexity levels (point 4): two Gaussian classes in 2-D. Only the distance
-between the class centres changes. Drift scenarios (point 5) will go here too.
+Complexity levels (point 4): two Gaussian classes in 2-D; only the distance
+between the class centres changes.
+Concepts A and B: recurring streams (points 6 to 8) and drift types (point 5).
 """
 
 from math import erf, sqrt
@@ -31,7 +32,7 @@ def gaussian_clouds(size, separation, seed):
     x = centres + rng.standard_normal((size, 2))
     return x, y
 
-# Recurring drift (point 5): the two concepts of the T29 proposal.
+# Concepts A and B (points 5 to 8).
 # x1 lives in a different range in each concept and the class boundary moves.
 # Both features already lie in [0, 1], so no scaling is needed.
 CONCEPTS = {
