@@ -14,12 +14,3 @@ in our to-do list, for comparison.
 | H5 information content | With `open`, shuffling the weights lowers accuracy | Protocol S1/S2/S3: loss 2.99 / 2.77 / 5.77 pp, 10/10 seeds each, Holm p = 0.006. NO_W: 6.49 / 6.16 / 10.85 pp | **Confirmed.** For Discussion: on S1 the loss is 4.95 pp before the drift and 1.03 pp after (S2: 4.87 → 0.81; S3, no drift: 4.95 → 6.58). After a drift the stored weights stop helping, which matches H6 | after the rerun |
 | H6 outdated explanations | After drift, the weights the rules use (R4) lag behind R1/R3 | S1 `open`: R1 145, R3 2,635 ± 261, R4 never recovered (10/10 censored at 10,000) . R4 precision after the drift 0.00 | **Confirmed.** The size of R4's delay is unknown (only "more than 10,000 samples") | confirmed |
 
-Notes for the table and the text:
-- I split H4 into two rows because its two halves have different verdicts. If Table 2 must keep six rows,
-  write "H4: confirmed for mean-shift relevance; on Agrawal R1 fails, but on F0 through window noise rather
-  than for the predicted reason".
-- H4b depends on the S5 pair decision only in wording: F2 → F6 gives the same precision picture (F2: 0.48).
-- H1's verdict will need a recheck once Minês reruns S1 with 10 seeds and the Gaussian S3 (the S3 numbers
-  above are from WF1's current files).
-- Deviations that touch these hypotheses are in PROTOCOL §14 (recovery from the drift point for H2, the
-  window study for H2, the SQ4 rerun for H5).
