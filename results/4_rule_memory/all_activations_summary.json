@@ -15,9 +15,9 @@
     ]
   },
   "versions": {
-    "python": "3.12.14",
+    "python": "3.13.3",
     "numpy": "2.3.5",
-    "river": "0.27.0"
+    "river": "0.26.1"
   },
   "semantics": "all active rules, pre-update; relative activation is raw activation divided by the sample total",
   "runs": {
@@ -25,59 +25,59 @@
       "samples": 20000,
       "exact_match_to_T16": true,
       "final_rules": 5,
-      "seconds": 2.2,
+      "seconds": 7.0,
       "phase_weight_sums": {
-        "before": 0.9994997498749373,
-        "drift": 1.0000000000000004,
-        "after": 0.9999999999999996
+        "before": 0.9994997498749372,
+        "drift": 0.9999999999999996,
+        "after": 1.000000000000001
       },
       "activation_selectivity": {
         "before": {
           "samples_with_multiple_rules": 1997,
-          "mean_normalized_entropy": 0.9999479289575872,
-          "mean_winner_to_mean_ratio": 1.007647252588396
+          "mean_normalized_entropy": 0.9999715149436318,
+          "mean_winner_to_mean_ratio": 1.005169359660281
         },
         "drift": {
           "samples_with_multiple_rules": 1001,
-          "mean_normalized_entropy": 0.9999572502025963,
-          "mean_winner_to_mean_ratio": 1.0059753414414063
+          "mean_normalized_entropy": 0.9999758458842808,
+          "mean_winner_to_mean_ratio": 1.0045534983588513
         },
         "after": {
           "samples_with_multiple_rules": 17000,
-          "mean_normalized_entropy": 0.9999759192292061,
-          "mean_winner_to_mean_ratio": 1.0041419856601987
+          "mean_normalized_entropy": 0.9999784022443827,
+          "mean_winner_to_mean_ratio": 1.0043443633123625
         }
       },
-      "rule_phase_rows": 19
+      "rule_phase_rows": 22
     },
     "uncapped": {
       "samples": 20000,
       "exact_match_to_T16": true,
-      "final_rules": 165,
-      "seconds": 35.3,
+      "final_rules": 172,
+      "seconds": 86.1,
       "phase_weight_sums": {
         "before": 0.9994997498749373,
-        "drift": 0.9999999999999998,
-        "after": 0.9999999999999999
+        "drift": 0.9999999999999999,
+        "after": 0.9999999999999992
       },
       "activation_selectivity": {
         "before": {
           "samples_with_multiple_rules": 1997,
-          "mean_normalized_entropy": 0.993401141100574,
-          "mean_winner_to_mean_ratio": 1.4278821628724907
+          "mean_normalized_entropy": 0.9920936318941954,
+          "mean_winner_to_mean_ratio": 1.4578003706773244
         },
         "drift": {
           "samples_with_multiple_rules": 1001,
-          "mean_normalized_entropy": 0.9934544816245807,
-          "mean_winner_to_mean_ratio": 1.3610143237140893
+          "mean_normalized_entropy": 0.9928821944389336,
+          "mean_winner_to_mean_ratio": 1.3614415324505866
         },
         "after": {
           "samples_with_multiple_rules": 17000,
-          "mean_normalized_entropy": 0.9956445466007099,
-          "mean_winner_to_mean_ratio": 1.298793609744737
+          "mean_normalized_entropy": 0.995598524015108,
+          "mean_winner_to_mean_ratio": 1.2957913255271667
         }
       },
-      "rule_phase_rows": 249
+      "rule_phase_rows": 251
     }
   }
 }

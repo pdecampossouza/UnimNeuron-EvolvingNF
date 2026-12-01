@@ -16,60 +16,60 @@
       "runs": {
         "capped": {
           "max_rules": 5,
-          "seconds": 29.5,
-          "accuracy": 0.8085,
-          "macro_f1": 0.8032,
+          "seconds": 20.9,
+          "accuracy": 0.5601,
+          "macro_f1": 0.4553,
           "final_rules": 5,
-          "rules_created": 28398,
-          "rules_ever_dominant": 7,
-          "immediate_eviction_share": 0.9997,
+          "rules_created": 20768,
+          "rules_ever_dominant": 6,
+          "immediate_eviction_share": 0.9996,
           "events": {
-            "create": 28398,
-            "update_consequent": 149707,
-            "adapt": 1602,
-            "class_change": 38,
-            "evict": 28393,
-            "immediate_eviction": 28389
+            "create": 20768,
+            "update_consequent": 148817,
+            "adapt": 9232,
+            "class_change": 107,
+            "evict": 20763,
+            "immediate_eviction": 20760
           },
           "growth": {
-            "samples_to_50pct_of_final": 4,
-            "samples_to_90pct_of_final": 10,
+            "samples_to_50pct_of_final": 5,
+            "samples_to_90pct_of_final": 8,
             "rules_created_per_block": [
-              4598,
-              4752,
-              4735,
-              4752,
-              4769,
-              4792
+              3541,
+              3772,
+              3655,
+              3384,
+              3182,
+              3234
             ],
             "block_size": 5000
           }
         },
         "uncapped": {
           "max_rules": null,
-          "seconds": 318.5,
-          "accuracy": 0.9907,
-          "macro_f1": 0.9907,
-          "final_rules": 50,
-          "rules_created": 50,
-          "rules_ever_dominant": 50,
+          "seconds": 105.0,
+          "accuracy": 0.9815,
+          "macro_f1": 0.9815,
+          "final_rules": 58,
+          "rules_created": 58,
+          "rules_ever_dominant": 58,
           "immediate_eviction_share": 0.0,
           "events": {
-            "create": 50,
-            "update_consequent": 1006939,
-            "adapt": 29950,
-            "class_change": 6716
+            "create": 58,
+            "update_consequent": 1162553,
+            "adapt": 29942,
+            "class_change": 5101
           },
           "growth": {
-            "samples_to_50pct_of_final": 1047,
-            "samples_to_90pct_of_final": 13628,
+            "samples_to_50pct_of_final": 3609,
+            "samples_to_90pct_of_final": 22865,
             "rules_created_per_block": [
-              31,
-              9,
-              6,
+              37,
+              11,
               2,
               1,
-              1
+              2,
+              5
             ],
             "block_size": 5000
           }
@@ -82,60 +82,60 @@
       "runs": {
         "capped": {
           "max_rules": 5,
-          "seconds": 58.0,
-          "accuracy": 0.5277,
-          "macro_f1": 0.5277,
+          "seconds": 16.0,
+          "accuracy": 0.6201,
+          "macro_f1": 0.6184,
           "final_rules": 5,
-          "rules_created": 28400,
+          "rules_created": 24692,
           "rules_ever_dominant": 6,
-          "immediate_eviction_share": 0.9996,
+          "immediate_eviction_share": 0.9997,
           "events": {
-            "create": 28400,
-            "update_consequent": 148651,
-            "class_change": 5542,
-            "adapt": 1600,
-            "evict": 28395,
-            "immediate_eviction": 28388
+            "create": 24692,
+            "update_consequent": 143710,
+            "adapt": 5308,
+            "class_change": 2629,
+            "evict": 24687,
+            "immediate_eviction": 24685
           },
           "growth": {
-            "samples_to_50pct_of_final": 3,
-            "samples_to_90pct_of_final": 5,
+            "samples_to_50pct_of_final": 5,
+            "samples_to_90pct_of_final": 11,
             "rules_created_per_block": [
-              4504,
-              4735,
-              4763,
-              4774,
-              4803,
-              4821
+              3833,
+              4413,
+              4360,
+              4219,
+              3940,
+              3927
             ],
             "block_size": 5000
           }
         },
         "uncapped": {
           "max_rules": null,
-          "seconds": 542.8,
-          "accuracy": 0.7449,
-          "macro_f1": 0.7448,
+          "seconds": 133.6,
+          "accuracy": 0.6381,
+          "macro_f1": 0.6331,
           "final_rules": 76,
           "rules_created": 76,
           "rules_ever_dominant": 75,
           "immediate_eviction_share": 0.0,
           "events": {
             "create": 76,
-            "update_consequent": 1484804,
-            "class_change": 33453,
-            "adapt": 29924
+            "update_consequent": 1527723,
+            "adapt": 29924,
+            "class_change": 32729
           },
           "growth": {
-            "samples_to_50pct_of_final": 1825,
-            "samples_to_90pct_of_final": 18570,
+            "samples_to_50pct_of_final": 2350,
+            "samples_to_90pct_of_final": 20530,
             "rules_created_per_block": [
-              52,
-              7,
+              44,
+              9,
               8,
-              4,
-              4,
-              1
+              7,
+              3,
+              5
             ],
             "block_size": 5000
           }
@@ -148,60 +148,60 @@
       "runs": {
         "capped": {
           "max_rules": 5,
-          "seconds": 62.4,
-          "accuracy": 0.508,
-          "macro_f1": 0.5077,
+          "seconds": 16.0,
+          "accuracy": 0.5139,
+          "macro_f1": 0.5138,
           "final_rules": 5,
-          "rules_created": 26282,
-          "rules_ever_dominant": 9,
-          "immediate_eviction_share": 0.9996,
+          "rules_created": 26507,
+          "rules_ever_dominant": 5,
+          "immediate_eviction_share": 0.9997,
           "events": {
-            "create": 26282,
-            "update_consequent": 146128,
-            "class_change": 6753,
-            "evict": 26277,
-            "adapt": 3718,
-            "immediate_eviction": 26271
+            "create": 26507,
+            "adapt": 3493,
+            "update_consequent": 142655,
+            "class_change": 5689,
+            "evict": 26502,
+            "immediate_eviction": 26500
           },
           "growth": {
-            "samples_to_50pct_of_final": 3,
-            "samples_to_90pct_of_final": 5,
+            "samples_to_50pct_of_final": 5,
+            "samples_to_90pct_of_final": 8,
             "rules_created_per_block": [
-              4149,
-              4450,
-              4392,
-              4432,
-              4442,
-              4417
+              3887,
+              4404,
+              4818,
+              4616,
+              4403,
+              4379
             ],
             "block_size": 5000
           }
         },
         "uncapped": {
           "max_rules": null,
-          "seconds": 428.4,
-          "accuracy": 0.5356,
-          "macro_f1": 0.5356,
+          "seconds": 134.8,
+          "accuracy": 0.5163,
+          "macro_f1": 0.5161,
           "final_rules": 70,
           "rules_created": 70,
           "rules_ever_dominant": 69,
           "immediate_eviction_share": 0.0,
           "events": {
             "create": 70,
-            "update_consequent": 1329776,
-            "class_change": 51733,
-            "adapt": 29930
+            "adapt": 29930,
+            "update_consequent": 1458201,
+            "class_change": 59075
           },
           "growth": {
-            "samples_to_50pct_of_final": 1287,
-            "samples_to_90pct_of_final": 11664,
+            "samples_to_50pct_of_final": 1370,
+            "samples_to_90pct_of_final": 18288,
             "rules_created_per_block": [
-              48,
-              13,
+              47,
               6,
-              1,
-              1,
-              1
+              8,
+              3,
+              3,
+              3
             ],
             "block_size": 5000
           }

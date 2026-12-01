@@ -177,8 +177,7 @@ def plot_results(curves, size):
     for ax in axes:
         ax.grid(alpha=0.3)
         ax.legend(loc="lower right", fontsize=8)
-    fig.suptitle("UnimNeuron-Safe on three streams of increasing class overlap "
-                 "(dotted: Bayes classifier, whose macro-F1 equals its accuracy here)", fontsize=10)
+    fig.suptitle("Three levels of class overlap (dotted: Bayes classifier)", fontsize=10)
     for ext in ("pdf", "png"):
         fig.savefig(OUT / f"complexity_rule_evolution.{ext}", dpi=200)
     plt.close(fig)

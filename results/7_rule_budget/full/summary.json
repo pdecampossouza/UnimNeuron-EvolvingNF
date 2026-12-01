@@ -1,5 +1,4 @@
 {
-  "base_revision": "9d55ed0479ad91b0cdfda0acae71247a3467a324",
   "quick": false,
   "scenarios": [
     "AAA",
@@ -49,16 +48,9 @@
   "protocol": "predict before training; macro-F1 uses labels 0 and 1; zero division = 0",
   "reference_checks": "predictions/counts at every step and final parameters, seed 0, all scenarios/budgets",
   "versions": {
-    "python": "3.12.14",
-    "numpy": "2.5.4",
+    "python": "3.13.3",
+    "numpy": "2.3.5",
     "matplotlib": "3.11.2"
-  },
-  "source_sha256": {
-    "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
-    "src/instrumented.py": "2ada8e2542ddd4841473ec800ea1cc9815d916f739f7eaa7527d197724c0b43d",
-    "src/streams.py": "4945454ddea85b303294fd4953b8ebea155692eb8df9e3555cd2aa7976169319",
-    "experiments/recurring_drift.py": "015ef6dec5ee7adf83e868bcfa42c2349dc0f02a75ffe75a4c7130cc191ee0d7",
-    "experiments/rule_budget.py": "12a6a1b280d0a1f0abda896480ff160869aed95e62ee036e36e7a8762fae5c5f"
   },
   "runs": [
     {
@@ -86,7 +78,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8988.0,
-      "seconds_including_checks_and_logging": 16.837889699963853,
+      "seconds_including_checks_and_logging": 5.42486430000281,
       "phases": [
         {
           "phase": 1,
@@ -177,7 +169,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8989.0,
-      "seconds_including_checks_and_logging": 25.49376109999139,
+      "seconds_including_checks_and_logging": 9.986105400021188,
       "phases": [
         {
           "phase": 1,
@@ -274,7 +266,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8983.5,
-      "seconds_including_checks_and_logging": 38.95328579994384,
+      "seconds_including_checks_and_logging": 18.28387169999769,
       "phases": [
         {
           "phase": 1,
@@ -367,7 +359,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 67,
       "median_active_age_at_end": 7690.0,
-      "seconds_including_checks_and_logging": 108.68098429997917,
+      "seconds_including_checks_and_logging": 55.527017700020224,
       "phases": [
         {
           "phase": 1,
@@ -450,7 +442,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8994.0,
-      "seconds_including_checks_and_logging": 9.23201259993948,
+      "seconds_including_checks_and_logging": 2.920334000024013,
       "phases": [
         {
           "phase": 1,
@@ -541,7 +533,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8994.5,
-      "seconds_including_checks_and_logging": 15.247775199939497,
+      "seconds_including_checks_and_logging": 5.303866099973675,
       "phases": [
         {
           "phase": 1,
@@ -638,7 +630,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8975.5,
-      "seconds_including_checks_and_logging": 23.66383890004363,
+      "seconds_including_checks_and_logging": 9.612455099995714,
       "phases": [
         {
           "phase": 1,
@@ -731,7 +723,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 60,
       "median_active_age_at_end": 8079.0,
-      "seconds_including_checks_and_logging": 45.83095269999467,
+      "seconds_including_checks_and_logging": 20.87038959999336,
       "phases": [
         {
           "phase": 1,
@@ -814,7 +806,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8994.0,
-      "seconds_including_checks_and_logging": 8.890169900027104,
+      "seconds_including_checks_and_logging": 2.9014286000165157,
       "phases": [
         {
           "phase": 1,
@@ -905,7 +897,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8992.0,
-      "seconds_including_checks_and_logging": 15.588328500045463,
+      "seconds_including_checks_and_logging": 5.347108299960382,
       "phases": [
         {
           "phase": 1,
@@ -1002,7 +994,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8970.5,
-      "seconds_including_checks_and_logging": 23.640043599996716,
+      "seconds_including_checks_and_logging": 9.702325699967332,
       "phases": [
         {
           "phase": 1,
@@ -1095,7 +1087,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 67,
       "median_active_age_at_end": 8274.0,
-      "seconds_including_checks_and_logging": 53.568485200055875,
+      "seconds_including_checks_and_logging": 23.696577499969862,
       "phases": [
         {
           "phase": 1,
@@ -1178,7 +1170,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8988.0,
-      "seconds_including_checks_and_logging": 9.246944000013173,
+      "seconds_including_checks_and_logging": 2.931615800014697,
       "phases": [
         {
           "phase": 1,
@@ -1269,7 +1261,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8992.5,
-      "seconds_including_checks_and_logging": 15.688947799964808,
+      "seconds_including_checks_and_logging": 5.327899599971715,
       "phases": [
         {
           "phase": 1,
@@ -1366,7 +1358,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8971.0,
-      "seconds_including_checks_and_logging": 22.764712700038217,
+      "seconds_including_checks_and_logging": 9.719647800025996,
       "phases": [
         {
           "phase": 1,
@@ -1459,7 +1451,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 65,
       "median_active_age_at_end": 7881.0,
-      "seconds_including_checks_and_logging": 47.740213399985805,
+      "seconds_including_checks_and_logging": 22.061471100023482,
       "phases": [
         {
           "phase": 1,
@@ -1542,7 +1534,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8995.0,
-      "seconds_including_checks_and_logging": 7.887309400015511,
+      "seconds_including_checks_and_logging": 3.164862899982836,
       "phases": [
         {
           "phase": 1,
@@ -1633,7 +1625,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8993.5,
-      "seconds_including_checks_and_logging": 11.514574299915694,
+      "seconds_including_checks_and_logging": 14.188110399991274,
       "phases": [
         {
           "phase": 1,
@@ -1730,7 +1722,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8967.5,
-      "seconds_including_checks_and_logging": 32.22707270004321,
+      "seconds_including_checks_and_logging": 9.87925549998181,
       "phases": [
         {
           "phase": 1,
@@ -1823,7 +1815,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 67,
       "median_active_age_at_end": 7693.0,
-      "seconds_including_checks_and_logging": 43.75355800008401,
+      "seconds_including_checks_and_logging": 22.852772300015204,
       "phases": [
         {
           "phase": 1,
@@ -1906,7 +1898,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8988.0,
-      "seconds_including_checks_and_logging": 13.095659500104375,
+      "seconds_including_checks_and_logging": 13.985562000016216,
       "phases": [
         {
           "phase": 1,
@@ -1997,7 +1989,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8989.0,
-      "seconds_including_checks_and_logging": 33.24070429999847,
+      "seconds_including_checks_and_logging": 10.474441100028343,
       "phases": [
         {
           "phase": 1,
@@ -2090,7 +2082,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8983.5,
-      "seconds_including_checks_and_logging": 36.87028869998176,
+      "seconds_including_checks_and_logging": 19.087251299992204,
       "phases": [
         {
           "phase": 1,
@@ -2183,7 +2175,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 88,
       "median_active_age_at_end": 6627.5,
-      "seconds_including_checks_and_logging": 104.19962159998249,
+      "seconds_including_checks_and_logging": 54.82670630002394,
       "phases": [
         {
           "phase": 1,
@@ -2266,7 +2258,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8994.0,
-      "seconds_including_checks_and_logging": 6.707836000015959,
+      "seconds_including_checks_and_logging": 7.99880529998336,
       "phases": [
         {
           "phase": 1,
@@ -2357,7 +2349,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8994.5,
-      "seconds_including_checks_and_logging": 13.76415870001074,
+      "seconds_including_checks_and_logging": 9.197919800004456,
       "phases": [
         {
           "phase": 1,
@@ -2454,7 +2446,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8975.5,
-      "seconds_including_checks_and_logging": 29.878860599943437,
+      "seconds_including_checks_and_logging": 10.174146500008646,
       "phases": [
         {
           "phase": 1,
@@ -2543,7 +2535,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 83,
       "median_active_age_at_end": 5993.0,
-      "seconds_including_checks_and_logging": 51.639034699997865,
+      "seconds_including_checks_and_logging": 27.855033200001344,
       "phases": [
         {
           "phase": 1,
@@ -2626,7 +2618,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8994.0,
-      "seconds_including_checks_and_logging": 5.878463699948043,
+      "seconds_including_checks_and_logging": 3.136044699989725,
       "phases": [
         {
           "phase": 1,
@@ -2717,7 +2709,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8992.0,
-      "seconds_including_checks_and_logging": 10.177309300052002,
+      "seconds_including_checks_and_logging": 5.609709000040311,
       "phases": [
         {
           "phase": 1,
@@ -2810,7 +2802,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8970.5,
-      "seconds_including_checks_and_logging": 20.31970829993952,
+      "seconds_including_checks_and_logging": 10.07911640004022,
       "phases": [
         {
           "phase": 1,
@@ -2903,7 +2895,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 90,
       "median_active_age_at_end": 6209.0,
-      "seconds_including_checks_and_logging": 55.92190409998875,
+      "seconds_including_checks_and_logging": 29.31533929996658,
       "phases": [
         {
           "phase": 1,
@@ -2986,7 +2978,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8988.0,
-      "seconds_including_checks_and_logging": 6.288751000072807,
+      "seconds_including_checks_and_logging": 3.169977999990806,
       "phases": [
         {
           "phase": 1,
@@ -3077,7 +3069,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8992.5,
-      "seconds_including_checks_and_logging": 9.7958004999673,
+      "seconds_including_checks_and_logging": 5.672420800023247,
       "phases": [
         {
           "phase": 1,
@@ -3174,7 +3166,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8971.0,
-      "seconds_including_checks_and_logging": 19.59203920001164,
+      "seconds_including_checks_and_logging": 10.058847399952356,
       "phases": [
         {
           "phase": 1,
@@ -3267,7 +3259,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 83,
       "median_active_age_at_end": 6598.0,
-      "seconds_including_checks_and_logging": 53.22353660000954,
+      "seconds_including_checks_and_logging": 27.464191499981098,
       "phases": [
         {
           "phase": 1,
@@ -3350,7 +3342,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8995.0,
-      "seconds_including_checks_and_logging": 5.823371100006625,
+      "seconds_including_checks_and_logging": 3.143449299968779,
       "phases": [
         {
           "phase": 1,
@@ -3441,7 +3433,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8993.5,
-      "seconds_including_checks_and_logging": 11.140993800014257,
+      "seconds_including_checks_and_logging": 5.603110900032334,
       "phases": [
         {
           "phase": 1,
@@ -3538,7 +3530,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8967.5,
-      "seconds_including_checks_and_logging": 18.754755900008604,
+      "seconds_including_checks_and_logging": 10.046035000006668,
       "phases": [
         {
           "phase": 1,
@@ -3627,7 +3619,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 80,
       "median_active_age_at_end": 6988.5,
-      "seconds_including_checks_and_logging": 55.00391720002517,
+      "seconds_including_checks_and_logging": 27.569506099971477,
       "phases": [
         {
           "phase": 1,
@@ -3710,7 +3702,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8988.0,
-      "seconds_including_checks_and_logging": 11.91889489989262,
+      "seconds_including_checks_and_logging": 5.781970500014722,
       "phases": [
         {
           "phase": 1,
@@ -3801,7 +3793,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8989.0,
-      "seconds_including_checks_and_logging": 22.079836299992166,
+      "seconds_including_checks_and_logging": 10.565305600001011,
       "phases": [
         {
           "phase": 1,
@@ -3896,7 +3888,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8983.5,
-      "seconds_including_checks_and_logging": 37.43684790004045,
+      "seconds_including_checks_and_logging": 19.050407199945766,
       "phases": [
         {
           "phase": 1,
@@ -3987,7 +3979,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 83,
       "median_active_age_at_end": 6778.0,
-      "seconds_including_checks_and_logging": 103.1858685000334,
+      "seconds_including_checks_and_logging": 54.76383479998913,
       "phases": [
         {
           "phase": 1,
@@ -4070,7 +4062,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8994.0,
-      "seconds_including_checks_and_logging": 6.335901600075886,
+      "seconds_including_checks_and_logging": 3.171765899984166,
       "phases": [
         {
           "phase": 1,
@@ -4161,7 +4153,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8994.5,
-      "seconds_including_checks_and_logging": 12.780479399953038,
+      "seconds_including_checks_and_logging": 5.6019887999864295,
       "phases": [
         {
           "phase": 1,
@@ -4256,7 +4248,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8975.5,
-      "seconds_including_checks_and_logging": 19.54491300007794,
+      "seconds_including_checks_and_logging": 10.20968680002261,
       "phases": [
         {
           "phase": 1,
@@ -4347,7 +4339,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 81,
       "median_active_age_at_end": 5997.0,
-      "seconds_including_checks_and_logging": 53.062292300048284,
+      "seconds_including_checks_and_logging": 27.119562399981078,
       "phases": [
         {
           "phase": 1,
@@ -4430,7 +4422,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8994.0,
-      "seconds_including_checks_and_logging": 6.530517900013365,
+      "seconds_including_checks_and_logging": 3.157108499959577,
       "phases": [
         {
           "phase": 1,
@@ -4521,7 +4513,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8992.0,
-      "seconds_including_checks_and_logging": 13.005450500058942,
+      "seconds_including_checks_and_logging": 5.723890700028278,
       "phases": [
         {
           "phase": 1,
@@ -4616,7 +4608,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8970.5,
-      "seconds_including_checks_and_logging": 19.4722343001049,
+      "seconds_including_checks_and_logging": 10.220871200028341,
       "phases": [
         {
           "phase": 1,
@@ -4707,7 +4699,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 89,
       "median_active_age_at_end": 6420.0,
-      "seconds_including_checks_and_logging": 56.810189299983904,
+      "seconds_including_checks_and_logging": 29.439485699986108,
       "phases": [
         {
           "phase": 1,
@@ -4790,7 +4782,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8988.0,
-      "seconds_including_checks_and_logging": 7.342752400087193,
+      "seconds_including_checks_and_logging": 3.258134900010191,
       "phases": [
         {
           "phase": 1,
@@ -4881,7 +4873,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8992.5,
-      "seconds_including_checks_and_logging": 11.325254300027154,
+      "seconds_including_checks_and_logging": 5.6901001000078395,
       "phases": [
         {
           "phase": 1,
@@ -4978,7 +4970,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8971.0,
-      "seconds_including_checks_and_logging": 19.16639240004588,
+      "seconds_including_checks_and_logging": 10.082156800024677,
       "phases": [
         {
           "phase": 1,
@@ -5069,7 +5061,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 80,
       "median_active_age_at_end": 6684.0,
-      "seconds_including_checks_and_logging": 52.544319299981,
+      "seconds_including_checks_and_logging": 27.241947399976198,
       "phases": [
         {
           "phase": 1,
@@ -5152,7 +5144,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 8995.0,
-      "seconds_including_checks_and_logging": 6.084568899939768,
+      "seconds_including_checks_and_logging": 3.1923245000070892,
       "phases": [
         {
           "phase": 1,
@@ -5243,7 +5235,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 8993.5,
-      "seconds_including_checks_and_logging": 11.040443300036713,
+      "seconds_including_checks_and_logging": 5.6620165000204,
       "phases": [
         {
           "phase": 1,
@@ -5338,7 +5330,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 8967.5,
-      "seconds_including_checks_and_logging": 19.176858599996194,
+      "seconds_including_checks_and_logging": 10.138992500025779,
       "phases": [
         {
           "phase": 1,
@@ -5429,7 +5421,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 79,
       "median_active_age_at_end": 7023.0,
-      "seconds_including_checks_and_logging": 51.43956700002309,
+      "seconds_including_checks_and_logging": 27.649112899962347,
       "phases": [
         {
           "phase": 1,
@@ -5512,7 +5504,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 14988.0,
-      "seconds_including_checks_and_logging": 18.262625799980015,
+      "seconds_including_checks_and_logging": 9.688411200011615,
       "phases": [
         {
           "phase": 1,
@@ -5643,7 +5635,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 14989.0,
-      "seconds_including_checks_and_logging": 33.78358509996906,
+      "seconds_including_checks_and_logging": 17.760404800006654,
       "phases": [
         {
           "phase": 1,
@@ -5780,7 +5772,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 14983.5,
-      "seconds_including_checks_and_logging": 59.17381369997747,
+      "seconds_including_checks_and_logging": 31.674863399995957,
       "phases": [
         {
           "phase": 1,
@@ -5913,7 +5905,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 94,
       "median_active_age_at_end": 12445.0,
-      "seconds_including_checks_and_logging": 175.830603600014,
+      "seconds_including_checks_and_logging": 102.91163020004751,
       "phases": [
         {
           "phase": 1,
@@ -6032,7 +6024,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 14994.0,
-      "seconds_including_checks_and_logging": 10.17813350004144,
+      "seconds_including_checks_and_logging": 5.246934599999804,
       "phases": [
         {
           "phase": 1,
@@ -6163,7 +6155,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 14994.5,
-      "seconds_including_checks_and_logging": 18.18988530000206,
+      "seconds_including_checks_and_logging": 9.506657399993856,
       "phases": [
         {
           "phase": 1,
@@ -6302,7 +6294,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 14975.5,
-      "seconds_including_checks_and_logging": 33.85052460001316,
+      "seconds_including_checks_and_logging": 17.23290730000008,
       "phases": [
         {
           "phase": 1,
@@ -6435,7 +6427,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 93,
       "median_active_age_at_end": 11956.0,
-      "seconds_including_checks_and_logging": 105.10155020002276,
+      "seconds_including_checks_and_logging": 54.979061000049114,
       "phases": [
         {
           "phase": 1,
@@ -6554,7 +6546,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 14994.0,
-      "seconds_including_checks_and_logging": 9.943221700028516,
+      "seconds_including_checks_and_logging": 5.397134299972095,
       "phases": [
         {
           "phase": 1,
@@ -6685,7 +6677,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 14992.0,
-      "seconds_including_checks_and_logging": 17.903365200036205,
+      "seconds_including_checks_and_logging": 9.539935700013302,
       "phases": [
         {
           "phase": 1,
@@ -6822,7 +6814,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 14970.5,
-      "seconds_including_checks_and_logging": 32.63275899994187,
+      "seconds_including_checks_and_logging": 17.178543100017123,
       "phases": [
         {
           "phase": 1,
@@ -6955,7 +6947,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 101,
       "median_active_age_at_end": 11966.0,
-      "seconds_including_checks_and_logging": 113.02372149995063,
+      "seconds_including_checks_and_logging": 59.38000629999442,
       "phases": [
         {
           "phase": 1,
@@ -7074,7 +7066,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 14988.0,
-      "seconds_including_checks_and_logging": 10.098887900006957,
+      "seconds_including_checks_and_logging": 5.264768099994399,
       "phases": [
         {
           "phase": 1,
@@ -7205,7 +7197,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 14992.5,
-      "seconds_including_checks_and_logging": 16.747675699996762,
+      "seconds_including_checks_and_logging": 9.505262700025924,
       "phases": [
         {
           "phase": 1,
@@ -7346,7 +7338,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 14971.0,
-      "seconds_including_checks_and_logging": 33.51368930004537,
+      "seconds_including_checks_and_logging": 17.171377899998333,
       "phases": [
         {
           "phase": 1,
@@ -7479,7 +7471,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 93,
       "median_active_age_at_end": 11995.0,
-      "seconds_including_checks_and_logging": 103.54034519998822,
+      "seconds_including_checks_and_logging": 54.48964089999208,
       "phases": [
         {
           "phase": 1,
@@ -7598,7 +7590,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 5,
       "median_active_age_at_end": 14995.0,
-      "seconds_including_checks_and_logging": 11.178245599963702,
+      "seconds_including_checks_and_logging": 5.351670100004412,
       "phases": [
         {
           "phase": 1,
@@ -7729,7 +7721,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 10,
       "median_active_age_at_end": 14993.5,
-      "seconds_including_checks_and_logging": 17.722319500055164,
+      "seconds_including_checks_and_logging": 9.559397499950137,
       "phases": [
         {
           "phase": 1,
@@ -7866,7 +7858,7 @@
       "median_completed_lifetime": 0.0,
       "active_at_end_count": 20,
       "median_active_age_at_end": 14967.5,
-      "seconds_including_checks_and_logging": 31.400736700044945,
+      "seconds_including_checks_and_logging": 17.10653419996379,
       "phases": [
         {
           "phase": 1,
@@ -7999,7 +7991,7 @@
       "median_completed_lifetime": null,
       "active_at_end_count": 94,
       "median_active_age_at_end": 11992.0,
-      "seconds_including_checks_and_logging": 65.42125549993943,
+      "seconds_including_checks_and_logging": 49.43035049998434,
       "phases": [
         {
           "phase": 1,
@@ -8094,7 +8086,6 @@
       ]
     }
   ],
-  "total_observations": 840000,
   "aggregates": [
     {
       "scenario": "AAA",
@@ -8759,6 +8750,5 @@
       "mean_rules_difference_vs_none": -51.43719999999999
     }
   ],
-  "details_archive": "local_details.zip (local only; excluded from Git)",
-  "output_layout_note": "After the verified run, detailed CSVs were archived locally at the user's request. Source hashes refer to the executed version preserved in the archive. The current script defaults to compact JSON/figures; training and metrics are unchanged."
+  "total_observations": 840000
 }

@@ -15,25 +15,25 @@
       "final_rules": 5,
       "exact_match": true,
       "events": {
-        "create": 4409,
-        "update_consequent": 24917,
-        "evict": 4404,
-        "adapt": 591,
-        "class_change": 565,
-        "immediate_eviction": 4397
+        "create": 4487,
+        "update_consequent": 24989,
+        "evict": 4482,
+        "adapt": 513,
+        "immediate_eviction": 4464,
+        "class_change": 372
       }
     },
     {
       "run": "uncapped_quick",
       "samples": 5000,
       "max_rules": null,
-      "final_rules": 73,
+      "final_rules": 64,
       "exact_match": true,
       "events": {
-        "create": 73,
-        "update_consequent": 245505,
-        "adapt": 4927,
-        "class_change": 3657
+        "create": 64,
+        "update_consequent": 205881,
+        "adapt": 4936,
+        "class_change": 3789
       }
     }
   ],
@@ -42,12 +42,12 @@
     "final_rules": 5,
     "exact_match": true,
     "logged_counts": {
-      "create": 37056,
+      "create": 36853,
       "prediction_activation": 199985,
-      "update_consequent": 199917,
-      "evict": 37051,
-      "adapt": 2944,
-      "class_change": 5334
+      "update_consequent": 199989,
+      "evict": 36848,
+      "adapt": 3147,
+      "class_change": 3796
     }
   },
   "technical_merge_check": {

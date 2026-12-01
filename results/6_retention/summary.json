@@ -1,8 +1,8 @@
 {
   "versions": {
-    "python": "3.13.5",
+    "python": "3.13.3",
     "numpy": "2.3.5",
-    "river": "0.27.0"
+    "river": "0.26.1"
   },
   "parameters": {
     "safe_threshold": 0.07,
@@ -28,7 +28,7 @@
           0,
           1999
         ],
-        "Transi\u00e7\u00e3o": [
+        "Transition": [
           1999,
           3000
         ],
@@ -39,19 +39,19 @@
       },
       "runs": {
         "support": {
-          "macro_f1": 0.43773950434535247,
+          "macro_f1": 0.43636469145328904,
           "final_rules": 5,
           "events": {
-            "create": 19044,
-            "evict": 19039
+            "create": 19453,
+            "evict": 19448
           },
-          "immediate_evictions": 19035,
-          "replacements": 4,
-          "seconds": 12.050599499998498,
+          "immediate_evictions": 19441,
+          "replacements": 7,
+          "seconds": 5.433046900026966,
           "phase_f1": {
-            "A": 0.41071625776159654,
-            "Transi\u00e7\u00e3o": 0.3805693069306931,
-            "B": 0.4356762194102337
+            "A": 0.40347883698499,
+            "Transition": 0.3805693069306931,
+            "B": 0.4345504823239457
           },
           "recovery": {
             "B": {
@@ -61,63 +61,63 @@
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.42219502297391054,
+              "threshold": 0.4310349514893039,
               "delay": 2250
             }
           }
         },
         "lru": {
-          "macro_f1": 0.48976373547105345,
+          "macro_f1": 0.4918252108966489,
           "final_rules": 5,
           "events": {
-            "create": 1543,
-            "evict": 1538
+            "create": 1641,
+            "evict": 1636
           },
           "immediate_evictions": 0,
-          "replacements": 1538,
-          "seconds": 12.624244400009047,
+          "replacements": 1636,
+          "seconds": 5.624906299985014,
           "phase_f1": {
-            "A": 0.42439059137405916,
-            "Transi\u00e7\u00e3o": 0.48245067890941373,
-            "B": 0.4847290402548987
+            "A": 0.423077137494259,
+            "Transition": 0.47154724528291847,
+            "B": 0.4872368318445791
           },
           "recovery": {
             "B": {
-              "threshold": 0.3630071599045346,
-              "delay": 1000
-            }
-          },
-          "common_recovery": {
-            "B": {
-              "threshold": 0.42219502297391054,
-              "delay": 1000
-            }
-          }
-        },
-        "fifo": {
-          "macro_f1": 0.5092359610720787,
-          "final_rules": 5,
-          "events": {
-            "create": 4769,
-            "evict": 4764
-          },
-          "immediate_evictions": 0,
-          "replacements": 4764,
-          "seconds": 12.45426569999836,
-          "phase_f1": {
-            "A": 0.47936861170392,
-            "Transi\u00e7\u00e3o": 0.4846523684100506,
-            "B": 0.5040710620692456
-          },
-          "recovery": {
-            "B": {
-              "threshold": 0.42219502297391054,
+              "threshold": 0.3758520702875512,
               "delay": 500
             }
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.42219502297391054,
+              "threshold": 0.4310349514893039,
+              "delay": 500
+            }
+          }
+        },
+        "fifo": {
+          "macro_f1": 0.510729263156519,
+          "final_rules": 5,
+          "events": {
+            "create": 4766,
+            "evict": 4761
+          },
+          "immediate_evictions": 0,
+          "replacements": 4761,
+          "seconds": 5.618645899987314,
+          "phase_f1": {
+            "A": 0.48873870942208075,
+            "Transition": 0.47319597695537546,
+            "B": 0.5047116006907765
+          },
+          "recovery": {
+            "B": {
+              "threshold": 0.4310349514893039,
+              "delay": 500
+            }
+          },
+          "common_recovery": {
+            "B": {
+              "threshold": 0.4310349514893039,
               "delay": 500
             }
           }
@@ -145,37 +145,41 @@
       },
       "runs": {
         "support": {
-          "macro_f1": 0.4222595362382262,
+          "macro_f1": 0.42358394734897764,
           "final_rules": 5,
           "events": {
-            "create": 14709,
-            "evict": 14704
+            "create": 14668,
+            "evict": 14663
           },
-          "immediate_evictions": 14686,
-          "replacements": 18,
-          "seconds": 9.475115799999912,
+          "immediate_evictions": 14657,
+          "replacements": 6,
+          "seconds": 4.207757399999537,
           "phase_f1": {
-            "A1": 0.40271947999522173,
-            "B": 0.41527775223790797,
+            "A1": 0.4023594414603467,
+            "B": 0.4163635584294707,
             "A2": 0.4046201476542034
           },
           "memory": {
             "cohort_ids": [
+              3,
               4,
-              5,
               6,
-              11,
-              23
+              8,
+              11
             ],
             "survived_ids": [
+              3,
               4,
-              5,
               6,
-              11,
-              23
+              8,
+              11
             ],
             "reused_ids": [
-              23
+              3,
+              4,
+              6,
+              8,
+              11
             ],
             "dominance_share": 1.0,
             "activation_share": 1.0,
@@ -193,111 +197,111 @@
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.4040807073226026,
+              "threshold": 0.3849734593602621,
               "delay": 1000
             },
             "A2": {
-              "threshold": 0.4040807073226026,
-              "delay": 2000
+              "threshold": 0.3849734593602621,
+              "delay": 500
             }
           }
         },
         "lru": {
-          "macro_f1": 0.4646101701584108,
+          "macro_f1": 0.4667626512387149,
           "final_rules": 5,
           "events": {
-            "create": 1072,
-            "evict": 1067
+            "create": 1242,
+            "evict": 1237
           },
           "immediate_evictions": 0,
-          "replacements": 1067,
-          "seconds": 8.779201699988334,
+          "replacements": 1237,
+          "seconds": 4.1627664000261575,
           "phase_f1": {
-            "A1": 0.4149757812554606,
-            "B": 0.472468821076982,
-            "A2": 0.4115123870103783
+            "A1": 0.41027318686773145,
+            "B": 0.4737204182718767,
+            "A2": 0.4126560014664747
           },
           "memory": {
             "cohort_ids": [
-              439,
-              457,
-              460,
-              461,
-              462
+              429,
+              449,
+              465,
+              468,
+              471
             ],
             "survived_ids": [],
             "reused_ids": [],
             "dominance_share": 0.0,
             "activation_share": 0.0,
-            "first_1000_f1": 0.41216063820529625
+            "first_1000_f1": 0.4176134114306124
           },
           "recovery": {
             "B": {
-              "threshold": 0.37030996676019223,
+              "threshold": 0.36997347098146294,
               "delay": 500
             },
             "A2": {
-              "threshold": 0.37030996676019223,
+              "threshold": 0.36997347098146294,
               "delay": 500
             }
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.4040807073226026,
-              "delay": 1000
+              "threshold": 0.3849734593602621,
+              "delay": 500
             },
             "A2": {
-              "threshold": 0.4040807073226026,
-              "delay": 1000
+              "threshold": 0.3849734593602621,
+              "delay": 500
             }
           }
         },
         "fifo": {
-          "macro_f1": 0.505035130284395,
+          "macro_f1": 0.5026021657113751,
           "final_rules": 5,
           "events": {
-            "create": 3361,
-            "evict": 3356
+            "create": 3375,
+            "evict": 3370
           },
           "immediate_evictions": 0,
-          "replacements": 3356,
-          "seconds": 8.766922700000578,
+          "replacements": 3370,
+          "seconds": 4.250244800001383,
           "phase_f1": {
-            "A1": 0.45890042920958996,
-            "B": 0.495365604152215,
-            "A2": 0.4749189255141635
+            "A1": 0.46386449602827684,
+            "B": 0.493431855500821,
+            "A2": 0.47492348057207967
           },
           "memory": {
             "cohort_ids": [
-              1104,
-              1105,
-              1106,
-              1107,
-              1108
+              1130,
+              1131,
+              1132,
+              1133,
+              1134
             ],
             "survived_ids": [],
             "reused_ids": [],
             "dominance_share": 0.0,
             "activation_share": 0.0,
-            "first_1000_f1": 0.4924731182795699
+            "first_1000_f1": 0.4921250526631693
           },
           "recovery": {
             "B": {
-              "threshold": 0.4040807073226026,
+              "threshold": 0.3849734593602621,
               "delay": 500
             },
             "A2": {
-              "threshold": 0.4040807073226026,
+              "threshold": 0.3849734593602621,
               "delay": 500
             }
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.4040807073226026,
+              "threshold": 0.3849734593602621,
               "delay": 500
             },
             "A2": {
-              "threshold": 0.4040807073226026,
+              "threshold": 0.3849734593602621,
               "delay": 500
             }
           }
@@ -325,37 +329,41 @@
       },
       "runs": {
         "support": {
-          "macro_f1": 0.4304950237628323,
+          "macro_f1": 0.43035820010985526,
           "final_rules": 5,
           "events": {
-            "create": 14639,
-            "evict": 14634
+            "create": 14648,
+            "evict": 14643
           },
-          "immediate_evictions": 14621,
-          "replacements": 13,
-          "seconds": 8.754630600000382,
+          "immediate_evictions": 14640,
+          "replacements": 3,
+          "seconds": 7.7143012000015005,
           "phase_f1": {
-            "A1": 0.40105414470531864,
-            "B": 0.43406986235141926,
+            "A1": 0.40119760479041916,
+            "B": 0.4335876040321618,
             "A2": 0.405893536121673
           },
           "memory": {
             "cohort_ids": [
+              3,
+              4,
               5,
-              6,
               7,
-              12,
-              18
+              8
             ],
             "survived_ids": [
+              3,
+              4,
               5,
-              6,
               7,
-              12,
-              18
+              8
             ],
             "reused_ids": [
-              18
+              3,
+              4,
+              5,
+              7,
+              8
             ],
             "dominance_share": 1.0,
             "activation_share": 1.0,
@@ -364,7 +372,7 @@
           "recovery": {
             "B": {
               "threshold": 0.3584837545126354,
-              "delay": 750
+              "delay": 1000
             },
             "A2": {
               "threshold": 0.3584837545126354,
@@ -373,111 +381,111 @@
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.43938182994386604,
-              "delay": null
+              "threshold": 0.427935768726699,
+              "delay": 1250
             },
             "A2": {
-              "threshold": 0.43938182994386604,
+              "threshold": 0.427935768726699,
               "delay": null
             }
           }
         },
         "lru": {
-          "macro_f1": 0.4658039591807388,
+          "macro_f1": 0.47270009914964967,
           "final_rules": 5,
           "events": {
-            "create": 1168,
-            "evict": 1163
+            "create": 1264,
+            "evict": 1259
           },
           "immediate_evictions": 0,
-          "replacements": 1163,
-          "seconds": 8.820455299995956,
+          "replacements": 1259,
+          "seconds": 4.24818029999733,
           "phase_f1": {
-            "A1": 0.41778410750953204,
-            "B": 0.4757637294720113,
-            "A2": 0.41532006248653697
+            "A1": 0.4124733477338382,
+            "B": 0.48442997877845884,
+            "A2": 0.4146744590302547
           },
           "memory": {
             "cohort_ids": [
-              459,
-              461,
-              466,
-              470,
-              472
+              346,
+              357,
+              366,
+              372,
+              376
             ],
             "survived_ids": [],
             "reused_ids": [],
             "dominance_share": 0.0,
             "activation_share": 0.0,
-            "first_1000_f1": 0.41773116432201624
+            "first_1000_f1": 0.412556341187277
           },
           "recovery": {
             "B": {
-              "threshold": 0.36043445133802926,
+              "threshold": 0.37483455770748586,
               "delay": 500
             },
             "A2": {
-              "threshold": 0.36043445133802926,
+              "threshold": 0.37483455770748586,
               "delay": 500
             }
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.43938182994386604,
-              "delay": 500
+              "threshold": 0.427935768726699,
+              "delay": 750
             },
             "A2": {
-              "threshold": 0.43938182994386604,
+              "threshold": 0.427935768726699,
               "delay": null
             }
           }
         },
         "fifo": {
-          "macro_f1": 0.5014733561891392,
+          "macro_f1": 0.4988864771412618,
           "final_rules": 5,
           "events": {
-            "create": 3486,
-            "evict": 3481
+            "create": 3404,
+            "evict": 3399
           },
           "immediate_evictions": 0,
-          "replacements": 3481,
-          "seconds": 8.609890499996254,
+          "replacements": 3399,
+          "seconds": 4.174854299984872,
           "phase_f1": {
-            "A1": 0.4692779631923505,
-            "B": 0.5047759654025531,
-            "A2": 0.45376391762735246
+            "A1": 0.4636113971850326,
+            "B": 0.5014637331331843,
+            "A2": 0.4545256191134223
           },
           "memory": {
             "cohort_ids": [
-              1182,
-              1183,
-              1184,
-              1185,
-              1186
+              1130,
+              1131,
+              1132,
+              1133,
+              1134
             ],
             "survived_ids": [],
             "reused_ids": [],
             "dominance_share": 0.0,
             "activation_share": 0.0,
-            "first_1000_f1": 0.42936074097269356
+            "first_1000_f1": 0.42887602802314956
           },
           "recovery": {
             "B": {
-              "threshold": 0.43938182994386604,
+              "threshold": 0.427935768726699,
               "delay": 500
             },
             "A2": {
-              "threshold": 0.43938182994386604,
+              "threshold": 0.427935768726699,
               "delay": 1250
             }
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.43938182994386604,
+              "threshold": 0.427935768726699,
               "delay": 500
             },
             "A2": {
-              "threshold": 0.43938182994386604,
+              "threshold": 0.427935768726699,
               "delay": 1250
             }
           }
@@ -505,41 +513,41 @@
       },
       "runs": {
         "support": {
-          "macro_f1": 0.43276647825786907,
+          "macro_f1": 0.43273678052584696,
           "final_rules": 5,
           "events": {
-            "create": 14749,
-            "evict": 14744
+            "create": 14661,
+            "evict": 14656
           },
-          "immediate_evictions": 14722,
-          "replacements": 22,
-          "seconds": 9.009564399995725,
+          "immediate_evictions": 14652,
+          "replacements": 4,
+          "seconds": 4.1491129999631085,
           "phase_f1": {
-            "A1": 0.4042471918578113,
+            "A1": 0.4038780204885917,
             "B": 0.4419342911341292,
             "A2": 0.39954365317641405
           },
           "memory": {
             "cohort_ids": [
-              3,
-              15,
-              19,
-              26,
-              27
+              4,
+              5,
+              6,
+              8,
+              9
             ],
             "survived_ids": [
-              3,
-              15,
-              19,
-              26,
-              27
+              4,
+              5,
+              6,
+              8,
+              9
             ],
             "reused_ids": [
-              3,
-              15,
-              19,
-              26,
-              27
+              4,
+              5,
+              6,
+              8,
+              9
             ],
             "dominance_share": 1.0,
             "activation_share": 1.0,
@@ -557,111 +565,111 @@
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.38959829768039345,
+              "threshold": 0.40154284357939707,
               "delay": 1250
             },
             "A2": {
-              "threshold": 0.38959829768039345,
-              "delay": 500
+              "threshold": 0.40154284357939707,
+              "delay": 1000
             }
           }
         },
         "lru": {
-          "macro_f1": 0.4602936752810374,
+          "macro_f1": 0.47049636997290295,
           "final_rules": 5,
           "events": {
-            "create": 1143,
-            "evict": 1138
+            "create": 1092,
+            "evict": 1087
           },
           "immediate_evictions": 0,
-          "replacements": 1138,
-          "seconds": 8.733044900000095,
+          "replacements": 1087,
+          "seconds": 4.272851300018374,
           "phase_f1": {
-            "A1": 0.4164158330911383,
-            "B": 0.47489976410060863,
-            "A2": 0.4101925936288033
+            "A1": 0.4144384882855127,
+            "B": 0.48863943971246127,
+            "A2": 0.4122742668277604
           },
           "memory": {
             "cohort_ids": [
-              401,
-              426,
-              431,
-              438,
-              441
+              337,
+              358,
+              362,
+              364,
+              365
             ],
             "survived_ids": [],
             "reused_ids": [],
             "dominance_share": 0.0,
             "activation_share": 0.0,
-            "first_1000_f1": 0.4184661907320126
+            "first_1000_f1": 0.42860770744714616
           },
           "recovery": {
             "B": {
-              "threshold": 0.37595804788981463,
-              "delay": 1750
+              "threshold": 0.3679486829683552,
+              "delay": 500
             },
             "A2": {
-              "threshold": 0.37595804788981463,
+              "threshold": 0.3679486829683552,
               "delay": 500
             }
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.38959829768039345,
-              "delay": 1750
+              "threshold": 0.40154284357939707,
+              "delay": 500
             },
             "A2": {
-              "threshold": 0.38959829768039345,
+              "threshold": 0.40154284357939707,
               "delay": 500
             }
           }
         },
         "fifo": {
-          "macro_f1": 0.5011019814862134,
+          "macro_f1": 0.5004878871037234,
           "final_rules": 5,
           "events": {
-            "create": 3386,
-            "evict": 3381
+            "create": 3286,
+            "evict": 3281
           },
           "immediate_evictions": 0,
-          "replacements": 3381,
-          "seconds": 9.034420800002408,
+          "replacements": 3281,
+          "seconds": 4.266834700014442,
           "phase_f1": {
-            "A1": 0.4521290894227805,
-            "B": 0.5043084614793885,
-            "A2": 0.4720682803932586
+            "A1": 0.46214144354789416,
+            "B": 0.5010448158930121,
+            "A2": 0.4708007957090865
           },
           "memory": {
             "cohort_ids": [
-              1152,
-              1153,
-              1154,
-              1155,
-              1156
+              1057,
+              1058,
+              1059,
+              1060,
+              1061
             ],
             "survived_ids": [],
             "reused_ids": [],
             "dominance_share": 0.0,
             "activation_share": 0.0,
-            "first_1000_f1": 0.47130298082186656
+            "first_1000_f1": 0.47016039689802996
           },
           "recovery": {
             "B": {
-              "threshold": 0.38959829768039345,
+              "threshold": 0.40154284357939707,
               "delay": 500
             },
             "A2": {
-              "threshold": 0.38959829768039345,
+              "threshold": 0.40154284357939707,
               "delay": 500
             }
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.38959829768039345,
+              "threshold": 0.40154284357939707,
               "delay": 500
             },
             "A2": {
-              "threshold": 0.38959829768039345,
+              "threshold": 0.40154284357939707,
               "delay": 500
             }
           }
@@ -689,54 +697,53 @@
       },
       "runs": {
         "support": {
-          "macro_f1": 0.42046592064907595,
+          "macro_f1": 0.42618975060583847,
           "final_rules": 10,
           "events": {
-            "create": 13395,
-            "evict": 13384,
-            "merge": 1,
-            "absorbed": 1
+            "create": 13044,
+            "evict": 13031,
+            "merge": 3,
+            "absorbed": 3
           },
-          "immediate_evictions": 13376,
-          "replacements": 8,
-          "seconds": 16.67422390000138,
+          "immediate_evictions": 13022,
+          "replacements": 9,
+          "seconds": 7.8132788999937475,
           "phase_f1": {
-            "A1": 0.40301101117046406,
-            "B": 0.41145923489700537,
+            "A1": 0.40170715308201266,
+            "B": 0.42194008535271477,
             "A2": 0.4046201476542034
           },
           "memory": {
             "cohort_ids": [
-              1,
               2,
               3,
               4,
-              5,
               6,
               8,
-              13,
-              15,
-              16
+              9,
+              10,
+              11,
+              12,
+              2862
             ],
             "survived_ids": [
-              1,
               2,
               3,
               4,
-              5,
               6,
               8,
-              13,
-              15,
-              16
+              9,
+              10,
+              11,
+              12,
+              2862
             ],
             "reused_ids": [
-              13,
-              15,
-              16
+              8,
+              2862
             ],
-            "dominance_share": 0.8394,
-            "activation_share": 0.8864483075727723,
+            "dominance_share": 0.6984,
+            "activation_share": 0.9457250452891359,
             "first_1000_f1": 0.4026284348864994
           },
           "recovery": {
@@ -751,56 +758,111 @@
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.3799341249891653,
-              "delay": 1000
+              "threshold": 0.36492271105826396,
+              "delay": 750
             },
             "A2": {
-              "threshold": 0.3799341249891653,
+              "threshold": 0.36492271105826396,
               "delay": 500
             }
           }
         },
         "lru": {
-          "macro_f1": 0.4303419492153311,
+          "macro_f1": 0.43353155071274024,
           "final_rules": 10,
           "events": {
-            "create": 444,
-            "evict": 434
+            "create": 446,
+            "evict": 436
           },
           "immediate_evictions": 0,
-          "replacements": 434,
-          "seconds": 15.634468099990045,
+          "replacements": 436,
+          "seconds": 7.373545699985698,
           "phase_f1": {
-            "A1": 0.4034421424513679,
-            "B": 0.4282850382902673,
+            "A1": 0.40149072954733883,
+            "B": 0.4331799805226383,
             "A2": 0.4046201476542034
           },
           "memory": {
             "cohort_ids": [
-              49,
-              73,
-              104,
+              84,
+              97,
+              111,
+              116,
+              122,
               123,
-              128,
-              131,
-              133,
-              138,
-              139,
-              149
+              134,
+              135,
+              140,
+              141
             ],
             "survived_ids": [
-              49
+              97
             ],
             "reused_ids": [
-              49
+              97
             ],
-            "dominance_share": 0.335,
-            "activation_share": 0.11039348329816216,
+            "dominance_share": 0.4172,
+            "activation_share": 0.11509374244153482,
             "first_1000_f1": 0.4026284348864994
           },
           "recovery": {
             "B": {
               "threshold": 0.36492271105826396,
+              "delay": 1000
+            },
+            "A2": {
+              "threshold": 0.36492271105826396,
+              "delay": 500
+            }
+          },
+          "common_recovery": {
+            "B": {
+              "threshold": 0.36492271105826396,
+              "delay": 1000
+            },
+            "A2": {
+              "threshold": 0.36492271105826396,
+              "delay": 500
+            }
+          }
+        },
+        "fifo": {
+          "macro_f1": 0.45811545505969575,
+          "final_rules": 10,
+          "events": {
+            "create": 665,
+            "evict": 655
+          },
+          "immediate_evictions": 0,
+          "replacements": 655,
+          "seconds": 7.419991899980232,
+          "phase_f1": {
+            "A1": 0.40701275834857614,
+            "B": 0.4632635262857801,
+            "A2": 0.4119719880068517
+          },
+          "memory": {
+            "cohort_ids": [
+              219,
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226,
+              227,
+              228
+            ],
+            "survived_ids": [],
+            "reused_ids": [],
+            "dominance_share": 0.0,
+            "activation_share": 0.0,
+            "first_1000_f1": 0.40227136879856545
+          },
+          "recovery": {
+            "B": {
+              "threshold": 0.36492271105826396,
               "delay": 500
             },
             "A2": {
@@ -810,66 +872,11 @@
           },
           "common_recovery": {
             "B": {
-              "threshold": 0.3799341249891653,
-              "delay": 1000
-            },
-            "A2": {
-              "threshold": 0.3799341249891653,
+              "threshold": 0.36492271105826396,
               "delay": 500
-            }
-          }
-        },
-        "fifo": {
-          "macro_f1": 0.4558661251665252,
-          "final_rules": 10,
-          "events": {
-            "create": 782,
-            "evict": 772
-          },
-          "immediate_evictions": 0,
-          "replacements": 772,
-          "seconds": 15.519178200003807,
-          "phase_f1": {
-            "A1": 0.41002949852507375,
-            "B": 0.4584899367065759,
-            "A2": 0.4111968907097262
-          },
-          "memory": {
-            "cohort_ids": [
-              315,
-              316,
-              317,
-              318,
-              319,
-              320,
-              321,
-              322,
-              323,
-              324
-            ],
-            "survived_ids": [],
-            "reused_ids": [],
-            "dominance_share": 0.0,
-            "activation_share": 0.0,
-            "first_1000_f1": 0.42729541573624064
-          },
-          "recovery": {
-            "B": {
-              "threshold": 0.3799341249891653,
-              "delay": 1000
             },
             "A2": {
-              "threshold": 0.3799341249891653,
-              "delay": 500
-            }
-          },
-          "common_recovery": {
-            "B": {
-              "threshold": 0.3799341249891653,
-              "delay": 1000
-            },
-            "A2": {
-              "threshold": 0.3799341249891653,
+              "threshold": 0.36492271105826396,
               "delay": 500
             }
           }
@@ -897,25 +904,24 @@
       },
       "runs": {
         "support": {
-          "macro_f1": 0.41232385532385163,
+          "macro_f1": 0.419736636739635,
           "final_rules": 20,
           "events": {
-            "create": 9715,
-            "evict": 9692,
-            "merge": 3,
-            "absorbed": 3
+            "create": 11122,
+            "evict": 11098,
+            "merge": 4,
+            "absorbed": 4
           },
-          "immediate_evictions": 9675,
-          "replacements": 17,
-          "seconds": 29.987519899994368,
+          "immediate_evictions": 11063,
+          "replacements": 35,
+          "seconds": 14.206150500045624,
           "phase_f1": {
-            "A1": 0.40301101117046406,
-            "B": 0.3984309460905728,
+            "A1": 0.40170715308201266,
+            "B": 0.410867273196992,
             "A2": 0.4046201476542034
           },
           "memory": {
             "cohort_ids": [
-              1,
               2,
               3,
               4,
@@ -931,13 +937,13 @@
               14,
               15,
               16,
-              17,
-              18,
               19,
-              175
+              20,
+              22,
+              23,
+              1268
             ],
             "survived_ids": [
-              1,
               2,
               3,
               4,
@@ -953,24 +959,23 @@
               14,
               15,
               16,
-              17,
-              18,
-              19
+              19,
+              20,
+              22,
+              23
             ],
             "reused_ids": [
-              10,
-              11,
-              12,
               13,
               14,
               15,
               16,
-              17,
-              18,
-              19
+              19,
+              20,
+              22,
+              23
             ],
-            "dominance_share": 0.8942,
-            "activation_share": 0.9465535287165021,
+            "dominance_share": 0.878,
+            "activation_share": 0.9419899963090105,
             "first_1000_f1": 0.4026284348864994
           },
           "recovery": {
@@ -995,57 +1000,59 @@
           }
         },
         "lru": {
-          "macro_f1": 0.414814550691781,
+          "macro_f1": 0.41004230007850223,
           "final_rules": 20,
           "events": {
-            "create": 207,
-            "evict": 187
+            "create": 251,
+            "evict": 231
           },
           "immediate_evictions": 0,
-          "replacements": 187,
-          "seconds": 27.676988100007293,
+          "replacements": 231,
+          "seconds": 13.337728599959519,
           "phase_f1": {
-            "A1": 0.4029381522086512,
-            "B": 0.40369191790185494,
+            "A1": 0.40170715308201266,
+            "B": 0.39566811879585195,
             "A2": 0.4046201476542034
           },
           "memory": {
             "cohort_ids": [
-              16,
-              18,
+              13,
+              14,
+              19,
               20,
+              22,
               23,
-              24,
-              25,
-              26,
-              30,
-              31,
-              33,
-              58,
-              61,
+              28,
+              29,
+              34,
+              45,
+              59,
               63,
               67,
               69,
               73,
-              75,
-              76,
-              78,
-              79
+              88,
+              89,
+              91,
+              97,
+              100
             ],
             "survived_ids": [
-              18,
-              33,
+              14,
+              29,
+              45,
               73,
-              75
+              89
             ],
             "reused_ids": [
-              18,
-              33,
+              14,
+              29,
+              45,
               73,
-              75
+              89
             ],
-            "dominance_share": 0.4408,
-            "activation_share": 0.13616695067981724,
+            "dominance_share": 0.1224,
+            "activation_share": 0.13982559593287,
             "first_1000_f1": 0.4026284348864994
           },
           "recovery": {
@@ -1070,31 +1077,22 @@
           }
         },
         "fifo": {
-          "macro_f1": 0.42453379953379955,
+          "macro_f1": 0.41427560861988644,
           "final_rules": 20,
           "events": {
-            "create": 279,
-            "evict": 259
+            "create": 226,
+            "evict": 206
           },
           "immediate_evictions": 0,
-          "replacements": 259,
-          "seconds": 30.591320000006817,
+          "replacements": 206,
+          "seconds": 13.277949899958912,
           "phase_f1": {
-            "A1": 0.4029381522086512,
-            "B": 0.41799557676638344,
+            "A1": 0.40163502866211676,
+            "B": 0.4029869724009122,
             "A2": 0.4046201476542034
           },
           "memory": {
             "cohort_ids": [
-              71,
-              72,
-              73,
-              74,
-              75,
-              76,
-              77,
-              78,
-              79,
               80,
               81,
               82,
@@ -1105,7 +1103,16 @@
               87,
               88,
               89,
-              90
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99
             ],
             "survived_ids": [],
             "reused_ids": [],

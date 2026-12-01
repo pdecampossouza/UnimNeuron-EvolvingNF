@@ -38,51 +38,51 @@
     "capped": {
       "max_rules": 5,
       "exact_match": true,
-      "seconds": 10.9,
+      "seconds": 10.1,
       "final_rules": 5,
-      "rules_ever_created": 19044,
-      "rules_that_ever_predicted": 9,
+      "rules_ever_created": 19453,
+      "rules_that_ever_predicted": 12,
       "events": {
-        "create": 19044,
+        "create": 19453,
         "update_consequent": 99988,
-        "adapt": 956,
-        "class_change": 3354,
-        "evict": 19039,
-        "immediate_eviction": 19035
+        "adapt": 547,
+        "evict": 19448,
+        "class_change": 3332,
+        "immediate_eviction": 19441
       },
       "event_rate_per_1000": {
         "create": {
-          "before": 826.41,
-          "drift": 901.1,
-          "after": 970.0
+          "before": 905.95,
+          "drift": 968.03,
+          "after": 980.76
         },
         "evict": {
-          "before": 823.91,
-          "drift": 901.1,
-          "after": 970.0
+          "before": 903.45,
+          "drift": 968.03,
+          "after": 980.76
         },
         "adapt": {
-          "before": 173.59,
-          "drift": 98.9,
-          "after": 30.0
+          "before": 94.05,
+          "drift": 31.97,
+          "after": 19.24
         },
         "class_change": {
-          "before": 9.0,
+          "before": 13.01,
           "drift": 0.0,
-          "after": 196.24
+          "after": 194.47
         }
       },
       "predictive": {
         "all": {
           "samples": 20000,
-          "accuracy": 0.5404,
-          "balanced_accuracy": 0.5012,
+          "accuracy": 0.54,
+          "balanced_accuracy": 0.5006,
           "majority_rate": 0.5523
         },
         "before": {
           "samples": 1999,
-          "accuracy": 0.6688,
-          "balanced_accuracy": 0.5012,
+          "accuracy": 0.6683,
+          "balanced_accuracy": 0.4989,
           "majority_rate": 0.6708
         },
         "drift": {
@@ -93,8 +93,8 @@
         },
         "after": {
           "samples": 17000,
-          "accuracy": 0.5209,
-          "balanced_accuracy": 0.4964,
+          "accuracy": 0.5205,
+          "balanced_accuracy": 0.4959,
           "majority_rate": 0.5347
         }
       }
@@ -102,21 +102,21 @@
     "uncapped": {
       "max_rules": null,
       "exact_match": true,
-      "seconds": 163.5,
-      "final_rules": 165,
-      "rules_ever_created": 165,
-      "rules_that_ever_predicted": 165,
+      "seconds": 188.5,
+      "final_rules": 172,
+      "rules_ever_created": 172,
+      "rules_that_ever_predicted": 172,
       "events": {
-        "create": 165,
-        "update_consequent": 2112337,
-        "adapt": 19835,
-        "class_change": 65391
+        "create": 172,
+        "update_consequent": 2103226,
+        "adapt": 19828,
+        "class_change": 63539
       },
       "event_rate_per_1000": {
         "create": {
-          "before": 19.01,
-          "drift": 7.99,
-          "after": 7.0
+          "before": 17.51,
+          "drift": 8.99,
+          "after": 7.53
         },
         "evict": {
           "before": 0.0,
@@ -124,27 +124,27 @@
           "after": 0.0
         },
         "adapt": {
-          "before": 980.99,
-          "drift": 992.01,
-          "after": 993.0
+          "before": 982.49,
+          "drift": 991.01,
+          "after": 992.47
         },
         "class_change": {
-          "before": 39.52,
-          "drift": 17.98,
-          "after": 3840.82
+          "before": 56.53,
+          "drift": 18.98,
+          "after": 3729.82
         }
       },
       "predictive": {
         "all": {
           "samples": 20000,
-          "accuracy": 0.5435,
-          "balanced_accuracy": 0.5006,
+          "accuracy": 0.5443,
+          "balanced_accuracy": 0.5009,
           "majority_rate": 0.5523
         },
         "before": {
           "samples": 1999,
-          "accuracy": 0.6693,
-          "balanced_accuracy": 0.5012,
+          "accuracy": 0.6668,
+          "balanced_accuracy": 0.4978,
           "majority_rate": 0.6708
         },
         "drift": {
@@ -155,8 +155,8 @@
         },
         "after": {
           "samples": 17000,
-          "accuracy": 0.5246,
-          "balanced_accuracy": 0.4971,
+          "accuracy": 0.5257,
+          "balanced_accuracy": 0.4979,
           "majority_rate": 0.5347
         }
       }

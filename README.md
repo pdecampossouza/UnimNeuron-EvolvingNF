@@ -47,7 +47,7 @@ checks that its predictions match the original model.
 | 1 | Baseline on Sine | `baseline_sine.py` | `1_baseline_sine.ipynb` | `results/1_baseline_sine` |
 | 2 | Rule evolution timeline | `rule_evolution.py` | `2_rule_evolution.ipynb` | `results/2_rule_evolution` |
 | 3 | Rules and memory around an AGRAWAL drift | `drift_agrawal.py`, `rule_memory.py`, `rule_activation_trace.py` | `5_drift_agrawal.ipynb`, `3_rule_memory.ipynb` | `results/3_drift_agrawal`, `results/4_rule_memory` |
-| 4 | Data complexity | `complexity_levels.py` | – | `results/5_complexity` |
+| 4 | Data complexity | `complexity_levels.py` | `4_complexity_levels.ipynb` | `results/5_complexity` |
 | 5 | Drift types (abrupt, gradual, incremental) | `drift_types.py` | `5_drift_types.ipynb` | `results/5_drift_types` |
 | 6 | Recurring drift | `recurring_drift.py` | `6_recurring_drift.ipynb` | `results/6_recurring_drift` |
 | 7 | Rule limit (5, 10, 20, none) | `rule_budget.py` | `7_rule_budget.ipynb` | `results/7_rule_budget` |
