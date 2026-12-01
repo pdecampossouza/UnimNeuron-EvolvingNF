@@ -1,21 +1,25 @@
 """Point 4: rule evolution under three levels of data complexity.
 
-Three stationary streams (simple, medium, overlap) of 30,000 samples. For each one,
-the original UnimNeuron-Safe and the instrumented copy run side by side, with
-max_rules=5 and without a limit. The script stops if their predictions differ.
+Three stationary streams (simple, medium, overlap) of 30,000 samples, each with
+max_rules=5 and without a limit, for five seeds. For the first seed the original
+UnimNeuron-Safe runs next to the instrumented copy and the script stops if their
+predictions differ; the event logs are also only saved for that seed.
 
 Features are scaled with an online min-max that only uses samples already seen.
 
 Run:          python experiments/complexity_levels.py
 Quick check:  python experiments/complexity_levels.py --quick
 Results:      results/5_complexity/
+The seeds run in parallel, one per processor core.
 """
 
 import csv
 import gzip
 import json
+import os
 import sys
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from time import perf_counter
 
 import numpy as np
@@ -28,7 +32,7 @@ from src.streams import COMPLEXITY_LEVELS, bayes_accuracy, gaussian_clouds
 
 OUT = ROOT / "results" / "5_complexity"
 SIZE = 30000
-SEED = 42
+SEEDS = (0, 1, 2, 3, 4)
 WINDOW = 500
 BLOCK = 5000
 LIMITS = {"capped": 5, "uncapped": None}
@@ -38,16 +42,18 @@ EVENT_FIELDS = ("sample", "event", "rule_id", "related_rule_id", "previous_class
 COLOURS = {"simple": "#1e8449", "medium": "#d68910", "overlap": "#c0392b"}
 
 
-def load(level, size):
-    x, y = gaussian_clouds(size, COMPLEXITY_LEVELS[level], SEED)
+def load(level, size, seed):
+    x, y = gaussian_clouds(size, COMPLEXITY_LEVELS[level], seed)
     return causal_minmax(x), y
 
 
-def run(tag, x, y, limit):
+def run(tag, x, y, limit, out=None):
+    # With an output folder (first seed), the original model runs alongside and the logs are saved.
     events = Counter()
     rules_info = {}
 
-    with gzip.open(OUT / f"{tag}_events.csv.gz", "wt", encoding="utf-8", newline="") as f:
+    with (gzip.open(out / f"{tag}_events.csv.gz", "wt", encoding="utf-8", newline="")
+          if out else open(os.devnull, "w")) as f:
         writer = csv.DictWriter(f, fieldnames=EVENT_FIELDS)
         writer.writeheader()
 
@@ -70,7 +76,7 @@ def run(tag, x, y, limit):
             if row["dominant"]:
                 rules_info[row["rule_id"]]["times_dominant"] += 1
 
-        original = EvolvingNeuroFuzzyUnimSafe(2, 2, max_rules=limit, **PARAMETERS)
+        original = EvolvingNeuroFuzzyUnimSafe(2, 2, max_rules=limit, **PARAMETERS) if out else None
         traced = InstrumentedSafe(2, 2, max_rules=limit, on_event=on_event,
                                   on_activation=on_activation, **PARAMETERS)
 
@@ -79,12 +85,13 @@ def run(tag, x, y, limit):
         start = perf_counter()
         for i in range(len(y)):
             xi, yi = x[i:i + 1], y[i:i + 1]
-            p_original = int(original.predict(xi)[0]) if i else 0
             p_traced = int(traced.predict(xi)[0]) if i else 0
-            original.partial_fit(xi, yi)
             traced.partial_fit(xi, yi)
-            if p_original != p_traced or original.n_rules_ != traced.n_rules_:
-                raise AssertionError(f"{tag}: models differ at sample {i + 1}")
+            if original is not None:
+                p_original = int(original.predict(xi)[0]) if i else 0
+                original.partial_fit(xi, yi)
+                if p_original != p_traced or original.n_rules_ != traced.n_rules_:
+                    raise AssertionError(f"{tag}: models differ at sample {i + 1}")
             pred[i] = p_traced
             rules[i] = traced.n_rules_
         seconds = perf_counter() - start
@@ -92,14 +99,15 @@ def run(tag, x, y, limit):
     if events["create"] - events["evict"] - events["absorbed"] != traced.n_rules_:
         raise AssertionError(f"{tag}: rule counts do not add up")
 
-    with (OUT / f"{tag}_samples.csv").open("w", newline="") as f:
-        out = csv.writer(f)
-        out.writerow(["sample", "prediction", "actual", "correct", "rules_after_update"])
-        out.writerows(zip(range(1, len(y) + 1), pred, y, (pred == y).astype(int), rules))
-    with (OUT / f"{tag}_rules.csv").open("w", newline="") as f:
-        out = csv.DictWriter(f, fieldnames=list(rules_info[1]))
-        out.writeheader()
-        out.writerows(rules_info.values())
+    if out:
+        with (out / f"{tag}_samples.csv").open("w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["sample", "prediction", "actual", "correct", "rules_after_update"])
+            writer.writerows(zip(range(1, len(y) + 1), pred, y, (pred == y).astype(int), rules))
+        with (out / f"{tag}_rules.csv").open("w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rules_info[1]))
+            writer.writeheader()
+            writer.writerows(rules_info.values())
     return pred, rules, rules_info, events, seconds
 
 
@@ -141,11 +149,11 @@ def growth(rules, rules_info, size):
     }
 
 
-def plot_data(size):
+def plot_data(size, out):
     fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), sharex=True, sharey=True,
                              constrained_layout=True)
     for ax, level in zip(axes, COMPLEXITY_LEVELS):
-        x, y = load(level, size)
+        x, y = load(level, size, SEEDS[0])
         x, y = x[:2000], y[:2000]
         ax.scatter(*x[y == 0].T, s=3, alpha=0.5, label="class 0")
         ax.scatter(*x[y == 1].T, s=3, alpha=0.5, label="class 1")
@@ -156,18 +164,22 @@ def plot_data(size):
     axes[0].set(ylabel="$x_2$ (scaled)")
     axes[0].legend(markerscale=4, fontsize=8)
     for ext in ("pdf", "png"):
-        fig.savefig(OUT / f"complexity_data.{ext}", dpi=200)
+        fig.savefig(out / f"complexity_data.{ext}", dpi=200)
     plt.close(fig)
 
 
-def plot_results(curves, size):
+def plot_results(curves, size, out):
+    # curves[level][limit][field] has one row per seed; lines are the mean, bands one SD.
     t = np.arange(1, size + 1)
     fig, axes = plt.subplots(3, 1, figsize=(9, 9), sharex=True, constrained_layout=True)
     for level, colour in COLOURS.items():
-        axes[0].step(t, curves[level]["uncapped"]["rules"], where="post", color=colour,
-                     lw=1.2, label=level)
-        for ax, limit in ((axes[1], "uncapped"), (axes[2], "capped")):
-            ax.plot(t, curves[level][limit]["f1"], color=colour, lw=1.0, label=level)
+        for ax, limit, field in ((axes[0], "uncapped", "rules"), (axes[1], "uncapped", "f1"),
+                                 (axes[2], "capped", "f1")):
+            values = np.array(curves[level][limit][field], dtype=float)
+            mean, sd = values.mean(axis=0), values.std(axis=0)
+            ax.plot(t, mean, color=colour, lw=1.0, label=level)
+            ax.fill_between(t, mean - sd, mean + sd, color=colour, alpha=0.12, lw=0)
+        for ax in axes[1:]:
             # Balanced, symmetric classes: the Bayes classifier has the same macro-F1 as accuracy.
             ax.axhline(bayes_accuracy(COMPLEXITY_LEVELS[level]), color=colour, ls=":", lw=1.0)
     axes[0].set(ylabel="Active rules", title="Without a rule limit")
@@ -177,46 +189,41 @@ def plot_results(curves, size):
     for ax in axes:
         ax.grid(alpha=0.3)
         ax.legend(loc="lower right", fontsize=8)
-    fig.suptitle("Three levels of class overlap (dotted: Bayes classifier)", fontsize=10)
+    fig.suptitle(f"Three levels of class overlap, mean ± SD over {len(curves['simple']['capped']['f1'])} seeds "
+                 "(dotted: Bayes classifier)", fontsize=10)
     for ext in ("pdf", "png"):
-        fig.savefig(OUT / f"complexity_rule_evolution.{ext}", dpi=200)
+        fig.savefig(out / f"complexity_rule_evolution.{ext}", dpi=200)
     plt.close(fig)
 
 
-def latex_table(report):
+def latex_table(report, out):
     rows = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
             r" & & \multicolumn{2}{c}{Macro-F1} & \multicolumn{2}{c}{Rules created} & Final rules \\",
             r"Level & Best acc. & limit 5 & no limit & limit 5 & no limit & no limit \\",
             r"\midrule"]
     for level, info in report["levels"].items():
         c, u = info["runs"]["capped"], info["runs"]["uncapped"]
-        rows.append(f"{level} & {info['bayes_accuracy']:.3f} & {c['macro_f1']:.3f} & "
-                    f"{u['macro_f1']:.3f} & {c['rules_created']:,} & {u['rules_created']:,} & "
-                    f"{u['final_rules']} \\\\")
+        rows.append(f"{level} & {info['bayes_accuracy']:.3f} & "
+                    f"{c['macro_f1']:.3f} $\\pm$ {c['macro_f1_sd']:.3f} & "
+                    f"{u['macro_f1']:.3f} $\\pm$ {u['macro_f1_sd']:.3f} & "
+                    f"{c['rules_created']:,.0f} & {u['rules_created']:,.0f} & {u['final_rules']:.0f} \\\\")
     rows += [r"\bottomrule", r"\end{tabular}"]
-    (OUT / "complexity_table.tex").write_text("\n".join(rows) + "\n")
+    (out / "complexity_table.tex").write_text("\n".join(rows) + "\n")
 
 
-def main():
-    global OUT
-    size = SIZE
-    if "--quick" in sys.argv:
-        size, OUT = 3000, OUT / "quick"
-    OUT.mkdir(parents=True, exist_ok=True)
-
-    report = dict(samples=size, seed=SEED, scaling="online min-max (only past samples)",
-                  f1_window=WINDOW, parameters=PARAMETERS, levels={})
-    curves = {}
-    for level, d in COMPLEXITY_LEVELS.items():
-        x, y = load(level, size)
-        info = dict(separation=d, bayes_accuracy=round(bayes_accuracy(d), 4), runs={})
-        curves[level] = {}
+def run_seed(job):
+    # All levels and limits for one seed. Returns the per-run summaries and the curves.
+    seed, size, out = job
+    runs, curves = {}, {}
+    for level in COMPLEXITY_LEVELS:
+        x, y = load(level, size, seed)
         for name, limit in LIMITS.items():
             tag = f"{level}_{name}"
-            pred, rules, rules_info, events, seconds = run(tag, x, y, limit)
-            curves[level][name] = dict(rules=rules, f1=rolling_macro_f1(y, pred))
-            info["runs"][name] = dict(
-                max_rules=limit, seconds=round(seconds, 1),
+            pred, rules, rules_info, events, seconds = run(tag, x, y, limit,
+                                                           out if seed == SEEDS[0] else None)
+            curves[level, name] = dict(rules=rules, f1=rolling_macro_f1(y, pred))
+            runs[level, name] = dict(
+                seed=seed, seconds=round(seconds, 1),
                 accuracy=round(float(np.mean(pred == y)), 4),
                 macro_f1=round(macro_f1(y, pred), 4),
                 final_rules=int(rules[-1]),
@@ -225,14 +232,46 @@ def main():
                 immediate_eviction_share=round(events["immediate_eviction"] / events["create"], 4),
                 events=dict(events),
                 growth=growth(rules, rules_info, size))
-            print(tag, "macro-F1", info["runs"][name]["macro_f1"],
-                  "| final rules", int(rules[-1]), "| created", len(rules_info), flush=True)
+            print(f"seed {seed}", tag, "macro-F1", runs[level, name]["macro_f1"],
+                  "| final rules", int(rules[-1]), flush=True)
+    return runs, curves
+
+
+def main():
+    out, size, seeds = OUT, SIZE, SEEDS
+    if "--quick" in sys.argv:
+        out, size, seeds = OUT / "quick", 3000, SEEDS[:2]
+    out.mkdir(parents=True, exist_ok=True)
+
+    jobs = [(seed, size, out) for seed in seeds]
+    with ProcessPoolExecutor(max_workers=min(len(jobs), os.cpu_count() or 1)) as pool:
+        results = list(pool.map(run_seed, jobs))
+
+    report = dict(samples=size, seeds=list(seeds), scaling="online min-max (only past samples)",
+                  f1_window=WINDOW, parameters=PARAMETERS, levels={})
+    curves = {level: {name: {"rules": [], "f1": []} for name in LIMITS} for level in COMPLEXITY_LEVELS}
+    for level, d in COMPLEXITY_LEVELS.items():
+        info = dict(separation=d, bayes_accuracy=round(bayes_accuracy(d), 4), runs={})
+        for name, limit in LIMITS.items():
+            per_seed = [runs[level, name] for runs, _ in results]
+            for _, seed_curves in results:
+                curves[level][name]["rules"].append(seed_curves[level, name]["rules"])
+                curves[level][name]["f1"].append(seed_curves[level, name]["f1"])
+            mean = lambda key: round(float(np.mean([r[key] for r in per_seed])), 4)
+            info["runs"][name] = dict(
+                max_rules=limit,
+                macro_f1=mean("macro_f1"),
+                macro_f1_sd=round(float(np.std([r["macro_f1"] for r in per_seed])), 4),
+                accuracy=mean("accuracy"), final_rules=mean("final_rules"),
+                rules_created=mean("rules_created"),
+                immediate_eviction_share=mean("immediate_eviction_share"),
+                seeds=per_seed)
         report["levels"][level] = info
 
-    plot_data(size)
-    plot_results(curves, size)
-    latex_table(report)
-    (OUT / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+    plot_data(size, out)
+    plot_results(curves, size, out)
+    latex_table(report, out)
+    (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":

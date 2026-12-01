@@ -1,0 +1,46 @@
+{
+  "merge": {
+    "limit 5, defaults": {
+      "merge_checks": 0,
+      "merges": 0,
+      "final_rules": 5,
+      "support_of_checked_rule": []
+    },
+    "no limit, defaults": {
+      "merge_checks": 59,
+      "merges": 0,
+      "final_rules": 64,
+      "support_of_checked_rule": [
+        1
+      ]
+    },
+    "no limit, min_support_for_merge=1": {
+      "merge_checks": 1932,
+      "merges": 1927,
+      "final_rules": 10,
+      "support_of_checked_rule": [
+        1
+      ]
+    },
+    "min_support_for_merge_default": 10
+  },
+  "agrawal": {
+    "classification_function_before": 0,
+    "classification_function_after": 0,
+    "labels_matching_function_0": 1.0,
+    "labels_matching_function_0_after_drift": 1.0
+  },
+  "ignored_parameters": {
+    "EvolvingNeuroFuzzyUnimSafe": [
+      "drift_sensitivity",
+      "min_firing_for_update",
+      "safe_threshold"
+    ],
+    "EvolvingNeuroFuzzyUnimPA": [
+      "decay_rate",
+      "margin_threshold",
+      "use_PA_I"
+    ],
+    "same_predictions_for_safe_threshold_0_0.07_100": true
+  }
+}

@@ -70,6 +70,7 @@ python experiments/recurring_drift.py
 python experiments/rule_budget.py
 python experiments/retention_comparison.py
 python experiments/retention_recurring.py
+python experiments/known_issues.py
 ```
  
 Scripts with a `--quick` option run a short version for testing.
@@ -89,14 +90,18 @@ python -m unittest discover -s tests
 ```
  
 ## Known issues in the original model
- 
-These are documented with reproducible examples in the supplementary material
-of the paper.
- 
-- Rule merging never happens: `_maybe_merge_last_rule` requires both rules to
-  have support ≥ 10, but a new rule always has support 1.
-- `safe_threshold`, `min_firing_for_update` and `drift_sensitivity` are passed to
-  the model but ignored (absorbed by `**kwargs`).
+
+`experiments/known_issues.py` reproduces each one (results in
+`results/9_known_issues/summary.json`); they are also described in the
+supplementary material of the paper.
+
+- Rule merging never happens with the default settings. With `max_rules=5` the
+  check is never reached (it needs more than 5 rules). Without a limit it is
+  reached, but it always looks at a rule that was just created (support 1),
+  while it needs both rules to have support ≥ 10.
+- Parameters passed by `exp_sota_comparison.py` are ignored by the models
+  (absorbed by `**kwargs`): `safe_threshold`, `min_firing_for_update` and
+  `drift_sensitivity` for Safe, and `use_PA_I`, `margin_threshold` and
+  `decay_rate` for PA.
 - In the original experiments, `ConceptDrift_Agrawal` uses classification
   function 0 before and after the drift, so the concept never changes.
- 
