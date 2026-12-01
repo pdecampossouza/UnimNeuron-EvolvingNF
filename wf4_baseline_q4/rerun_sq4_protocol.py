@@ -1,7 +1,7 @@
 """WF0 · Rerun SQ4 nas streams do PROTOCOLO (S1 abrupta, S2 gradual, S3 estacionária, todas Gaussianas).
 
 FULL / SHUFFLED_W / NO_W, variante `open` (max_rules=None, resto igual a `ref`), seeds 0-9, N=20 000.
-Correr a partir da raiz do repositório:  python rerun_sq4_protocol.py [--out results_wf0/sq4_protocol_runs.csv]
+Correr a partir da raiz do repositório:  python rerun_sq4_protocol.py [--out results_wf0/sq4_protocol_runs_v2.csv]
 Retoma sozinho: salta (stream, variante, seed) já gravados.
 """
 import os, sys, json, time, csv, argparse
@@ -15,7 +15,7 @@ from wf4_baseline_q4.wrappers import AblationWeightWrapper, attach_rule_event_co
 STREAMS = {"S1": "s1_gauss_abrupt", "S2": "s2_gauss_gradual", "S3": "s3_gauss_stationary"}
 VARIANTS = ["FULL", "SHUFFLED_W", "NO_W"]
 FIELDS = ["stream", "variant", "seed", "n", "acc", "majority_rate", "majority_prequential", "nochange",
-          "rules_final", "rules_created", "ms_per_sample"]
+          "rules_final", "rules_created", "ms_per_sample", "split", "acc_pre", "acc_post"]
 
 
 def run_one(cfg, ds, variant, seed):
@@ -35,14 +35,19 @@ def run_one(cfg, ds, variant, seed):
     for t in range(n):
         maj[t] = int(np.argmax(cnt)) if t else 0; cnt[y[t]] += 1
     nc = np.concatenate([[0], y[:-1]])
+    # antes/depois do drift (S1, S2: primeiro ponto de drift; S3 estacionária: metades)
+    dps = list(getattr(st, "drift_points", []) or [])
+    split = int(dps[0]) if dps else n // 2
+    ok = (yhat == y)
     return dict(stream=ds, variant=variant, seed=seed, n=n, acc=float((yhat == y).mean()),
+                split=split, acc_pre=float(ok[:split].mean()), acc_post=float(ok[split:].mean()),
                 majority_rate=float(np.bincount(y).max() / n), majority_prequential=float((maj == y).mean()),
                 nochange=float((nc == y).mean()), rules_final=int(model.n_rules_),
                 rules_created=int(model.rules_created_exact), ms_per_sample=round(ms, 3))
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="results_wf0/sq4_protocol_runs.csv")
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="results_wf0/sq4_protocol_runs_v2.csv")
     ap.add_argument("--seeds", type=int, nargs="*", default=list(range(10)))
     ap.add_argument("--workers", type=int, default=1, help="processos em paralelo (cada corrida ~1 min)")
     a = ap.parse_args()

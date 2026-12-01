@@ -1,0 +1,3 @@
+dataset,n,published_final,published_mean,published_rules,ours_final,ours_mean,ours_rules,majority_rate,matches
+Agrawal_synth,20000,0.673,0.669,5,0.6728,0.66904,5,0.673,True
+ConceptDrift_Agrawal,20000,0.672,0.673,5,0.67185,0.67324,5,0.67205,True
