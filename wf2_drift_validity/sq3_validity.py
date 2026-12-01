@@ -6,7 +6,7 @@
 Primary: top-k precision of R1 after warm-up in the clean segments of S1 (both halves), per seed.
 Secondary: ROC-AUC; S2; S5 (Agrawal F0 -> F6, frozen rule) and the F2 -> F6 sensitivity pair; the F0
 failure case; S6 (does R1 mark a non-causal copy of x0 as relevant?); R4; R5 permutation importance.
-Writes results_wf2/sq3/: descriptive.csv, comparisons.csv, s6_copy.csv, sq3_primary.json.
+Writes results_wf2/sq3/: descriptive.csv, comparisons.csv, s6_copy.csv, r5_split.csv, sq3_primary.json.
 """
 import csv, json, sys
 from pathlib import Path
@@ -100,6 +100,43 @@ def s6_copy_rows():
     return rows
 
 
+def r5_split_rows():
+    """R5 on S1 split into two kinds of clean checkpoint (added 30 Nov 2026).
+
+    At many checkpoints the `open` model predicts the same label for all 200 samples of the R5 window, so
+    permuting any feature changes nothing and R5 is zero for every feature. Its top-3 precision is then a
+    tie at chance level. This reports, per seed and half, the share of such all-zero checkpoints and the
+    top-3 precision at the other (informative) checkpoints, plus one pooled row per half (seed = -1).
+    Clean checkpoints as in relevance.analysis: first half t <= drift, second half t >= drift + 200.
+    """
+    from relevance.metrics import topk_precision
+    rows = []
+    for variant in ("ref", "open"):
+        path = RES / "r5" / "s1_gauss_abrupt" / variant
+        if not all((path / f"seed_{s}" / "permutation.npz").exists() for s in SEEDS):
+            continue
+        pooled = {0: [0, 0, []], 1: [0, 0, []]}
+        for s in SEEDS:
+            meta = json.load(open(path / f"seed_{s}" / "meta.json"))
+            truth_sets = (meta["stream"]["rel_before"], meta["stream"]["rel_after"])
+            dp, d = meta["drift_points"][0], meta["stream"]["d"]
+            with np.load(path / f"seed_{s}" / "permutation.npz") as z:
+                t, P = z["t"], z["P"]
+            for seg, mask in ((0, t <= dp), (1, t >= dp + 200)):
+                truth = np.zeros(d); truth[list(truth_sets[seg])] = 1
+                zero = np.array([bool(np.all(p == 0)) for p in P[mask]])
+                prec = np.array([topk_precision(p, truth, 3) for p in P[mask][~zero]])
+                rows.append(dict(variant=variant, seed=s, half=("first", "second")[seg], clean_checkpoints=int(mask.sum()),
+                                 all_zero_share=float(zero.mean()), informative_checkpoints=int((~zero).sum()),
+                                 prec_informative=float(prec.mean()) if prec.size else np.nan))
+                pooled[seg][0] += int(mask.sum()); pooled[seg][1] += int(zero.sum()); pooled[seg][2] += prec.tolist()
+        for seg, (n, nz, prec) in pooled.items():
+            rows.append(dict(variant=variant, seed=-1, half=("first", "second")[seg], clean_checkpoints=n,
+                             all_zero_share=nz / n, informative_checkpoints=len(prec),
+                             prec_informative=float(np.mean(prec)) if prec else np.nan))
+    return rows
+
+
 def comparisons():
     rows = []
 
@@ -134,6 +171,9 @@ def main():
     comps = comparisons()
     if comps:
         write_csv(out / "comparisons.csv", comps)
+    r5s = r5_split_rows()
+    if r5s:
+        write_csv(out / "r5_split.csv", r5s)
 
     s1 = RES / "s1_gauss_abrupt"
     halves = np.column_stack([metric(s1 / "ref", "valid/G/prec_at_k/seg0"), metric(s1 / "ref", "valid/G/prec_at_k/seg1")])
@@ -160,6 +200,11 @@ def main():
     for r in comps:
         print(f"[{r['family']}] {r['comparison']} | p={r['wilcoxon_p']:.4f} Holm={r['holm_p']:.4f} "
               f"r_rb={r['rank_biserial']:+.2f} nonzero={r['n_nonzero']}")
+    for r in r5s:
+        if r["seed"] == -1:
+            print(f"S1 {r['variant']:4s} R5, {r['half']} half: all-zero at {r['all_zero_share']:.0%} of "
+                  f"{r['clean_checkpoints']} clean checkpoints; top-3 precision at the other "
+                  f"{r['informative_checkpoints']}: {r['prec_informative']:.2f}")
     print("Results saved to:", out)
 
 

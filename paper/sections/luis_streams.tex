@@ -1,0 +1,59 @@
+% Section: Experimental setup -- Streams and datasets.
+% Needs: \input{numbers} (/make_numbers.py). Result numbers use \pn{key};
+% design constants come from configs/protocol/ and are typed. Uses booktabs (\toprule) -- add \usepackage{booktabs}
+% to the preamble if it is not there yet.
+
+\subsection{Streams and Datasets}
+\label{sec:streams}
+
+Table~\ref{tab:streams} lists the streams. Every synthetic stream has 20{,}000 samples, is generated with
+seeds 0--9 (the seed also fixes the order), has fixed known bounds (no data-dependent scaling) and comes with
+a ground-truth mask of the relevant features at every time step. Each stream isolates one property: S1 and
+S2 change \emph{which} features are relevant (abruptly or gradually), S3 is the stationary control, S4 changes
+the decision boundary but not the relevant set, S5 has relevance that is not a difference between class
+means, and S6 adds a feature that is correlated with a relevant one but never causes the label.
+
+Accuracy-based claims are made only on \emph{predictive} streams. A stream family counts as predictive if
+\texttt{open} beats the majority-class rate by at least 5 percentage points on its stationary version, with
+seed 99, which is never used in the experiments. This rule was fixed before the pilot ran. Only the Gaussian
+family passed (\pn{pilot-gauss-margin}~pp at $\delta=0.3$). The uniform-sum version of S1 and S3 gained
+\pn{pilot-uniform-margin}~pp and SEA \pn{pilot-sea-margin}~pp, so S4, S5 and Elec2 are used for relevance
+analysis only, and the uniform-sum streams appear only in exploratory runs.
+
+\begin{table*}[t]
+\centering
+\caption{Streams. Relevant sets are ground truth from the generator; $x_j$ are feature indices.
+Predictive = \texttt{open} beats the majority class by $\geq 5$~pp (pilot, seed 99).}
+\label{tab:streams}
+\footnotesize
+\begin{tabular}{@{}lp{3.6cm}p{3.1cm}p{2.1cm}p{1.5cm}p{4.8cm}@{}}
+\toprule
+Id & Generator ($d$ features) & Relevant features & Change & Role & What it tests \\
+\midrule
+S1 & Gaussian mean shift ($d=10$, $\delta=0.3$, sd $0.12$) & $\{x_0,x_1,x_2\}\to\{x_5,x_6,x_7\}$ & abrupt at 10{,}000 & predictive & recovery after relevance drift (SQ2), validity (SQ3), information content (SQ4), stored weights (H6) \\
+S2 & as S1 & as S1 & gradual, 9{,}500--10{,}500 & predictive & abrupt vs gradual drift (SQ2), SQ4 \\
+S3 & first concept of S1 & $\{x_0,x_1,x_2\}$ & none & predictive & stability when nothing changes (SQ1, H3), SQ4, placebo for restabilisation \\
+S4 & SEA ($d=3$), $y=1[x_0+x_1>\theta]$ & $\{x_0,x_1\}$ & $\theta$: 8 $\to$ 7 at 10{,}000 & relevance only & negative control: the boundary moves, the relevant set does not \\
+S5 & river Agrawal ($d=9$), F0 $\to$ F6 & $\{\text{age}\}\to\{\text{salary, commission, loan}\}$ & abrupt at 10{,}000 & relevance only & relevance that is not a class-mean difference (SQ3); F2 $\to$ F6 as a sensitivity pair \\
+S5-F0 & Agrawal F0 alone & $\{\text{age}\}$ & none & relevance only & the documented failure case (SQ3) \\
+S6 & S1 plus $x_{10}=\mathrm{clip}(x_0+\mathcal{N}(0,0.02^2))$ & as S1; $x_{10}$ never & abrupt at 10{,}000 & predictive & a non-causal copy of a relevant feature (SQ3) \\
+E & Elec2, first 10{,}000 samples, real order & unknown & real & relevance only & stability on real data (SQ1) \\
+E-sh & E, rows shuffled (30 permutations) & unknown & none & control & noise floor for E (SQ1) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Elec2}
+Elec2~\cite{harries1999splice} records the electricity market of New South Wales (NSW), Australia, from
+7~May~1996 to 5~December~1998. The label says
+whether the NSW price went up or down relative to a moving average of the last 24 hours. We use the copy
+distributed with the \texttt{river} library (version 0.27.0, \texttt{river.datasets.Elec2}, file
+\texttt{electricity.csv} from \url{https://maxhalford.github.io/files/datasets/electricity.zip}, 3{,}091{,}689
+bytes), retrieved in November 2026. Its description matches OpenML dataset 151
+(\url{https://www.openml.org/search?type=data&id=151}).
+One stream observation is one 30-minute
+period, in its real order. The date is dropped, because it is a time index rather than a covariate.
+% TODO(team, PROTOCOL §14 last row): Elec2 scaling differs between workflows (expanding min-max in the
+% protocol, fixed domain scaling in WF1/WF5, date kept in WF4).
+Scaling: \emph{[expanding min-max, or the fixed domain scaling used for SQ1; to be fixed by the team]}.
+The shuffled control E-sh applies the same preprocessing to the same rows in 30 random orders.
