@@ -8,7 +8,7 @@ logged at every checkpoint (50 samples) by `relevance/logger.py`. Rule-level wei
 
 ## Primary metric
 Top-k Jaccard overlap between G at checkpoint i and at checkpoint i - lag, **lag = 200 samples** (windows do not overlap).
-k = 2 on the synthetic stream S3 (two truly relevant features), k = 3 on Elec2.
+k = 3 on S1 and S3 (three truly relevant features) and on Elec2.
 Pairs are used only inside stationary segments, after the 200-sample buffer has been filled (`warmup_flush`).
 
 ## Secondary metrics
@@ -22,13 +22,13 @@ top-k switches per 1,000 samples. Implemented in `relevance/stability.py`, teste
 ## Streams and runs
 | Condition | Stream | Runs | Variability comes from |
 |---|---|---|---|
-| S1 | synthetic stream with a relevance switch at sample 10,000 (`configs/mve.json`) | 3 seeds | stream generator (model is deterministic) |
-| S3 | stationary synthetic, relevant features {0, 1} | 10 seeds | stream generator (model is deterministic) |
+| S1 | protocol S1: Gaussian mean shift, relevant {0,1,2} → {5,6,7} at 10,000 (`configs/protocol/s1_gauss_abrupt.json`) | 10 seeds (0–9) | stream generator (model is deterministic) |
+| S3 | protocol S3: S1's first concept only, relevant {0,1,2} (`configs/protocol/s3_gauss_stationary.json`) | 10 seeds (0–9) | stream generator (model is deterministic) |
 | Elec2 | first 10,000 rows, original order | 1 | none between runs (deterministic model, fixed stream) |
 | Elec2 shuffled | same rows, random permutation | N = 30 shuffles (seed = permutation) | the permutation |
 
 S3 is a sanity check only: a stationary synthetic stream has no temporal structure, so top-k Jaccard is expected to be about 1.
-S1 contains a drift at sample 10,000. Pairs that touch the drift and the 200 samples after it are excluded from the SQ1 statistics
+S1 and S3 are run with `ref` into `results_wf1/`; R1 depends only on the data, so `open` gives bit-identical G (checked against `results_wf2/` and `results_wf5/`). S1 contains a drift at sample 10,000. Pairs that touch the drift and the 200 samples after it are excluded from the SQ1 statistics
 (stationary segments only); the drift itself is analysed under SQ2.
 
 ## Preprocessing
@@ -41,6 +41,8 @@ monotone with a tiny range (0 to 0.03), and `vicprice`, `vicdemand`, `transfer` 
 * Sensitivity analysis: every Elec2 result is also run **without `date`** (`*_nodate` configs, `analyze_sq1.py --suffix _nodate`), because a time index
   is not a covariate and its tiny within-window variance interacts with the `1e-6` constant in the model's separability formula.
   Conclusions are reported only if they hold in both variants.
+
+**Change (1 Dec 2026, WF0).** Until 30 Nov, S1 was the uniform-sum stream (`configs/mve.json`, 3 seeds) and S3 a uniform-sum stream with relevant {0, 1} (k = 2). Both were replaced by the protocol streams so that SQ1 uses the same S1/S3 as every other SQ. Jaccard@200 stayed 1.000; S3's τ-b@200 moved from 0.36 to 0.47 (k = 3 instead of 2). The old folders `results_relevance/mve` and `results_relevance/wf1_s3` are kept as exploratory results (PROTOCOL §13).
 
 ## Statistical plan
 * Mean ± SD over runs; 95% bootstrap CI (S3, shuffled: over runs; Elec2: moving-block bootstrap with 500-sample blocks over its own checkpoint series).

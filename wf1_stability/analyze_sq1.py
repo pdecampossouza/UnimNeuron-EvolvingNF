@@ -1,9 +1,15 @@
 #!/usr/bin/env python
-"""SQ1 analysis. Reads results_relevance/<condition>/seed_*/checkpoints.npz (from run_relevance.py) and writes
+"""SQ1 analysis. Reads <results folder>/seed_*/checkpoints.npz (from run_relevance.py) and writes
    wf1_stability/table1_sq1.md      SQ1 row of Table 1 (+ overlap and sanity tables)
    wf1_stability/sq1_per_run.csv    every metric for every run
    wf1_stability/fig2a_jaccard_lag200.png/.pdf
-Run from the repo root:  python wf1_stability/analyze_sq1.py
+Run from the repo root:
+    python run_relevance.py --config configs/protocol/s1_gauss_abrupt.json --variants ref --outdir results_wf1
+    python run_relevance.py --config configs/protocol/s3_gauss_stationary.json --variants ref --outdir results_wf1
+    python wf1_stability/analyze_sq1.py                 (Elec2 with `date`)
+    python wf1_stability/analyze_sq1.py --suffix _nodate  (Elec2 without `date`, the version reported)
+S1 and S3 are the protocol streams (Gaussian, k = 3, seeds 0-9). R1 depends only on the data, so `ref` and `open`
+give the same G (checked bit for bit); `ref` is used because it is faster.
 """
 import argparse, csv, json, sys, warnings
 from pathlib import Path
@@ -15,19 +21,21 @@ from relevance.stability import (metric_fns, segments, lagged_series, topk_switc
                                  rolling_nanmean)
 from relevance.stats import bootstrap_ci, block_bootstrap_ci, shuffle_rank_pvalue
 
-RES, OUT = ROOT / "results_relevance", Path(__file__).resolve().parent
-CONDITIONS = {"S1": "mve", "S3": "wf1_s3", "Elec2": "wf1_elec2", "Elec2 shuffled": "wf1_elec2_shuffled"}  # label -> results folder (edit S1)
+OUT = Path(__file__).resolve().parent
+# label -> results folder (relative to the repo root). Elec2 folders get the --suffix appended.
+CONDITIONS = {"S1": "results_wf1/s1_gauss_abrupt/ref", "S3": "results_wf1/s3_gauss_stationary/ref",
+              "Elec2": "results_relevance/wf1_elec2", "Elec2 shuffled": "results_relevance/wf1_elec2_shuffled"}
 LAGS, PRIMARY_LAG, BLOCK_SAMPLES, SMOOTH_CK = [50, 100, 150, 200, 500, 2000], 200, 500, 10
 METRICS = ["jaccard", "tau_b", "weighted_tau", "spearman"]
 
 
 def load(folder):
-    f = RES / folder / "summary.json"
+    f = ROOT / folder / "summary.json"
     if not f.exists():
         return None
     meta = json.load(open(f)); runs = []
     for s in meta["seeds"]:
-        z = np.load(RES / folder / f"seed_{s}" / "checkpoints.npz"); runs.append(dict(seed=s, t=z["t"], G=z["G"]))
+        z = np.load(ROOT / folder / f"seed_{s}" / "checkpoints.npz"); runs.append(dict(seed=s, t=z["t"], G=z["G"]))
     return dict(cfg=meta["config"], runs=runs)
 
 
