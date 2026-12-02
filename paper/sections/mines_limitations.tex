@@ -1,0 +1,56 @@
+% Section: Discussion -- Limitations (WF2, Minês).
+% Needs \input{numbers}. Sits next to Luis's Negative Results (\label{sec:negative}); this section does not
+% repeat those results, it only refers to them.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\paragraph{Only one stream family supports accuracy claims}
+By the learnability rule fixed before the pilot (PROTOCOL \S7), a stream supports accuracy-based claims only if
+\texttt{open} beats the majority class by at least 5~pp. Only the Gaussian mean-shift family passed
+(+\pn{pilot-gauss-margin}~pp). The uniform-sum stream (+\pn{pilot-uniform-margin}~pp), SEA
+(+\pn{pilot-sea-margin}~pp) and the Agrawal functions stayed below the gate, and on Elec2 a no-change baseline
+beats the model (Section~\ref{sec:negative}). The accuracy results (accuracy recovery, H5) therefore come from
+three closely related synthetic streams, S1--S3, and from the \texttt{open} variant only. We do not know whether
+the weights carry information the model uses on other kinds of data.
+
+\paragraph{The published configuration is at chance}
+With the rule cap of the published configuration (\texttt{ref}), the model stays at the majority-class rate
+(\pn{ref-s1-acc}\% on S1, majority \pn{majority-s1}\%; Section~\ref{sec:negative}). Every accuracy result uses
+\texttt{open}, which removes the cap and ends S1 with \pn{open-s1-rules} rules on average. Our accuracy findings
+describe this modified model, not the configuration as published. The relevance results for R1 apply to both,
+because R1 depends only on the data.
+
+\paragraph{Ten seeds}
+Each synthetic result rests on 10 seeds. With 10 paired values the smallest two-sided Wilcoxon $p$ is 0.002, so
+our tests can only detect effects that appear in almost every seed. The effects we report do (for example 10/10
+seeds in H3 and H5), but smaller or less consistent effects would go undetected. Because the model is
+deterministic, the seeds vary only the stream; they say nothing about variability in the model itself.
+
+\paragraph{One real stream, in one order}
+Elec2 is our only real stream, and we use its first 10{,}000 samples in their original order. Its stability is
+compared with \pn{sq1-n-shuffles} shuffled copies, so the smallest attainable one-sided $p$ is $1/31 \approx 0.032$,
+the value we observed. The SQ1 result is therefore about this stream, not about real data in general. Elec2 has
+no ground-truth relevance and no stationary segment, so it supports neither validity nor recovery claims. One
+possible confound was not tested: Elec2's labels are autocorrelated, so a real 200-sample window can be
+class-imbalanced where a shuffled one is not, and that alone could lower its stability.
+
+\paragraph{What R1 measures}
+R1 is a between/within-class variance ratio per feature over the last 200 samples. It does not depend on the
+model state, so SQ1 and SQ2 measure the stability and responsiveness of this estimator. They do not show that the
+model itself adapts; R4, the weights the rules actually use, does not recover after the drift (H6).
+
+\paragraph{Choices made after seeing results}
+Several analysis choices were fixed or changed after some results were known. All of them are logged with their
+reason in PROTOCOL \S14, and at the time of writing they still await team approval. They include:
+\begin{itemize}
+  \item recovery timed from the drift point, added after the protocol metric gave the same value in every seed on S2;
+  \item the Agrawal pair for S5 (F0$\to$F6 by the frozen rule, F2$\to$F6 as a sensitivity analysis), decided
+        after the oracle check detected F0;
+  \item the search window for restabilisation, chosen after inspecting S2;
+  \item the SQ4 rerun on the protocol streams with the protocol's 5~pp gate, started after the exploratory SQ4
+        results were known, and a change to how SHUFFLED\_W permutes the weights.
+\end{itemize}
+In addition, the 100--250 sample range in H2 was derived from the mechanism but is consistent with exploratory
+runs seen before it was written (PROTOCOL \S13). Results that depend on these choices should be read as
+exploratory; the confirmatory results are those whose analysis was fixed in PROTOCOL \S11 before the runs.
