@@ -1,22 +1,23 @@
 
 % WF1 / Paper Results -- Bruno Henriques
 % Figure 3: relevance identification versus predictive adaptation.
-% Based on wf1_adaptation/FINDINGS.md and summary.json. Needs \input{numbers}: every result number is a \pn{key}
-% (paper/make_numbers.py checks that summary.json agrees with the SQ2 and WF3 keys used here).
-% Figure: paper/figures/figure3_recovery.pdf, a copy of wf1_adaptation/figure3_recovery.pdf
-% (python -m wf1_adaptation.figure3_recovery). In Overleaf, upload it to figures/.
+% Recovery evidence: wf1_adaptation/FINDINGS.md and summary.json.
+% Per-rule evidence: wf1_adaptation/rule_mechanism_by_seed.csv
+% Requires \input{numbers}: recovery numbers use \pn{key}.
+% Figure: paper/figures/figure3_recovery.pdf
+% In Overleaf, upload the figure to figures/.
 
 \subsection{Relevance Identification versus Predictive Adaptation}
 \label{sec:relevance-predictive-adaptation}
 
-We investigated whether identifying the new relevant feature set
-after an abrupt concept drift precedes predictive recovery, and
-whether the model's stored rule weights reflect that change.
+We investigated whether identifying newly relevant features after
+concept drift precedes predictive recovery, and why the relevance
+weights stored in the model's rules may remain outdated.
 
 The analysis considered the S1 Gaussian stream, using the
-\texttt{open} model variant across 10 seeds. The abrupt drift
-occurred after sample 10,000, when the relevant feature set
-changed from $\{0,1,2\}$ to $\{5,6,7\}$.
+\texttt{open} model variant across ten seeds. An abrupt drift
+occurred after sample 10,000, changing the relevant feature set
+from $\{0,1,2\}$ to $\{5,6,7\}$.
 
 Figure~\ref{fig:recovery} compares recovery times for global
 relevance (R1), aggregated rule-local relevance (R3), stored
@@ -26,50 +27,92 @@ rule weights (R4), and predictive accuracy.
     \centering
     \includegraphics[width=\columnwidth]
         {figures/figure3_recovery.pdf}
-    \caption{Relevance identification precedes predictive
-    adaptation after abrupt concept drift in S1
-    (\texttt{open}, 10 seeds). Recovery times are measured
-    in samples after drift. R1, R3, and R4 require perfect
-    top-3 precision for three consecutive checkpoints;
-    accuracy requires three checkpoints within 2~pp of its
-    pre-drift baseline after the post-drift trough. Circles
-    indicate observed recovery; rightward arrows indicate
-    right-censoring at 10,000 samples. Censoring boundaries
-    are not recovery times.}
+    \caption{Relevance identification and predictive recovery
+    after abrupt concept drift in S1 (\texttt{open}, ten seeds).
+    Recovery times are measured in samples after drift.
+    R1, R3, and R4 require perfect top-3 precision for three
+    consecutive checkpoints; accuracy requires three
+    checkpoints within 2~pp of its pre-drift baseline after
+    the post-drift trough. Circles indicate observed recovery;
+    rightward arrows indicate right-censoring at 10,000
+    samples. Censoring boundaries are not recovery times.}
     \label{fig:recovery}
 \end{figure}
 
-Global relevance (R1) recovered in all \pn{sq2-s1-rec-n} seeds, with a
-mean recovery time of \pn{sq2-s1-rec}~$\pm$~\pn{sq2-s1-rec-sd} samples. Aggregated
-rule-local relevance (R3) also recovered in all \pn{fig3-r3-recovered} seeds,
-but substantially later, after \pn{wf3-r3-rec}~$\pm$~\pn{wf3-r3-rec-sd} samples
-(mean $\pm$ sample standard deviation).
+\paragraph{Relevance and predictive recovery.}
+Global relevance (R1) recovered in all \pn{sq2-s1-rec-n}
+seeds, with a mean recovery time of
+\pn{sq2-s1-rec}~$\pm$~\pn{sq2-s1-rec-sd} samples.
+Aggregated rule-local relevance (R3) also recovered in all
+\pn{fig3-r3-recovered} seeds, but substantially later,
+after \pn{wf3-r3-rec}~$\pm$~\pn{wf3-r3-rec-sd}
+samples (mean $\pm$ sample standard deviation).
 
 In contrast, recovery of the stored rule weights (R4) was
-not observed in any seed: all \pn{wf3-r4-censored} were right-censored at the end
-of the 10,000-sample post-drift follow-up period. Predictive accuracy recovered
-in only \pn{sq2-s1-acc-recovered} seeds, with a conditional mean recovery time
-of \pn{s1-acc-rec-mean}~$\pm$~\pn{s1-acc-rec-sd} samples among those recoveries.
-The remaining \pn{s1-acc-censored} accuracy observations were right-censored.
+not observed in any seed: all \pn{wf3-r4-censored}
+observations were right-censored at the end of the
+10,000-sample post-drift follow-up period.
+
+Predictive accuracy recovered in only
+\pn{sq2-s1-acc-recovered} seeds, with a conditional mean
+recovery time of
+\pn{s1-acc-rec-mean}~$\pm$~\pn{s1-acc-rec-sd}
+samples among those recoveries. The remaining
+\pn{s1-acc-censored} accuracy observations were
+right-censored.
 
 Both R1 and R3 recovered before predictive accuracy in
-all \pn{sq2-s1-acc-recovered} seeds where accuracy recovery was observed.
-In the remaining \pn{s1-acc-censored} seeds, both relevance measures
-recovered before the observation horizon ended.
+all \pn{sq2-s1-acc-recovered} seeds where accuracy recovery
+was observed. In the remaining \pn{s1-acc-censored}
+seeds, both relevance measures recovered before the
+observation horizon ended.
 
-These findings demonstrate a temporal separation between
-relevance identification and predictive adaptation.
-Although the relevant feature set may be identified
-relatively quickly, this does not ensure equally rapid
-recovery of the classifier's predictive performance.
+\paragraph{Why stored relevance remains outdated.}
+To investigate this discrepancy, we analysed the individual
+rules' stored weights and support in the S1 \texttt{open}
+runs, separating rules created before and after the drift.
 
-The absence of observed R4 recovery suggests that delayed
-incorporation of relevance changes into stored rule weights
-may contribute to this discrepancy. However, the results
-do not establish a causal relationship between R4 and
+Inspection of the implementation shows that each new rule
+copies the current global relevance weights at creation.
+Ordinary rule updates do not refresh these weights.
+Although the implementation contains a merging mechanism
+that could modify them, merging is prevented by its support
+conditions: a newly created rule has support one, while
+merging requires both rules to have support at least ten.
+
+Consistently, no changes to individual rule-weight vectors
+were observed across the exported checkpoints.
+
+At the final checkpoint, between 88.46\% and 100\% of
+post-drift rules individually ranked the newly relevant
+features $\{5,6,7\}$ as their top three.
+The support-weighted aggregate of these new rules also
+identified $\{5,6,7\}$ in all ten seeds.
+
+However, post-drift rules represented only
+7.84\%--23.61\% of total rule support, with a mean
+of 17.36\%. Pre-drift rules retained the majority of
+support and continued to favour $\{0,1,2\}$.
+Consequently, the support-weighted R4 aggregate across
+all rules still ranked $\{0,1,2\}$ first in every seed.
+
+\paragraph{Interpretation.}
+These findings reveal that the model acquires new relevance
+information through newly created rules, but does not
+incorporate it into the stored weights of existing rules.
+The persistence of outdated R4 relevance is therefore
+explained by frozen birth-time weights combined with the
+support dominance of older rules, rather than merely
+an unspecified adaptation delay.
+
+Importantly, R4 is a support-weighted diagnostic summary,
+whereas prediction combines rules according to their
+activations. Therefore, the per-rule decomposition explains
+the persistence of outdated stored relevance but does not
+establish that this mechanism alone causes delayed
 predictive recovery.
 
-The interpretation is further limited by the different
-recovery criteria used for relevance and accuracy, the
-aggregation of rule-local measurements, and the finite
-follow-up horizon.
+The conclusions are limited to the evaluated synthetic
+stream, model variant, and finite observation horizon.
+Testing the predictive consequences of refreshing rule
+weights would require a controlled intervention.
