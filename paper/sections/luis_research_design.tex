@@ -1,0 +1,118 @@
+% Section: Research Design (Luis, 2 Dec 2026). Goes after the Baseline Model section and before Experimental
+% Setup (Project Guide §13.2, item 5). Needs \input{numbers} and booktabs + tabularx.
+% Overlap with the Introduction: the Introduction (Minês) motivates the problem and states the gap. This section
+% does NOT repeat the motivation; it only states the RQ, the sub-questions and, for each hypothesis, what is
+% varied, what is held fixed and why that isolates the effect.
+% RQ: this is PROTOCOL.md §1 ("near-final RQ", fixed before the experiments), shortened into the guide's
+% pattern (§5.3: model property -- condition -- comparison -- measure). The draft in our to-do list,
+%   "Can UnimNeuron's class-separability feature relevance explain which features the model relies on under
+%    abrupt and gradual relevance drift, compared with stationary, shuffled and shuffled-weight controls?"
+% is folded in as the third clause ("reflect the features the model relies on" = SQ4/H5-H6, which were in the
+% protocol). It is not a new question, so §17 (do not change the question after the results) is respected.
+% If the Introduction already states the RQ, keep ONE copy (here) and refer to it from there.
+
+\section{Research Design}
+\label{sec:design}
+
+\paragraph{Research question}
+\emph{Does UnimNeuron's class-separability feature relevance (the global window, per-rule local windows and the
+weights stored in the rules) stay stable when nothing changes, re-orient to the truly relevant features after
+abrupt and gradual relevance drift, and reflect the features the model relies on, compared with stationary,
+shuffled and shuffled-weight controls, as measured by top-$k$ overlap across lags, top-$k$ precision against the
+ground truth, ranking recovery time and the accuracy lost when the weights are shuffled?}
+
+The question splits into four sub-questions, each with one primary metric fixed before the experiments:
+\emph{SQ1 stability} (top-3 Jaccard of R1 at lag 200, Elec2 against shuffled copies of itself),
+\emph{SQ2 drift sensitivity} (ranking recovery time of R1 on S1),
+\emph{SQ3 validity} (top-$k$ precision of R1 in the clean segments of S1) and
+\emph{SQ4 information content} (prequential accuracy of \texttt{open} with the true weights, FULL, against the
+same model with the weights shuffled, SHUFFLED\_W). Everything else is secondary and reported as such.
+
+\paragraph{Measures}
+We read five relevance vectors from the same run without changing the model. R1 is the model's global vector,
+a between/within-class variance ratio per feature over the last 200 labelled samples, refreshed every 50.
+R2 applies the same ratio to running class statistics with forgetting factor~$\lambda$. R3 applies R1's formula
+to the last 200 samples that each rule wins. R4 is the support-weighted mean of the weights $w$ stored in the
+rules, the only relevance that enters prediction. R5 is permutation importance on the last 200 samples, a
+model-based check that uses prediction only. R1, R2 and R3 describe the data the model has seen; R4 and R5
+describe the model.
+
+\paragraph{Design principle}
+Every hypothesis compares two conditions that differ in exactly one factor. Streams are synthetic wherever the
+answer needs a ground truth: the generator fixes which features are relevant at every step, so validity and
+recovery are measured against a known target instead of another estimate. Seeds 0--9 fix the stream (the model
+itself is deterministic), so paired tests compare conditions on the same data. All streams have
+$n = 20{,}000$ samples and fixed bounds, and are processed prequentially (predict, then learn). The baseline
+code is never edited: variants and ablations are wrappers. Accuracy-based claims are made only on streams where
+\texttt{open} beats the majority class by at least 5~pp (Section~\ref{sec:streams}). The protocol, including
+the hypotheses below, was written before the confirmatory runs; every later change is logged with its date and
+reason in the protocol's deviation table (code archive).
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Research design: for each hypothesis, the factor that is varied, what is held fixed, and why the
+comparison isolates the effect. Results are in Table~\ref{tab:hypotheses}.}
+\label{tab:design}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Hypothesis} & \textbf{Varied} & \textbf{Held fixed} & \textbf{Why} \\
+\midrule
+H1 Stability (SQ1)
+& Time order of the same data: Elec2 in its real order vs 30 shuffled copies; lag between the two rankings
+  (50 to 2{,}000 samples) on the stationary S3 and the clean segments of S1.
+& The rows, the preprocessing, the R1 window (200) and refresh (50), $k = 3$.
+& Shuffling keeps every sample and destroys only the order, so any extra instability in the real order comes
+  from change over time, not from the noise of a 200-sample estimate. \\
+\addlinespace
+H2 Drift sensitivity (SQ2)
+& Drift shape (abrupt S1 vs gradual S2, 1{,}000-sample transition); size of the R1 window (50 to 1{,}000).
+& Generator, relevant sets $\{x_0,x_1,x_2\}\!\to\!\{x_5,x_6,x_7\}$, drift point 10{,}000, class-mean gap
+  $\delta$, recovery rule (precision 1 at three consecutive checkpoints).
+& With the target and the timing fixed, the recovery time can only depend on how fast the estimator forgets.
+  The window study tests that mechanism directly; S2 is timed from the drift midpoint so that both shapes start
+  the clock at the same moment. \\
+\addlinespace
+H3 Global vs local (SQ1)
+& Scope of the window: the global stream (R1) vs the samples each rule wins (R3); rule cap on (\texttt{ref})
+  or off (\texttt{open}).
+& Stream (S3, nothing changes), formula, window length 200, lag 200 in stream time, the same checkpoint pairs
+  (each R3 pair is compared with R1 at the same two checkpoints).
+& Only the data inside the window differs, so a lower overlap for R3 is a property of local windows: fewer
+  and older samples per rule. \texttt{ref} vs \texttt{open} shows whether this depends on rule turnover. \\
+\addlinespace
+H4 Validity (SQ3)
+& The form of relevance: a class-mean difference (S1, S2, SEA S4) vs relevance through value ranges or
+  interactions (Agrawal S5) vs a correlated, non-causal copy of a relevant feature (S6).
+& The statistic, the window, clean checkpoints only, $k$ = size of the true relevant set.
+& Ground truth comes from the generator. The oracle check applies R1's formula to 100{,}000 samples, which
+  separates ``the statistic cannot see this feature'' from ``200 samples are too few''. \\
+\addlinespace
+H5 Information content (SQ4)
+& What the rules' weights contain: true weights (FULL), the same values assigned to the wrong features
+  (SHUFFLED\_W, one derangement per run), all weights set to 1 (NO\_W).
+& Stream, seed, \texttt{open}, and the rule base itself: rule creation does not use $w$, so all three runs build
+  the same rules. SHUFFLED\_W also keeps the scale and the distribution of the weights.
+& Only the feature-to-weight assignment changes in SHUFFLED\_W, so an accuracy loss means the model uses which
+  feature each weight belongs to. NO\_W changes scale and information together and is secondary. Only on
+  predictive streams (S1--S3). \\
+\addlinespace
+H6 Outdated explanations (SQ2)
+& Which relevance vector is read after the abrupt drift on S1: R1 vs R3 vs R4.
+& One run per seed for all three (same model trajectory, same data), \texttt{open}, recovery rule and
+  right-censoring at 10{,}000 samples after the drift.
+& The three vectors see the same stream and differ only in how they are updated (a sliding window, windows
+  per rule, or a copy made at rule creation), so a gap between them is a gap between what the data shows and
+  what the rules use. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Controls}
+Each sub-question has a control that shows what ``no effect'' looks like: S3 and the shuffled copies of Elec2
+for stability (nothing changes over time), SEA S4 for recovery (the decision boundary moves but the relevant set
+does not), the oracle on 100{,}000 samples for validity, a placebo drift at 10{,}000 on S3 for the window-based
+restabilisation time, and SHUFFLED\_W for information content. The published configuration (\texttt{ref}, at
+most five rules) and the same model without the cap (\texttt{open}) are run on every stream; only the cap
+differs between them.

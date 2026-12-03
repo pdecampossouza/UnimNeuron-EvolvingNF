@@ -1,5 +1,9 @@
 #!/usr/bin/env python
-"""SQ4 rerun on the team's protocol streams (PROTOCOL.md §1, §7, §9, §11).
+"""SQ4 rerun on the team's protocol streams (PROTOCOL.md §1, §7, §9, §11) -- SENSITIVITY ANALYSIS.
+
+Since 2 Dec the paper's SQ4 numbers come from Diogo's rerun (one derangement per run;
+wf4_baseline_q4/rerun_sq4_protocol.py + make_sq4_protocol.py -> results_protocol/). This script, with one
+permutation per rule, writes to results_protocol_per_rule/ and is reported as a sensitivity check (PROTOCOL §14).
 
     python wf4_baseline_q4/sq4_protocol.py --jobs 10          # 90 runs + analysis
     python wf4_baseline_q4/sq4_protocol.py --analyze-only     # rebuild the tables from runs.csv
@@ -38,7 +42,7 @@ MODES = ("FULL", "SHUFFLED_W", "NO_W")
 SEEDS = tuple(range(10))
 GATE_PP = 5.0
 PERM_STREAM = 4            # RNG stream id for SHUFFLED_W; R5 uses 5, data generation uses the bare seed
-OUT = Path(__file__).resolve().parent / "results_protocol"
+OUT = Path(__file__).resolve().parent / "results_protocol_per_rule"   # sensitivity run; the paper uses results_protocol/ (make_sq4_protocol.py)
 
 
 class Ablation:

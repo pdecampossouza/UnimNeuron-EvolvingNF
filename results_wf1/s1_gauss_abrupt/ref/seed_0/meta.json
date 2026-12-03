@@ -1,0 +1,63 @@
+{
+  "config_name": "s1_gauss_abrupt",
+  "config_file": "configs/protocol/s1_gauss_abrupt.json",
+  "variant": "ref",
+  "seed": 0,
+  "model_params": {
+    "max_rules": 5,
+    "tau_merge": 0.62,
+    "safe_threshold": 0.07,
+    "min_firing_for_update": 0.05,
+    "drift_sensitivity": 0.35
+  },
+  "stream": {
+    "family": "gauss_shift",
+    "n": 20000,
+    "d": 10,
+    "drift_at": 10000,
+    "drift_width": 0,
+    "rel_before": [
+      0,
+      1,
+      2
+    ],
+    "rel_after": [
+      5,
+      6,
+      7
+    ],
+    "delta": 0.3,
+    "sd": 0.12,
+    "label_noise": 0.0,
+    "seed": 0
+  },
+  "n": 20000,
+  "d": 10,
+  "drift_points": [
+    10000
+  ],
+  "drift_widths": [
+    0
+  ],
+  "rule_events_final": {
+    "ev_created": 19813,
+    "ev_pruned": 19808,
+    "ev_newborn_pruned": 19806,
+    "ev_merged": 0
+  },
+  "started_utc": "2026-12-01T16:55:06+00:00",
+  "proc_time_s": 21.483034599979874,
+  "log_time_s": 0.5169286000163993,
+  "git": {
+    "commit": "51815b429a168cad0051be9ea2110949af5f1087",
+    "branch": "mines-wf0-sq1",
+    "uncommitted_changes": true
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.2.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "river": "0.27.0"
+  }
+}

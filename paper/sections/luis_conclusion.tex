@@ -1,0 +1,38 @@
+% Section: Conclusion (Luis, 2 Dec 2026). Needs \input{numbers}.
+% Guide §13.2 item 9: what was learned and what to investigate next. No new numbers beyond the Results.
+% Integrates João's conclusion contribution (paper/sections/joao_conclusion.tex on pinho/discussion): the
+% "identifying is not incorporating" sentences in the first paragraph, and next step (i) are his, merged with
+% the numbers from our Results. Once this is in Overleaf, joao_conclusion.tex is not \input separately.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked whether UnimNeuron's class-separability feature relevance stays stable when nothing changes,
+re-orients to the truly relevant features after drift, and reflects the features the model relies on. On
+synthetic streams with a known ground truth, the global relevance R1 does the first two well: its top-3 set is
+perfectly stable inside a concept and finds the new relevant features \pn{sq2-s1-rec} samples after an abrupt
+drift. But R1 is computed from a 200-sample window of data, not from the model, and its speed is the speed of the
+window.
+
+Our findings show that identifying relevant features in recent data is not equivalent to incorporating that
+information into an evolving classifier. R1 adapted first, rule-local relevance (R3) later, while the stored rule
+weights (R4) and predictive behaviour lagged behind. The model does rely on its stored weights (shuffling them
+costs \pn{sq4-s2-shuf-loss}--\pn{sq4-s3-shuf-loss}~pp of accuracy), yet after the drift they keep pointing at the
+old features for the whole follow-up, and accuracy stays about \pn{s1-gap-last5000} below its pre-drift level. A
+plausible contributing mechanism is that \texttt{rule.w} is set when a rule is created and changes only through
+merging, rather than during ordinary rule updates, while the support of old rules keeps growing; however, the
+present results do not establish this as the sole cause of delayed predictive adaptation. R1 should therefore be
+read as a description of the stream, not as an explanation of the model.
+
+Three side results matter for anyone using the baseline: the published configuration deletes almost every new
+rule and stays at chance on our streams, rule merging never fires, and on Elec2 a predictor that repeats the
+previous label beats the model. A negative result is the main finding here, and we report it as such.
+
+\paragraph{Next steps}
+(i) Test updates that refresh \texttt{rule.w} as rules learn, for example from the rule's own local window (R3),
+or that gradually decay the support of older rules, and evaluate whether these changes improve both predictive
+adaptation and the faithfulness of the model's relevance explanations. (ii) Report relevance per rule, with stored
+and local weights side by side, as the explanation shown to users. (iii) Repeat the study on streams where more
+than one family is predictive, and on more real streams with independent orders, to see whether the ordering
+``identified, then incorporated'' holds beyond Gaussian mean shifts. (iv) Replace the univariate score with one
+that can see interactions, and compare its stability and recovery with R1's.

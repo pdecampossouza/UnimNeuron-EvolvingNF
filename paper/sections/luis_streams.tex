@@ -52,8 +52,19 @@ distributed with the \texttt{river} library (version 0.27.0, \texttt{river.datas
 bytes), retrieved in November 2026. Its description matches OpenML dataset 151
 (\url{https://www.openml.org/search?type=data&id=151}).
 One stream observation is one 30-minute
-period, in its real order. The date is dropped, because it is a time index rather than a covariate.
-% TODO(team, PROTOCOL §14 last row): Elec2 scaling differs between workflows (expanding min-max in the
-% protocol, fixed domain scaling in WF1/WF5, date kept in WF4).
-Scaling: \emph{[expanding min-max, or the fixed domain scaling used for SQ1; to be fixed by the team]}.
-The shuffled control E-sh applies the same preprocessing to the same rows in 30 random orders.
+period, in its real order; the label is binary (price up or down). The features are \texttt{day} (day of the
+week, 1--7), \texttt{period} (half-hour of the day), the NSW price and demand, the Victoria price and demand, and
+the scheduled transfer between the two states; all except \texttt{day} are already normalised to $[0,1]$ in the
+distributed file. In the first 10{,}000 rows the three Victoria-related features are constant (the original
+dataset fills them in where values were missing%
+% TODO(Luis): confirm this wording against the OpenML 151 description before submission.
+), so they carry no information in our slice; we keep them, as
+the baseline does. The \texttt{date} attribute is dropped, because it is a time index rather than a covariate
+(every Elec2 result was also run with it, with the same conclusions).
+% Scaling (PROTOCOL §14, 22 Nov and 30 Nov rows): the SQ1 numbers come from WF1, which uses fixed domain scaling.
+% The WF4 accuracies (Negative Results) use causal min-max and keep `date`; that section says so.
+Scaling is fixed and the same for every order: \texttt{day} is mapped to $(\text{day}-1)/6$ and the other features
+are used as distributed. Unlike an expanding min-max, this does not depend on the order of the rows, so the
+shuffled control E-sh, which applies it to the same rows in 30 random orders, gets exactly the same
+preprocessing; with expanding min-max the SQ1 result is unchanged (same top-3 set at every checkpoint and the same Jaccard;
+PROTOCOL \S14).

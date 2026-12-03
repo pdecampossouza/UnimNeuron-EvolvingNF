@@ -31,3 +31,5 @@ python -m pip install -r wf4_baseline_q4/requirements.txt
 - `wf4_baseline_q4/results/wf4_runs.csv`: Full 500-run benchmark log (`5 streams x 10 variants x 10 seeds`).
 - `wf4_baseline_q4/results/sq4_eligibility_check.csv` & `sq4_summary_stats.csv`: Predictive eligibility gate (`0/5` streams above trivial baselines by `> 2.0 p.p.`) and paired Wilcoxon + Holm statistics.
 - `wf4_baseline_q4/results/elec2_descriptive_summary.csv` & `wf4_secondary_summary.csv`: Descriptive real-stream and secondary structural/resource summaries.
+- `results_wf0/sq4_protocol_runs_v2.csv, wf4_baseline_q4/results_protocol/sq4_summary.csv, sq4_tests.csv, trivial.csv`: confirmatory SQ4 on protocol streams S1–S3 (Gaussian, open, seeds 0–9, 5 pp gate), including accuracy before/after the drift. The 0/5 eligibility result above refers to WF4's own exploratory streams (2 pp gate) and is not the paper's SQ4 row.
+- `wf4_baseline_q4/supplementary.tex`: nine inconsistencies of the original model and the published-vs-ours reproduction table.

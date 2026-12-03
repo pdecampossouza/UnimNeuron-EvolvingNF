@@ -1,0 +1,33 @@
+% macros.tex -- shared names for the paper (Luis, 2 Dec 2026). \input{macros} in the preamble, after \input{numbers}.
+% Every macro prints exactly what the sections already type by hand (R1, S1, \texttt{open}, ...), so using it
+% is optional and mixing it with plain text changes nothing in the PDF. Use it in new text so that a name can
+% be changed in one place. Result numbers are NOT here: they are \pn{key} from numbers.tex (make_numbers.py).
+\usepackage{xspace}                  % preamble only (macros.tex must be \input before \begin{document})
+
+% ---- relevance measures (PROTOCOL.md §3)
+\newcommand{\Rone}{R1\xspace}         % global window: between/within-class variance ratio, last 200 samples
+\newcommand{\Rtwo}{R2\xspace}         % recursive feature distances with forgetting lambda
+\newcommand{\Rthree}{R3\xspace}       % local per rule: R1's formula on the last 200 samples each rule wins
+\newcommand{\Rfour}{R4\xspace}        % effective: support-weighted mean of the stored rule weights w
+\newcommand{\Rfive}{R5\xspace}        % permutation importance on the last 200 samples (prediction only)
+
+% ---- streams (PROTOCOL.md §6, Table "Streams")
+\newcommand{\Sone}{S1\xspace}         % Gaussian mean shift, {x0,x1,x2} -> {x5,x6,x7}, abrupt at 10,000
+\newcommand{\Stwo}{S2\xspace}         % as S1, gradual (9,500--10,500)
+\newcommand{\Sthree}{S3\xspace}       % S1's first concept only (stationary control)
+\newcommand{\Sfour}{S4\xspace}        % SEA, threshold 8 -> 7 (relevant set unchanged)
+\newcommand{\Sfive}{S5\xspace}        % Agrawal F0 -> F6
+\newcommand{\Ssix}{S6\xspace}         % S1 plus a noisy copy of x0
+\newcommand{\Elec}{Elec2\xspace}      % real stream, first 10,000 samples
+\newcommand{\Esh}{E-sh\xspace}        % Elec2 shuffled (noise floor)
+
+% ---- model variants and ablations (PROTOCOL.md §9)
+\newcommand{\refv}{\texttt{ref}\xspace}       % published configuration (max_rules = 5)
+\newcommand{\openv}{\texttt{open}\xspace}     % as ref, without the rule cap
+\newcommand{\FULL}{FULL\xspace}
+\newcommand{\SHUF}{SHUFFLED\_W\xspace}        % weights in a fixed random order (one derangement per run)
+\newcommand{\NOW}{NO\_W\xspace}               % weights set to 1
+
+% ---- metrics
+\newcommand{\precatk}{precision@$k$\xspace}      % tie-aware top-k precision against the ground-truth mask
+\newcommand{\jac}{top-$k$ Jaccard\xspace}
