@@ -51,5 +51,6 @@ be able to explain, any submitted code, equation, experiment, figure, reference 
 | 2026-12-02 | Bruno Henriques | Related Work (drift, recovery), Figure 3 subsection | none named | reviewed against the publications |
 | 2026-12-02 | João Pinho | Paper sections: background, baseline architecture, R1–R5 definitions, related work, discussion, conclusion | none named | references verified; text checked against the code, protocol and saved results |
 | 2026-12-03 | Luis Soeiro | Submission fixes (README, requirements, run script, paper numbers, protocol status, baseline restore) | Claude | tests and `paper/make_numbers.py` rerun on a clean clone |
+| 2026-12-03 | Bruno Henriques | WF1 per-rule mechanism analysis, Figure 3 interpretation, WF3 reproducibility documentation and paper integration | ChatGPT | Results inspected across ten S1 `open` seeds; 40 WF3 runs analysed locally; 36 relevant tests passed; changes reviewed and rebased against `main` |
 
 "None named" means the log entry does not mention an assistant. It does not record that none was used.
