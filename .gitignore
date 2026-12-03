@@ -224,5 +224,8 @@ __marimo__/
 # Point 5: quick test run
 /results/5_drift_types/quick/
 
-# Point 7: quick test run
+# Point 7: local runs and detailed logs
 /results/7_rule_budget/quick/
+/results/7_rule_budget/**/local_details.zip
+/results/7_rule_budget/**/*.csv
+/results/7_rule_budget/**/*.csv.gz
