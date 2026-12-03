@@ -1,0 +1,11 @@
+% Conclusion contribution on relevance identification and incorporation.
+% Integrate into the shared Conclusions section led by Luis.
+
+Our findings show that identifying relevant features in recent data is not equivalent to incorporating that
+information into an evolving classifier. Global relevance (R1) adapted first, while rule-local relevance adapted
+later and the stored rule weights and predictive behaviour lagged behind. A plausible contributing mechanism is
+that \texttt{rule.w} is set when a rule is created and changes only through merging, rather than during ordinary
+rule updates; however, the present results do not establish this as the sole cause of delayed predictive adaptation.
+Future work should therefore test updates that refresh \texttt{rule.w} as rules learn or gradually decay the support
+of older rules, evaluating whether these changes improve both predictive adaptation and the faithfulness of the
+model's relevance explanations.

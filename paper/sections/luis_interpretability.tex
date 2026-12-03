@@ -1,0 +1,77 @@
+% Section: Results/Discussion -- Interpretability: what the relevance weights explain (Luis, 2 Dec 2026, Part 2).
+% Placement: Discussion, right after João's subsection "Identifying versus Incorporating Relevance"
+% (joao_discussion.tex, \label{sec:discussion-relevance-adaptation}), before Negative Results and Limitations.
+% João's subsection explains the mechanism (w set at creation, changed only by merging) and the proposed
+% extensions; this subsection does not repeat them and adds the evidence: support shares, R1 vs drift strength
+% and window, and one rule before/after the drift. Needs \input{numbers}, booktabs.
+% Sources: wf2_drift_validity/s1_rule_support.py, export_rule_example.py, r1_delta_sweep.py (all read the saved
+% WF2 S1 runs or recompute R1 from the data; logged in PROTOCOL §14 as descriptive, 2 Dec), WF3 rule_51.csv.
+
+\subsection{What the Relevance Weights Explain}
+\label{sec:interpretability}
+
+This subsection quantifies the mechanism of Section~\ref{sec:discussion-relevance-adaptation} and shows it on
+one rule.
+
+\paragraph{How much of the rule base is outdated}
+Merging never fires on these streams (Supplementary Material), so a rule's $w$ is the copy of R1 made at its
+birth, and its support only grows. On S1 with \texttt{open}, the model holds \pn{s1-rules-end} rules on average at
+the end of the stream, of which \pn{s1-rules-born-after} were born after the drift. Those rules carry the new
+relevant features in their $w$, but they hold only \pn{s1-support-after}\% of the total support
+(\pn{s1-support-after-min}--\pn{s1-support-after-max}\% over seeds). The older rules keep their pre-drift weights
+and keep gaining support from post-drift samples, so R4 still ranks $x_0$--$x_2$ first 10{,}000 samples after the
+drift (top-3 precision \pn{sq3-s1-r4-open-after}; Section~\ref{sec:res-sq3}). The delay comes from weights that
+are never revised and a support that never forgets, not from too little data.
+
+\paragraph{R1 describes the data, not the model}
+R1 is computed from the last 200 labelled samples only; it does not read the model state. It is identical for
+\texttt{ref}, which stays at chance, and \texttt{open}, which learns. Its recovery time is set by the window, not by
+what the model does: \pn{sq2-s1-rec} samples on S1, and the same \pn{sq2-delta02-rec} samples whether the class
+means differ by $\delta = 0.2$, $0.3$, $0.4$ or $0.5$ (\pn{sq2-delta01-rec} at $\delta = 0.1$; R1 recomputed from the
+data, 10 seeds each). With a window of 50, 100, 200, 500 and 1{,}000 samples, it recovers after
+\pn{sq2-win50-rec}, \pn{sq2-win100-rec}, \pn{sq2-win200-rec}, \pn{sq2-win500-rec} and \pn{sq2-win1000-rec} samples,
+about half a window plus one 50-sample checkpoint. Over the same period the model's
+accuracy recovers in only \pn{sq2-s1-acc-recovered} of 10 seeds (Section~\ref{sec:discussion}). A fast R1 recovery
+therefore shows that the estimator forgets, not that the model has adapted.
+
+\paragraph{One rule before and after the drift}
+Table~\ref{tab:rule-example} follows one rule of S1 (\texttt{open}, seed 0). Rule 51 is born at sample
+\pn{ex-r51-birth}, before the drift, and stores R1's ranking at that moment: $x_2$, $x_1$, $x_0$. Its centre is
+near the middle of the input space on every feature (between \pn{rx-r51-20k-c8} and \pn{rx-r51-20k-c9} at the end),
+and its consequent is close to a coin flip ($P(y{=}1) = \pn{rx-r51-20k-p1}$). After the drift it keeps winning
+samples: its support grows from \pn{rx-r51-10k-support} at the drift to \pn{rx-r51-20k-support} at the end, and its
+centre drifts on the new features ($x_7$: \pn{rx-r51-10k-c7} $\to$ \pn{rx-r51-20k-c7}). Its stored weights do not
+change at all. The data the rule itself wins tell a different story: R3 on its last local window (samples
+\pn{ex-r51-r3-last-start}--\pn{ex-r51-r3-last-end}) ranks $x_6$, $x_5$, $x_7$ first: the same three
+features that R1 ranks first on the global stream. Rule 75, born at sample \pn{ex-r75-birth} after the drift, stores the new ranking and ends with the
+largest support of the rules born after the drift (\pn{rx-r75-20k-support}). The R4 row shows the net effect on
+what a user would read from the model.
+
+\begin{table}[t]
+\centering
+\caption{One run (S1, \texttt{open}, seed 0): relevance of the old relevant features $x_0$--$x_2$ and the new
+ones $x_5$--$x_7$ at the drift (10{,}000) and at the end (20{,}000). $w$: weights stored in a rule. The other
+features are at the floor of about 0.2 everywhere.}
+\label{tab:rule-example}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Vector & $t$ & $x_0$ & $x_1$ & $x_2$ & $x_5$ & $x_6$ & $x_7$ \\
+\midrule
+R1 (global window) & 10k & \pn{ex-g-10k-x0} & \pn{ex-g-10k-x1} & \pn{ex-g-10k-x2} & \pn{ex-g-10k-x5} & \pn{ex-g-10k-x6} & \pn{ex-g-10k-x7} \\
+                   & 20k & \pn{ex-g-20k-x0} & \pn{ex-g-20k-x1} & \pn{ex-g-20k-x2} & \pn{ex-g-20k-x5} & \pn{ex-g-20k-x6} & \pn{ex-g-20k-x7} \\
+Rule 51, $w$       & 10k & \pn{ex-r51-10k-x0} & \pn{ex-r51-10k-x1} & \pn{ex-r51-10k-x2} & \pn{ex-r51-10k-x5} & \pn{ex-r51-10k-x6} & \pn{ex-r51-10k-x7} \\
+                   & 20k & \pn{ex-r51-20k-x0} & \pn{ex-r51-20k-x1} & \pn{ex-r51-20k-x2} & \pn{ex-r51-20k-x5} & \pn{ex-r51-20k-x6} & \pn{ex-r51-20k-x7} \\
+Rule 51, R3 (own window) & 20k & \pn{ex-r51-r3-last-x0} & \pn{ex-r51-r3-last-x1} & \pn{ex-r51-r3-last-x2} & \pn{ex-r51-r3-last-x5} & \pn{ex-r51-r3-last-x6} & \pn{ex-r51-r3-last-x7} \\
+Rule 75, $w$ (born after) & 20k & \pn{ex-r75-20k-x0} & \pn{ex-r75-20k-x1} & \pn{ex-r75-20k-x2} & \pn{ex-r75-20k-x5} & \pn{ex-r75-20k-x6} & \pn{ex-r75-20k-x7} \\
+R4 (all rules)     & 20k & \pn{ex-a-20k-x0} & \pn{ex-a-20k-x1} & \pn{ex-a-20k-x2} & \pn{ex-a-20k-x5} & \pn{ex-a-20k-x6} & \pn{ex-a-20k-x7} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What this means for interpretation}
+The example shows where the explanation goes wrong: rule~51's own data already point at $x_5$--$x_7$, its stored
+weights do not, and R4 averages such rules by support. An explanation of an evolving fuzzy model should therefore
+report, per rule, both its stored weights and the relevance in the data it currently wins (R3), and flag rules
+where the two disagree.

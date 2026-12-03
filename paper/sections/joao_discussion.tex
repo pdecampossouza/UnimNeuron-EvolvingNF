@@ -1,0 +1,34 @@
+% Discussion -- identifying versus incorporating relevance (Joao Pinho).
+% Place after the Figure 3 results and before the Limitations subsection.
+% Requires \input{numbers}; all reported values use the generated \pn macro.
+
+\subsection{Identifying versus Incorporating Relevance}
+\label{sec:discussion-relevance-adaptation}
+
+Figure~\ref{fig:recovery} separates the identification of a relevance change from its incorporation into the
+predictor. The right-censored R4 observations support only the conclusion that recovery of the stored rule weights
+was not observed within the \pn{wf3-r4-censor-limit}-sample follow-up; they do not determine when, or whether, R4
+would recover beyond that horizon.
+
+The model-based analysis reinforces this distinction without relying on recovery time alone. On S1 \texttt{open},
+R5 top-3 precision decreased from
+\pn{sq3-r5-before} $\pm$ \pn{sq3-r5-before-sd} before the drift to \pn{sq3-r5-after} $\pm$
+\pn{sq3-r5-after-sd} afterwards, even though R1 correctly ranked the new relevant features. Predictive accuracy
+also remained impaired after the drift. Thus, a relevance ranking computed from recent labelled data can be correct
+without the classifier relying on the same features or returning to its previous performance.
+
+This behaviour follows from how relevance enters the rule base. R1 is refreshed from the recent data window, but a
+rule copies the current global weights into \texttt{rule.w} only when it is created. An existing rule's stored weights
+change only if that rule participates in a merge; ordinary rule updates do not refresh them. Rules created before
+the drift can therefore retain the old feature weights while accumulating enough support to remain influential in
+the support-weighted R4 summary. This mechanism is consistent with the absence of observed R4 recovery, although
+the experiments do not establish that stale rule weights cause the lack of predictive recovery.
+
+The distinction also matters for interpretation. R1 describes class separation in the recent data window, whereas
+R4 describes the relevance weights stored in the rule base and R5 measures which features affect the model's
+predictions. After drift, presenting R1 as an explanation of the predictor would therefore overstate how far the
+model itself has adapted. A direct extension would refresh \texttt{rule.w} when a rule is updated, for example by
+combining its stored weights with the current global estimate. A complementary approach would decay the support of
+older rules so that rules carrying obsolete weights gradually lose influence. Neither intervention was tested in
+the present experiments; both require a separate evaluation because they alter the learning mechanism rather than
+only its explanation.

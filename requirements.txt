@@ -1,16 +1,18 @@
-# UnimNeuron-EvolvingNF
-# Dependencies identified from Python imports and README.
-# Recommended: Python 3.11 or 3.12
+# T17 project requirements. Python 3.11 or 3.12.
+#   python -m pip install -r requirements.txt
+# Pinned versions are those recorded in the saved runs' meta.json (Python 3.11.9 runs: numpy 2.2.6, scipy 1.17.1,
+# river 0.27.0; the Python 3.12.10 runs used numpy 2.4.2 with the same scipy and river).
 
 numpy==2.2.6
-matplotlib
+scipy==1.17.1
+river==0.27.0          # Elec2 loader and Agrawal generator (relevance/streams.py reads river 0.27.0's bounds)
+pandas>=2.2            # WF4 and WF5 analysis
+matplotlib>=3.8        # figures
 tqdm
-river
-evolvingfuzzysystems==0.1.5
+pytest>=8              # tests
 
-# Optional statistical analysis (recommended for full experiments)
-scipy
+# Only for the original baseline suite (exp_sota_comparison.py, exp_ablation.py):
+evolvingfuzzysystems==0.1.5
 scikit-posthocs
 
-# Local modules such as enfs_uni0_evolving.py are project files,
-# not pip packages, and should be kept next to the experiment scripts.
+# Not needed: models.py (upstream, unused here) imports TensorFlow, scikit-learn and pyswarm.

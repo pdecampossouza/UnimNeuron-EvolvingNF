@@ -1,0 +1,58 @@
+% Methods -- architecture of the implemented baseline (Joao Pinho).
+% Place after the background and before the feature-relevance definitions.
+
+\subsection{Baseline Architecture}
+\label{sec:baseline-architecture}
+
+The classifier is an evolving neuro-fuzzy rule base trained one sample at a time. Each rule $r$ stores a centre
+$\mathbf{c}_r\in\mathbb{R}^d$, a scalar dispersion $\sigma_r$, a support count $q_r$, a feature-weight vector
+$\mathbf{w}_r$, and exponentially decayed class counts $\mathbf{n}_r$. Normalising the latter gives the rule's
+class probabilities, $p_r(c)=n_{rc}/\sum_k n_{rk}$. The feature weights are defined separately in
+Section~\ref{sec:relevance-definitions}; here we describe how they enter prediction and online learning.
+
+\paragraph{Rule activation and prediction}
+For an input $\mathbf{x}$, rule $r$ first computes one Gaussian membership per feature,
+\begin{equation}
+    a_{rj}(\mathbf{x})=
+    \exp\!\left(-\frac{(x_j-c_{rj})^2}{2\sigma_r^2}\right).
+    \label{eq:baseline-membership}
+\end{equation}
+The stored relevance weight moves this membership towards the neutral element $e=0.5$,
+\begin{equation}
+    h_{rj}=w_{rj}a_{rj}+(1-w_{rj})e.
+    \label{eq:baseline-weighted-membership}
+\end{equation}
+The implemented UnimNeuron then selects an AND-like, OR-like, or compensatory aggregation according to the
+position of all adjusted memberships relative to $e$:
+\begin{equation}
+    z_r(\mathbf{x})=
+    \begin{cases}
+        \min_j h_{rj}, & h_{rj}\leq e\ \forall j\ \text{and}\ h_{rj}<e\ \text{for some }j,\\
+        \max_j h_{rj}, & h_{rj}\geq e\ \forall j\ \text{and}\ h_{rj}>e\ \text{for some }j,\\
+        d^{-1}\sum_j h_{rj}, & \text{otherwise}.
+    \end{cases}
+    \label{eq:baseline-unimneuron}
+\end{equation}
+After normalising the rule activations, the predicted class is obtained from their weighted vote,
+\begin{equation}
+    \widehat{y}=\arg\max_c
+    \sum_r \frac{z_r(\mathbf{x})}{\sum_s z_s(\mathbf{x})}\,p_r(c).
+    \label{eq:baseline-prediction}
+\end{equation}
+If the rule base is empty or every activation is zero, the implementation returns the default class~0.
+
+\paragraph{Online update}
+The evaluation follows a test-then-train order: the model predicts the current sample before receiving its label.
+During training, running global moments provide a scale for deciding whether the sample belongs to an existing
+region. The model either creates a new rule or selects the nearest rule using Chebyshev distance. If the sample is
+close enough, that rule's centre, dispersion, and support are updated; otherwise a new rule is created and may be
+considered for merging. The class counts of sufficiently active and sufficiently close rules are first decayed and
+then incremented for the observed class in proportion to their activation. Finally, the labelled sample enters the
+global separability buffer used by R1, which is refreshed every 50 samples.
+
+\paragraph{Protocol variants}
+We retain two configurations of the same implementation. The \texttt{ref} variant mirrors the published
+parameterisation and limits the rule base to five rules. The \texttt{open} variant removes only this rule cap,
+allowing the rule base to evolve without a fixed maximum; the remaining protocol settings are shared. Implementation
+inconsistencies in the published baseline and their experimental treatment are documented in the Supplementary
+Material rather than repeated here.

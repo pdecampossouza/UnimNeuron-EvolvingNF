@@ -1,0 +1,82 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm,landscape]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,longtable,array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\title{Supplementary material: inconsistencies in the original UnimNeuron baseline}
+\author{Workflow 4 (D.~Padilha), group 17}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{S1. Inconsistencies in the original model and scripts}
+Each row gives what we found, the evidence, its effect on the results, and how the project handles it. File and line references are to the repository snapshot used for this report; line numbers of \code{ENF\_UnimNeuron\_Safe.py} are those of the upstream file, which is byte-identical in the repository; those of \code{exp\_sota\_comparison.py} are those of the repository version (one guarded import, three lines longer than upstream after line 110). ``Reproduced here'' means we ran it ourselves (river 0.26.1, evolvingfuzzysystems 0.1.5); the six streams listed in S2 were run offline, Elec2 and CreditCard need a download and were not.
+
+\small
+\begin{longtable}{@{}r P{3.0cm} P{6.2cm} P{5.2cm} P{5.2cm}@{}}
+\toprule
+\# & What & Evidence & Effect & How we handled it\\
+\midrule\endhead
+1 & Ignored keyword arguments
+ & \code{ENF\_UnimNeuron\_Safe.py} line 165 takes \code{**kwargs} and never reads them; the reference configuration in \code{exp\_sota\_comparison.py} passes \code{safe\_threshold}, \code{min\_firing\_for\_update} and \code{drift\_sensitivity}, so all three are silently dropped.
+ & The published ``tuned'' configuration only acts through \code{max\_rules=5} and \code{tau\_merge=0.62}; the other three values do nothing.
+ & Kept in the \code{ref} configuration so that it mirrors the published one exactly, and documented in the protocol.\\
+2 & Rule cap deletes the newest rule
+ & Reproduced here with \code{max\_rules=5}: at the cap, the rule just created is the one removed in 99.93\% of cases on Agrawal (19\,398/19\,411), 99.98\% ConceptDrift, 99.92\% RandomRBF, 99.98\% Sine, 99.95\% Bananas, and 91.1\% on Phishing (226/248). A new rule is created on about 97\% of Agrawal samples (19\,416 of 20\,000).
+ & The rule base freezes after the first few samples; the model predicts close to the majority class (S2). Rule creation and turnover counted by object identity are strongly underestimated (19 vs.\ 4\,438 real creations on S3, seed 0).
+ & Exact counters by wrapping \code{\_create\_rule} (\code{rules\_created\_exact}, \code{rules\_evicted\_exact}); main comparisons use \code{max\_rules=None}; the capped model is kept as \code{*\_REF}.\\
+3 & Merge never fires
+ & \code{\_maybe\_merge\_last\_rule} (line 297) returns unless \code{n\_rules > 5} (line 298) and \code{min(support) >= 10} (line 318), but it runs right after creation, when the new rule has support 1. Zero merges in all 500 runs of \code{wf4\_runs.csv}.
+ & Rule merging is dead code, so the proposal's ``created, merged and pruned'' (H3) reduces to created and evicted.
+ & Reported as a structural finding; counters record merges (always 0); no change to the model.\\
+4 & Uniform weights $1/d$ at start
+ & \code{current\_feature\_weights} is initialised to $1/d$ (line 194) and first recomputed at \code{K\%50==0} (line 277). With the reference configuration on Agrawal ($d=9$, N=3\,000), four of the five surviving rules still have $w=0.111$ for every feature.
+ & Rules created before the first refresh carry a different scale ($1/d$) from later ones ($[0.2,1]$); under the cap most survivors are of the first kind, so weights barely act.
+ & Treated as a scale effect: \code{NO\_W} and \code{FULL\_REF} vs.\ \code{NO\_W\_REF} are reported as tests of scale, not of information; \code{SHUFFLED\_W} preserves scale.\\
+5 & \code{rule.w} only set at creation or merge
+ & \code{\_create\_rule} copies the current vector (line 283); nothing updates \code{w} afterwards, and merging (never triggered, row 3) only averages.
+ & Per-rule weights lag the global ones, so the weights used for prediction can be outdated after drift (H6).
+ & Both the global weights and the per-rule weights are logged and analysed separately.\\
+6 & \code{self.rng} never used
+ & Created at line 179 from \code{random\_state}; no other reference in the file.
+ & The model is deterministic; \code{random\_state} does nothing, and variation over seeds comes only from the stream (and from the permutation in \code{SHUFFLED\_W}).
+ & Stated in the protocol; seeds 0--9 vary the generator only; on Elec2 the ten seeds are not independent replicates for deterministic variants.\\
+7 & \code{min\_max\_scale} uses future data
+ & \code{exp\_sota\_comparison.py} line 398 computes min/max over the whole stream, applied at line 1207 before the prequential loop. On Agrawal ($f=0$, N=1\,000): 0.6040 offline vs.\ 0.6020 with a causal scaler (REPRODUCE.md, test \code{test\_e0\_real\_baseline\_vs\_causal}).
+ & Information leakage from the future; small on this stream ($-0.20$ pp) but not guaranteed to be small elsewhere.
+ & Causal online scaler (\code{FastCausalMinMaxScaler}); other workflows use fixed-domain scaling; the offline scaler is kept only to reproduce the published numbers (E0).\\
+8 & Missing \code{enfs\_uni0\_evolving} import
+ & The original script imports the module unguarded; the file is not in the repository, so the script fails at import. The snapshot we used already wraps it in \code{try/except ImportError}.
+ & The published baseline script could not be run as shipped.
+ & Guarded import (tag \code{baseline-v0}); dependencies pinned in \code{requirements.txt}.\\
+9 & Elec2 \code{date} used as a feature
+ & The loader passes every river feature, including \code{date}, a monotone time index (range 0--0.03 in the first 10\,000 rows, per the WF1 check). In the WF1 runs, its mean global weight is 0.21 (near the floor), and final accuracy is 0.5915 with it vs.\ 0.5916 without.
+ & A time index is not a covariate; the effect on accuracy and weights looks negligible here, but it leaks order information into distances.
+ & Dropped in the protocol streams; every Elec2 result is also run without \code{date}.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section*{S2. Reproduction: published vs.\ ours}
+Reference: \code{results\_exp/exp\_stream\_summary.tex} (\code{ENF\_Unim\_Safe}, complete mode). Ours: same script functions and configuration (\code{max\_rules=5}, \code{tau\_merge=0.62}, whole-stream min--max as in the published run), same N. Times are not compared: the published times (2.3--76.3\,s) and ours (0.6--16.6\,s) come from different machines. The river version of the published run is not recorded.
+
+\begin{center}\small
+\begin{tabular}{@{}lrcccl@{}}
+\toprule
+Stream & $N$ & Published (final / mean / rules) & Ours (final / mean / rules) & $\Delta$ final / mean (pp) & Status\\
+\midrule
+Agrawal\_synth & 20\,000 & 0.673 / 0.669 / 5 & 0.6728 / 0.6690 / 5 & 0.0 / 0.0 & reproduced\\
+ConceptDrift\_Agrawal & 20\,000 & 0.672 / 0.673 / 5 & 0.6719 / 0.6732 / 5 & 0.0 / 0.0 & reproduced\\
+Elec2\_real & 10\,000 & 0.591 / 0.603 / 5 & 0.5908 / n.a. / 5 & 0.0 / n.a. & final accuracy only (value from \code{REPRODUCE.md})\\
+Phishing\_real & 1\,250 & 0.549 / 0.553 / 5 & 0.5488 / 0.5540 / 5 & 0.0 / +0.1 & within rounding\\
+Bananas\_real & 5\,000 & 0.541 / 0.544 / 5 & 0.5400 / 0.5424 / 5 & $-0.1$ / $-0.2$ & close, not exact\\
+Sine\_synth & 40\,000 & 0.560 / 0.563 / 5 & 0.5672 / 0.5704 / 5 & +0.7 / +0.7 & \textbf{not reproduced} (unexplained)\\
+RandomRBFDrift\_synth & 20\,000 & 0.503 / 0.502 / 5 & 0.5779 / 0.5803 / 5 & +7.5 / +7.8 & \textbf{not reproducible}: generator built without a seed\\
+CreditCard\_real & 5\,000 & 0.999 / 0.999 / 5 & not run & -- & needs download\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fallbacks and instabilities are 0 in the published table and in all our runs. For context, the majority-class rate in our runs is 0.673 (Agrawal), 0.672 (ConceptDrift), 0.581 (RandomRBF), 0.538 (Sine), 0.551 (Bananas) and 0.562 (Phishing): on Agrawal and ConceptDrift the published accuracy equals the majority rate to three decimals, which is consistent with row 2 of S1.
+\end{document}
