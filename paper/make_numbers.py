@@ -158,6 +158,7 @@ add("sq2-win-trend-p", q2["window_study"]["trend"]["p"], "p", J2, "Page trend te
 for s, name in (("s1", "s1_gauss_abrupt"), ("s2", "s2_gauss_gradual")):
     a = one(D2, stream=name, variant="open", metric="acc/drop/drift1")
     add(f"sq2-{s}-acc-drop", a["mean"], F2, D2, f"{s.upper()} `open`: accuracy drop after the drift (to the trough)")
+    add(f"sq2-{s}-acc-drop-pp", a["mean"], "pct", D2, f"{s.upper()} `open`: same drop in percentage points")
     r = one(D2, stream=name, variant="open", metric="acc/recovery_censored/drift1")
     add(f"sq2-{s}-acc-recovered", r["recovered"], "int", D2, f"{s.upper()} `open`: seeds whose accuracy recovered (of 10)")
     r4 = one(D2, stream=name, variant="open", metric="recovery_censored/A/drift1")
@@ -186,10 +187,22 @@ add("s1-acc-ref", m["acc_ref"], F2, SU, "S1 `open`: pre-drift reference accuracy
 add("s1-gap-last5000", m["gap_last5000"], F2, SU, "S1 `open`: reference minus mean window accuracy over the last 5,000 samples")
 add("s1-gap-last5000-sd", m["gap_last5000_sd"], F2, SU, "same, SD")
 add("s1-gap-last1000", m["gap_last1000"], F2, SU, "S1 `open`: reference minus mean window accuracy over the last 1,000 samples")
+add("s1-gap-last5000-pp", m["gap_last5000"], "pct", SU, "S1 `open`: gap over the last 5,000 samples, percentage points")
+add("s1-gap-last5000-sd-pp", m["gap_last5000_sd"], "pct", SU, "same, SD in percentage points")
+add("s1-gap-last1000-pp", m["gap_last1000"], "pct", SU, "S1 `open`: gap over the last 1,000 samples, percentage points")
 AR = "wf1_adaptation/recovery_by_seed.csv"
 acc = [r for r in rows(AR) if r["measure"] == "Accuracy" and r["recovered"] == "True"]
 add("s1-acc-rec-min", min(float(r["recovery_time"]) for r in acc), "int", AR, "S1 `open`: earliest observed accuracy recovery, samples after the drift")
 add("s1-acc-rec-max", max(float(r["recovery_time"]) for r in acc), "int", AR, "S1 `open`: latest observed accuracy recovery, samples after the drift")
+AS = "wf1_adaptation/summary.json"                  # Figure 3 (WF1, Bruno): recovery of R1, R3, R4 and accuracy
+fs = js(AS)
+# Figure 3 and the SQ2/WF3 keys come from different scripts; they must describe the same runs.
+assert fs["R1"]["recovered"] == int(q2["recovered"]) and round(fs["R1"]["observed_recovery"]["mean"]) == round(float(q2["mean"])), "Figure 3 R1 != SQ2"
+assert fs["Accuracy"]["recovered"] == int(one(D2, stream="s1_gauss_abrupt", variant="open", metric="acc/recovery_censored/drift1")["recovered"]), "Figure 3 accuracy != SQ2"
+add("fig3-r3-recovered", fs["R3"]["recovered"], "int", AS, "S1 `open`: seeds whose R3 recovered (of 10)")
+add("s1-acc-censored", fs["Accuracy"]["censored"], "int", AS, "S1 `open`: seeds whose accuracy was right-censored at 10,000 samples after the drift")
+add("s1-acc-rec-mean", fs["Accuracy"]["observed_recovery"]["mean"], "int", AS, "S1 `open`: mean accuracy recovery time among the seeds that recovered, samples")
+add("s1-acc-rec-sd", fs["Accuracy"]["observed_recovery"]["sd"], "int", AS, "same, sample SD")
 EX = "results_wf2/statistics/s1_rule_example.csv"
 for t in ("10000", "20000"):
     for what, uid, tag in (("R1 (global window)", "", "g"), ("R4 (support-weighted mean of w)", "", "a"), ("stored rule weights w", "51", "r51"), ("stored rule weights w", "75", "r75")):
@@ -379,6 +392,8 @@ section("WF3 local relevance (H3, H6)")
 H6 = "wf3_relevance/evidence/h6_open.csv"
 r3 = [float(r["R3_mean_recovery"]) for r in rows(H6) if r["R3_mean_recovered"] == "True"]
 m3 = sum(r3) / len(r3)
+assert len(r3) == fs["R3"]["recovered"] and round(m3) == round(fs["R3"]["observed_recovery"]["mean"]), "Figure 3 R3 != WF3"
+assert sum(r["R4_recovered"] == "False" for r in rows(H6)) == fs["R4"]["censored"], "Figure 3 R4 != WF3"
 add("wf3-r3-rec", m3, "int", H6, "S1 `open`: R3 (weighted mean of local scores) recovery, samples")
 add("wf3-r3-rec-sd", math.sqrt(sum((x - m3) ** 2 for x in r3) / (len(r3) - 1)), "int", H6, "same, SD")
 add("wf3-r4-censored", sum(r["R4_recovered"] == "False" for r in rows(H6)), "int", H6, "S1 `open`: seeds where R4 never recovered (of 10)")

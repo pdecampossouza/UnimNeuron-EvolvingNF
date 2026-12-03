@@ -18,7 +18,7 @@ Our findings show that identifying relevant features in recent data is not equiv
 information into an evolving classifier. R1 adapted first, rule-local relevance (R3) later, while the stored rule
 weights (R4) and predictive behaviour lagged behind. The model does rely on its stored weights (shuffling them
 costs \pn{sq4-s2-shuf-loss}--\pn{sq4-s3-shuf-loss}~pp of accuracy), yet after the drift they keep pointing at the
-old features for the whole follow-up, and accuracy stays about \pn{s1-gap-last5000} below its pre-drift level. A
+old features for the whole follow-up, and accuracy stays about \pn{s1-gap-last5000-pp}~pp below its pre-drift level. A
 plausible contributing mechanism is that \texttt{rule.w} is set when a rule is created and changes only through
 merging, rather than during ordinary rule updates, while the support of old rules keeps growing; however, the
 present results do not establish this as the sole cause of delayed predictive adaptation. R1 should therefore be

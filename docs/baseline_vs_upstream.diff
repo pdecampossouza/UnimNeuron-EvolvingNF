@@ -1,0 +1,18 @@
+diff --git a/exp_sota_comparison.py b/exp_sota_comparison.py
+index 16c4fc4..0314618 100644
+--- a/exp_sota_comparison.py
++++ b/exp_sota_comparison.py
+@@ -107,8 +107,11 @@ try:
+     HAS_ENF_ADVANCED = True
+ except Exception:
+     HAS_ENF_ADVANCED = False
+-
+-from enfs_uni0_evolving import ENFSUni0Evolving  # optional, if you re-enable
++    
++try:
++    from enfs_uni0_evolving import ENFSUni0Evolving
++except ImportError:
++    ENFSUni0Evolving = None
+ 
+ # Optional: UnimNeuron-based variants (if present in repository)
+ try:

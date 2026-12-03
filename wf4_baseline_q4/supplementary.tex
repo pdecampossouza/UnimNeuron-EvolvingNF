@@ -11,7 +11,7 @@
 \maketitle
 
 \section*{S1. Inconsistencies in the original model and scripts}
-Each row gives what we found, the evidence, its effect on the results, and how the project handles it. File and line references are to the repository snapshot used for this report; line numbers are those of the files in the repository (the protocol text cited numbers 2--3 lower before it was aligned). ``Reproduced here'' means we ran it ourselves (river 0.26.1, evolvingfuzzysystems 0.1.5); the six streams listed in S2 were run offline, Elec2 and CreditCard need a download and were not.
+Each row gives what we found, the evidence, its effect on the results, and how the project handles it. File and line references are to the repository snapshot used for this report; line numbers of \code{ENF\_UnimNeuron\_Safe.py} are those of the upstream file, which is byte-identical in the repository; those of \code{exp\_sota\_comparison.py} are those of the repository version (one guarded import, three lines longer than upstream after line 110). ``Reproduced here'' means we ran it ourselves (river 0.26.1, evolvingfuzzysystems 0.1.5); the six streams listed in S2 were run offline, Elec2 and CreditCard need a download and were not.
 
 \small
 \begin{longtable}{@{}r P{3.0cm} P{6.2cm} P{5.2cm} P{5.2cm}@{}}
@@ -19,7 +19,7 @@ Each row gives what we found, the evidence, its effect on the results, and how t
 \# & What & Evidence & Effect & How we handled it\\
 \midrule\endhead
 1 & Ignored keyword arguments
- & \code{ENF\_UnimNeuron\_Safe.py} line 167 takes \code{**kwargs} and never reads them; the reference configuration in \code{exp\_sota\_comparison.py} passes \code{safe\_threshold}, \code{min\_firing\_for\_update} and \code{drift\_sensitivity}, so all three are silently dropped.
+ & \code{ENF\_UnimNeuron\_Safe.py} line 165 takes \code{**kwargs} and never reads them; the reference configuration in \code{exp\_sota\_comparison.py} passes \code{safe\_threshold}, \code{min\_firing\_for\_update} and \code{drift\_sensitivity}, so all three are silently dropped.
  & The published ``tuned'' configuration only acts through \code{max\_rules=5} and \code{tau\_merge=0.62}; the other three values do nothing.
  & Kept in the \code{ref} configuration so that it mirrors the published one exactly, and documented in the protocol.\\
 2 & Rule cap deletes the newest rule
@@ -27,19 +27,19 @@ Each row gives what we found, the evidence, its effect on the results, and how t
  & The rule base freezes after the first few samples; the model predicts close to the majority class (S2). Rule creation and turnover counted by object identity are strongly underestimated (19 vs.\ 4\,438 real creations on S3, seed 0).
  & Exact counters by wrapping \code{\_create\_rule} (\code{rules\_created\_exact}, \code{rules\_evicted\_exact}); main comparisons use \code{max\_rules=None}; the capped model is kept as \code{*\_REF}.\\
 3 & Merge never fires
- & \code{\_maybe\_merge\_last\_rule} (line 300) returns unless \code{n\_rules > 5} (line 301) and \code{min(support) >= 10} (line 321), but it runs right after creation, when the new rule has support 1. Zero merges in all 500 runs of \code{wf4\_runs.csv}.
+ & \code{\_maybe\_merge\_last\_rule} (line 297) returns unless \code{n\_rules > 5} (line 298) and \code{min(support) >= 10} (line 318), but it runs right after creation, when the new rule has support 1. Zero merges in all 500 runs of \code{wf4\_runs.csv}.
  & Rule merging is dead code, so the proposal's ``created, merged and pruned'' (H3) reduces to created and evicted.
  & Reported as a structural finding; counters record merges (always 0); no change to the model.\\
 4 & Uniform weights $1/d$ at start
- & \code{current\_feature\_weights} is initialised to $1/d$ (line 196) and first recomputed at \code{K\%50==0} (line 279). With the reference configuration on Agrawal ($d=9$, N=3\,000), four of the five surviving rules still have $w=0.111$ for every feature.
+ & \code{current\_feature\_weights} is initialised to $1/d$ (line 194) and first recomputed at \code{K\%50==0} (line 277). With the reference configuration on Agrawal ($d=9$, N=3\,000), four of the five surviving rules still have $w=0.111$ for every feature.
  & Rules created before the first refresh carry a different scale ($1/d$) from later ones ($[0.2,1]$); under the cap most survivors are of the first kind, so weights barely act.
  & Treated as a scale effect: \code{NO\_W} and \code{FULL\_REF} vs.\ \code{NO\_W\_REF} are reported as tests of scale, not of information; \code{SHUFFLED\_W} preserves scale.\\
 5 & \code{rule.w} only set at creation or merge
- & \code{\_create\_rule} copies the current vector (line 286); nothing updates \code{w} afterwards, and merging (never triggered, row 3) only averages.
+ & \code{\_create\_rule} copies the current vector (line 283); nothing updates \code{w} afterwards, and merging (never triggered, row 3) only averages.
  & Per-rule weights lag the global ones, so the weights used for prediction can be outdated after drift (H6).
  & Both the global weights and the per-rule weights are logged and analysed separately.\\
 6 & \code{self.rng} never used
- & Created at line 181 from \code{random\_state}; no other reference in the file.
+ & Created at line 179 from \code{random\_state}; no other reference in the file.
  & The model is deterministic; \code{random\_state} does nothing, and variation over seeds comes only from the stream (and from the permutation in \code{SHUFFLED\_W}).
  & Stated in the protocol; seeds 0--9 vary the generator only; on Elec2 the ten seeds are not independent replicates for deterministic variants.\\
 7 & \code{min\_max\_scale} uses future data

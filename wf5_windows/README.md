@@ -109,8 +109,9 @@ Full numbers: [`results/table_wf5.md`](results/table_wf5.md). Figure 2b:
 ## Protocol decisions
 
 The five methodological choices and their motivations, classification and known timing are recorded in
-[PROTOCOL.md §14](../PROTOCOL.md#14-deviations). All remain **pending team approval**.
-No approval or protocol-freeze history is inferred.
+[PROTOCOL.md §14](../PROTOCOL.md#14-deviations). The team approved them on 3 Dec 2026, after the results were
+known. No `protocol-freeze` tag was made, and §14 records that they were made during the WF5 analysis
+(result-informed).
 
 Restabilisation statuses distinguish `no_destabilisation` (no observed recovery event), `recovered`
 and `censored`; `undefined` cases carry a reason and NaN times. No-drop descriptive times remain zero,

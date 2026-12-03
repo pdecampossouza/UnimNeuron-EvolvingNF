@@ -42,8 +42,8 @@ Every hypothesis compares two conditions that differ in exactly one factor. Stre
 answer needs a ground truth: the generator fixes which features are relevant at every step, so validity and
 recovery are measured against a known target instead of another estimate. Seeds 0--9 fix the stream (the model
 itself is deterministic), so paired tests compare conditions on the same data. All streams have
-$n = 20{,}000$ samples and fixed bounds, and are processed prequentially (predict, then learn). The baseline
-code is never edited: variants and ablations are wrappers. Accuracy-based claims are made only on streams where
+$n = 20{,}000$ samples and fixed bounds, and are processed prequentially (predict, then learn). The model
+code is never edited (it is byte-identical to the published repository): variants and ablations are wrappers. Accuracy-based claims are made only on streams where
 \texttt{open} beats the majority class by at least 5~pp (Section~\ref{sec:streams}). The protocol, including
 the hypotheses below, was written before the confirmatory runs; every later change is logged with its date and
 reason in the protocol's deviation table (code archive).

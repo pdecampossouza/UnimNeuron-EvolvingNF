@@ -35,3 +35,12 @@ the only copy pushed was `wf1_stability/make_numbers.py`, now moved to `paper/ma
 S1/S3 SQ1 keys). If you upload this `numbers.tex` as is, those sections will print `??key??`.
 Please push your version of `make_numbers.py` (or send it to me) and I will merge it and regenerate.
 
+
+## 3. Update, 3 Dec
+
+- New Overleaf files: `paper/references_luis.bib` (Elec2 source, `harries1999splice`) and
+  `paper/figures/figure3_recovery.pdf` (Bruno's Figure 3 now uses `figures/figure3_recovery.pdf`).
+- Upload the regenerated `numbers.tex`: new keys `sq2-s1-acc-drop-pp`, `s1-gap-last5000-pp`, `s1-gap-last1000-pp`,
+  `s1-acc-censored`, `s1-acc-rec-mean`, `s1-acc-rec-sd`, `fig3-r3-recovered`. The old keys are kept.
+- All repository sections compile together with IEEEtran (9 pages, every citation resolves). The one undefined
+  reference left is `sec:discussion-relevance-adaptation`, João's subsection on the unmerged `pinho/discussion` branch.

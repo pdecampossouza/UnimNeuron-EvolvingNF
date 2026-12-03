@@ -33,14 +33,17 @@ data streams, concept drift, evolving fuzzy systems, feature relevance, interpre
 \end{IEEEkeywords}
 
 % ---------------------------------------------------------------- AI-use statement (unnumbered, before References)
-% TEAM CHECK: the second and fourth sentences are claims about everyone's process -- each member confirms them.
+% Every claim below is backed by a file in the code archive (AI_USE.md, CONTRIBUTIONS.md, tests/,
+% paper/make_numbers.py, paper/references_*_verification.md). Changed 3 Dec: "no number typed by hand" was not
+% true for the Figure 3 subsection, which now uses \pn keys too.
 \section*{Use of Generative AI}
 We used three generative AI assistants: Claude (Anthropic), ChatGPT (OpenAI) and Codex (OpenAI). They helped to
-write and refactor analysis code and tests, to check statistical procedures, and to draft and shorten text. Each
-team member reviewed every AI-assisted change before it was committed, ran the tests and the experiments
-locally, and checked that the reported numbers are those produced by the scripts. No result number in this paper
-was typed by hand: all are generated from the committed result files by a script in the code archive.
-References were found and checked by the authors against the publisher or a library record; no reference was
-taken from an AI answer without that check. The research question, the hypotheses and the protocol were
-decided by the team before the confirmatory runs; AI assistance was used to draft and check their wording. The contribution log in the
-code archive records, per member and task, which assistant was used.
+write and refactor analysis code and tests, to check statistical procedures, and to draft and shorten text.
+AI-assisted code was reviewed and run locally by the member who committed it, and it is covered by the
+repository's tests, which check that the logging code leaves the model's predictions unchanged and that the
+saved results are reproduced. Every result number in this paper is generated from the committed result files by
+\texttt{paper/make\_numbers.py}; only design constants (stream length, window sizes, seeds) are typed. References
+were checked by the authors against the publisher or a library record; the checks are listed in the code
+archive. The research question, the hypotheses and the protocol were written by the team before the
+confirmatory runs, with AI assistance for drafting and checking their wording. \texttt{AI\_USE.md} in the code
+archive lists, per member and task, the assistance recorded in the contribution log.

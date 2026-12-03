@@ -6,7 +6,7 @@ in our to-do list, for comparison.
 
 | H | Expected | Observed | verdict | Team list |
 |---|---|---|---|---|
-| H1 stability | In stationary segments R1's top-k set is stable (Jaccard ≈ 1 at lags ≥ 200); the order of irrelevant features is noise (τ-b well below 1) | S1 and S3 (Gaussian, k = 3, Minês's 1 Dec rerun): Jaccard@200 = 1.000, τ-b = 0.47. Elec2: 0.702 vs 0.883 ± 0.024 for 30 shuffled copies, p = 0.032 | **Confirmed** on the stationary synthetic stream, both parts. Elec2 is not a stationary segment: its lower stability is the SQ1 finding (real change on top of noise). Minês's Table 2 says **Partly confirmed** (shuffled Elec2 stays below 1) — team decision, see below | partial |
+| H1 stability | In stationary segments R1's top-k set is stable (Jaccard ≈ 1 at lags ≥ 200); the order of irrelevant features is noise (τ-b well below 1) | S1 and S3 (Gaussian, k = 3, Minês's 1 Dec rerun): Jaccard@200 = 1.000, τ-b = 0.47. Elec2: 0.702 vs 0.883 ± 0.024 for 30 shuffled copies, p = 0.032 | **Partly confirmed** (the verdict in Table 2). Both parts hold on the stationary synthetic streams; on real data the top-3 set is not stable even without temporal order (shuffled Elec2 stays below 1) | partial |
 | H2 drift sensitivity | After an abrupt swap R1 reaches precision 1 within 100–250 samples (window 200); the delay grows with the window | S1: 145 ± 16, 10/10. Window 50/100/200/500/1000 → 50/90/145/295/545, Page p = 6.6e-20. S2 (from the drift point): 190 ± 32, slower than abrupt, p = 0.016 | **Confirmed**, For Discussion: the delay is set by the window. The 100–250 range was derived from that mechanism. So H2 confirms how the estimator works, not how the model adapts | confirmed |
 | H3 global vs local | R3 (per rule) is less stable than R1 | S3 `open`: R3 Jaccard 0.948 vs R1 1.000, R1 − R3 = 0.052, 10/10 seeds. `ref`: 0.999, 2/10 seeds | **Confirmed in `open` only.** In `ref` the frozen rule base gives local windows almost as stable as R1 | only in `open` |
 | H4a validity, mean-shift | R1 ranks the relevant features first (precision 1, AUC 1) when relevance is a class-mean difference | S1, S2, S4: precision 1.00 in every seed; AUC 1.00 | **Confirmed** | — |
@@ -16,4 +16,6 @@ in our to-do list, for comparison.
 
 
 
-**Updated 2 Dec (Luis):** H1 and H5 rows updated to the final SQ1 rerun (Minês) and SQ4 rerun (Diogo); all numbers are keys in `paper_numbers.md`. Open team decision: H1 verdict — "Confirmed" (this file: H1 is about stationary segments, which Elec2 is not) vs "Partly confirmed" (Minês's Table 2). Table 2 in Overleaf is the version that counts.
+**Updated 2 Dec (Luis):** H1 and H5 rows updated to the final SQ1 rerun (Minês) and SQ4 rerun (Diogo); all numbers are keys in `paper_numbers.md`.
+
+**Updated 3 Dec:** H1 verdict aligned with Table 2 (`paper/sections/mines_table2_hypotheses.tex`): **Partly confirmed**. The Discussion now says the same.

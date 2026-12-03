@@ -55,11 +55,11 @@ One stream observation is one 30-minute
 period, in its real order; the label is binary (price up or down). The features are \texttt{day} (day of the
 week, 1--7), \texttt{period} (half-hour of the day), the NSW price and demand, the Victoria price and demand, and
 the scheduled transfer between the two states; all except \texttt{day} are already normalised to $[0,1]$ in the
-distributed file. In the first 10{,}000 rows the three Victoria-related features are constant (the original
-dataset fills them in where values were missing%
-% TODO(Luis): confirm this wording against the OpenML 151 description before submission.
-), so they carry no information in our slice; we keep them, as
-the baseline does. The \texttt{date} attribute is dropped, because it is a time index rather than a covariate
+distributed file. In the first 10{,}000 rows the three Victoria-related features (price, demand and transfer) are constant in
+the distributed file (checked with \texttt{wf1\_stability/check\_elec2\_ranges.py}), so they carry no
+information in our slice; we keep them, as the baseline does.
+% 3 Dec: the earlier explanation ("the original dataset fills them in where values were missing") was removed:
+% the OpenML 151 description does not state it, and we found no other source to cite for it. The \texttt{date} attribute is dropped, because it is a time index rather than a covariate
 (every Elec2 result was also run with it, with the same conclusions).
 % Scaling (PROTOCOL §14, 22 Nov and 30 Nov rows): the SQ1 numbers come from WF1, which uses fixed domain scaling.
 % The WF4 accuracies (Negative Results) use causal min-max and keep `date`; that section says so.

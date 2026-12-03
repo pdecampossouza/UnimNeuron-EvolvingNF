@@ -4,8 +4,8 @@
 %   -> What the Relevance Weights Explain (luis_interpretability.tex) -> Negative Results -> Limitations.
 % The recovery ordering R1 -> R3 -> accuracy -> R4 and the mechanism are in Bruno's results and João's
 % subsection; this text adds the accuracy gap that persists and does not repeat them.
-% Accuracy numbers: drop to the trough = sq2-s1-acc-drop (0.13); the gap that persists = s1-gap-last5000
-% (about 0.06; 0.05 over the last 1,000 samples), both in accuracy units, from the same 500-sample windows.
+% Accuracy numbers, all in percentage points: drop to the trough = sq2-s1-acc-drop-pp (12.7); the gap that persists
+% = s1-gap-last5000-pp (6.1; 5.5 over the last 1,000 samples), from the same 500-sample windows.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -13,12 +13,12 @@
 \paragraph{Accuracy does not return after the drift}
 Figure~\ref{fig:recovery} shows that the model identifies the new relevant features long before its accuracy
 recovers (Section~\ref{sec:relevance-predictive-adaptation}). The size of the accuracy loss makes this concrete.
-Accuracy falls by \pn{sq2-s1-acc-drop} (in accuracy units, from the pre-drift level to the lowest point within
-1{,}000 samples) and does not come back: a gap of about \pn{s1-gap-last5000} remains over the last 5{,}000 samples
-of the stream (\pn{s1-gap-last1000} over the last 1{,}000). By the protocol's rule (three consecutive checkpoints
-within 0.02 of the pre-drift level), \pn{sq2-s1-acc-recovered} of 10 seeds count as recovered, but only at the end
-of the follow-up (\pn{s1-acc-rec-min}--\pn{s1-acc-rec-max} samples after the drift); the other 7 are censored at
-10{,}000. Section~\ref{sec:discussion-relevance-adaptation} discusses why identification and incorporation separate.
+Accuracy falls by \pn{sq2-s1-acc-drop-pp}~pp (from the pre-drift level to the lowest point within
+1{,}000 samples) and does not come back: a gap of about \pn{s1-gap-last5000-pp}~pp remains over the last 5{,}000
+samples of the stream (\pn{s1-gap-last1000-pp}~pp over the last 1{,}000). By the protocol's rule (three consecutive
+checkpoints within 2~pp of the pre-drift level), \pn{sq2-s1-acc-recovered} of 10 seeds count as recovered, but only at
+the end of the follow-up (\pn{s1-acc-rec-min}--\pn{s1-acc-rec-max} samples after the drift); the other
+\pn{s1-acc-censored} are censored at 10{,}000. Section~\ref{sec:discussion-relevance-adaptation} discusses why identification and incorporation separate.
 
 \paragraph{The weights carry information, mostly before a drift}
 SHUFFLED\_W keeps the values of the weights and assigns them to the wrong features. It costs
@@ -35,10 +35,11 @@ descriptive.
 \paragraph{Stability is a property of the window}
 On the synthetic streams R1's top-3 set never changes inside a concept (Jaccard \pn{sq1-s1-jac} on S1 and
 \pn{sq1-s3-jac} on S3), while the order of the irrelevant features is noise ($\tau_b = \pn{sq1-s3-taub}$), as H1
-expected. On Elec2 the top-3 set is less stable in the real order than in any of the \pn{sq1-n-shuffles} shuffled
+expected for stationary segments. On Elec2 the top-3 set is less stable in the real order than in any of the \pn{sq1-n-shuffles} shuffled
 copies (\pn{sq1-elec2-jac} vs \pn{sq1-shuf-jac}~$\pm$~\pn{sq1-shuf-jac-sd}, $p = \pn{sq1-p}$), so part of its
 instability comes from change over time. The shuffled copies, which have no temporal order, also stay below 1,
-so on real data a 200-sample window is itself noisy. Per-rule windows are noisier still in \texttt{open} (H3), because a rule sees fewer and older
+so on real data a 200-sample window is itself noisy. H1 therefore holds on the synthetic streams but is only
+partly confirmed (Table~\ref{tab:hypotheses}). Per-rule windows are noisier still in \texttt{open} (H3), because a rule sees fewer and older
 samples, and only \pn{wf3-r3-coverage}\% of the rules have a valid local window at all. Local relevance is more
 specific (it showed the new features inside rule~51 while the rule's weights did not) but slower and less
 complete than R1.

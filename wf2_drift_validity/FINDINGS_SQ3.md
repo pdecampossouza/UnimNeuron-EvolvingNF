@@ -3,7 +3,7 @@
 Author: Luis Soeiro (23 Nov 2026; R5 reading corrected 30 Nov 2026, see §6). Research question: SQ3 — do
 the relevance scores rank the truly relevant features first?
 
-All results are **exploratory** until the team tags `protocol-freeze` (PROTOCOL.md §13). Mean ± SD use
+No `protocol-freeze` tag was made; the team approved the protocol and its deviations on 3 Dec 2026, after the results were known (PROTOCOL.md header, §13 and §14 say which results are confirmatory). Mean ± SD use
 the sample SD (ddof = 1); CIs are 95% bootstrap CIs over the 10 seeds (10,000 resamples). Numbers come
 from `results_wf2/sq3/` (`python -m wf2_drift_validity.sq3_validity`).
 
@@ -181,7 +181,7 @@ Paired by seed (Wilcoxon signed-rank, rank-biserial, sign test; Holm within this
 
 ## 9. Limitations
 
-- Results are exploratory until `protocol-freeze`.
+- Confirmatory or exploratory: see PROTOCOL.md §13 (no freeze tag; approved 3 Dec 2026).
 - The S5 pair is pending a team decision (§3).
 - S5's precision values are averages over clean checkpoints; with k = 1 (F0) precision is simply the share
   of checkpoints where age is ranked first.
