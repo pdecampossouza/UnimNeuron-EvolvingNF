@@ -49,6 +49,7 @@ be able to explain, any submitted code, equation, experiment, figure, reference 
 | 2026-12-01 | Diogo Padilha | SQ4 rerun and baseline reproduction | none named | — |
 | 2026-12-02 | Maria Inês | Paper sections in Overleaf | Claude | compiled in Overleaf |
 | 2026-12-02 | Bruno Henriques | Related Work (drift, recovery), Figure 3 subsection | none named | reviewed against the publications |
+| 2026-12-02 | João Pinho | Paper sections: background, baseline architecture, R1–R5 definitions, related work, discussion, conclusion | none named | references verified; text checked against the code, protocol and saved results |
 | 2026-12-03 | Luis Soeiro | Submission fixes (README, requirements, run script, paper numbers, protocol status, baseline restore) | Claude | tests and `paper/make_numbers.py` rerun on a clean clone |
 
 "None named" means the log entry does not mention an assistant. It does not record that none was used.

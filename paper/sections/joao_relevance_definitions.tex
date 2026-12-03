@@ -1,0 +1,66 @@
+% Methods -- definitions of the five relevance views (Joao Pinho).
+% Place after the baseline architecture and before the metrics/evaluation protocol.
+% Needs \usepackage{booktabs} and \usepackage{tabularx}.
+
+\subsection{Feature-Relevance Definitions}
+\label{sec:relevance-definitions}
+
+R1--R3 share the class-separability statistic implemented by the model. For a labelled set $W$, feature $j$,
+and the classes represented in $W$, let $n_c$ and $\mu_{cj}$ denote the size and feature mean of class $c$, and
+let $\mu_j$ be the overall feature mean. The unnormalised score is
+\begin{equation}
+    s_j(W) = \sum_{c:n_c \geq 2}
+    \frac{n_c(\mu_{cj}-\mu_j)^2}
+         {\sum_{i \in W:y_i=c}(x_{ij}-\mu_{cj})^2 + \varepsilon}.
+    \label{eq:feature-separability}
+\end{equation}
+Non-negative scores are max-normalised and mapped to
+$w_j(W)=0.2+0.8\,s_j(W)/\max_{\ell}s_{\ell}(W)$, so the largest weight is one and no valid feature weight is
+below 0.2. When the statistic cannot be estimated, the global and recursive views return uniform weights; the
+local view is instead marked unavailable until its stricter eligibility conditions are met.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{The five complementary feature-relevance views. R1--R3 estimate class separation from labelled data,
+R4 summarises weights stored inside the rule base, and R5 measures the dependence of the model's predictions on
+each feature.}
+\label{tab:relevance-views}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Name} & \textbf{Construction} & \textbf{Scope and update} \\
+\midrule
+R1 & Global window relevance
+& Equation~\ref{eq:feature-separability} on the most recent labelled samples.
+& Data-level; window 200, refreshed every 50 samples. \\
+
+R2 & Recursive relevance
+& The same between/within-class ratio using exponentially decayed class masses, means, and within-class scatter.
+& Data-level; updated for every sample with $\lambda \in \{0.99,0.995,1.0\}$. \\
+
+R3 & Rule-local relevance
+& Equation~\ref{eq:feature-separability} on the samples assigned to a rule because it had the highest activation.
+& Data-level within a model-defined region; window 200 per rule, available after at least 20 samples and two classes. \\
+
+R4 & Stored rule relevance
+& Support-weighted aggregate $R4_j=\sum_r q_r w_{rj}/\sum_r q_r$, where $q_r$ is rule support and $w_{rj}$ is
+the feature weight stored in that rule.
+& Model-internal; summarises the per-rule weights used in rule activations. \\
+
+R5 & Permutation importance
+& Baseline accuracy minus accuracy after permuting one feature, averaged over five independent permutations.
+& Prediction-level; last 200 samples, evaluated every 500 samples without updating the model. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+These views answer different questions. R1 and R2 describe global class separation in the observed stream, while
+R3 applies the same data-based view within regions selected by the current rule base. R4 is not itself a vector used
+directly for prediction; it is a summary of the individual \texttt{rule.w} vectors that enter rule activations. R5
+instead asks which input features affect the predictions of the fitted model.
+
+The evaluation follows a prequential order: the model predicts $x_t$ before observing $y_t$. Label-dependent
+updates and relevance diagnostics occur only after that prediction, and R5 uses prediction-only calls with a
+separate random generator. Consequently, collecting these measures cannot change the recorded prediction for the
+current sample or the subsequent learning trajectory.

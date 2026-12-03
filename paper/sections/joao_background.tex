@@ -1,0 +1,33 @@
+% Background -- evolving neuro-fuzzy systems and UnimNeuron (Joao Pinho).
+% Place before the baseline architecture. Citation keys are in references_joao.bib.
+
+\subsection{Evolving Neuro-Fuzzy Systems}
+\label{sec:background-enfs}
+
+Evolving fuzzy systems learn continuously from a stream instead of being trained once on a fixed dataset. Their
+rule bases can update both parameters, such as membership functions and consequents, and structure, by creating,
+adapting, merging, or removing rules as new observations arrive~\cite{barua2011efs}. This incremental, typically
+single-pass setting keeps the model available while its representation is being revised.
+
+Neuro-fuzzy systems combine this rule-based representation with data-driven learning. A rule describes a local
+region through fuzzy antecedents and associates that region with an output or class preference. The neural view
+provides trainable units and weighted aggregation, whereas the fuzzy view preserves an explicit rule structure.
+Evolving variants extend this combination to online learning, where the set of units and their parameters can be
+revised over time~\cite{bordignon2014uninorm}.
+
+\subsection{Uninorm-Based Neurons and UnimNeuron}
+\label{sec:background-unimneuron}
+
+Classical fuzzy antecedents commonly combine conditions using a fixed conjunction or disjunction. Uninorms provide
+a broader aggregation family through a neutral element $e\in[0,1]$: the boundary choices recover conjunctive or
+disjunctive behaviour, while intermediate values permit compensatory operations. Uninorm-based neurons use this
+flexibility to represent different logical relationships within a trainable fuzzy neural architecture
+~\cite{bordignon2014uninorm}.
+
+ENFS-Uni0 brought uni-nullneurons into an evolving classifier whose rules are learned in a single pass. Its
+antecedents can express AND-like, OR-like, or mixed relationships, while the model also maintains online information
+about rule changes and feature impact~\cite{souza2021enfsuni0}. The later UnimNeuron formulation selects the
+antecedent connective from data using an order-invariant aggregation and exposes whether a rule behaves
+conjunctively, disjunctively, or compensatorily~\cite{souza2026unimneuron}. Our study examines the implementation
+provided with this line of work. Section~\ref{sec:baseline-architecture} therefore describes the executed model
+directly from its source code rather than assuming that every detail of the published formulations is present.

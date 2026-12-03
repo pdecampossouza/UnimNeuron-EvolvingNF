@@ -1,0 +1,32 @@
+% Related Work -- interpretability in evolving neuro-fuzzy systems (Joao Pinho).
+% This section compares mechanisms; conceptual definitions are kept in joao_background.tex.
+% Merge with the related-work contributions by Mines and Bruno.
+% Citation keys are in references_joao.bib.
+
+\subsection{Interpretability in Evolving Neuro-Fuzzy Systems}
+\label{sec:rw-enfs-interpretability}
+
+\paragraph{Structural interpretability criteria}
+Early surveys organised evolving fuzzy systems mainly by architecture and incremental learning strategy
+~\cite{barua2011efs}. Lughofer~\cite{lughofer2013interpretability} argued that a small rule base alone is not enough
+for interpretability and identified complementary criteria that must be maintained online: distinguishability,
+simplicity, consistency, coverage, completeness, feature and rule importance, and interpretable consequents. This
+view treats interpretability as a set of structural properties to be monitored while the model evolves, rather than
+as an automatic consequence of using fuzzy rules.
+
+\paragraph{Interpretability mechanisms in evolving models}
+The reviewed models implement these goals in different ways. Bordignon and Gomide~\cite{bordignon2014uninorm}
+emphasise logical flexibility through uninorm-based neurons. The self-organising model of de Campos Souza et
+al.~\cite{souza2021interpretable} exposes evolving fuzzy rules built from data-driven partitions and fuzzy logic
+neurons. ENFS-Uni0~\cite{souza2021enfsuni0} additionally tracks rule changes and maintains incremental feature-impact
+levels. Lughofer and Pratama~\cite{lughofer2023multiuser} explain decisions through the most active rules and combine
+incremental feature weighting, forgetting, and fuzzy-set merging to shorten and update those rules. UnimNeuron
+~\cite{souza2026unimneuron} instead makes the logical regime of each antecedent explicit. These mechanisms improve
+the transparency of the rule base from complementary structural, feature-level, and logical perspectives.
+
+\paragraph{Gap addressed by this study}
+Across these works, interpretability is assessed mainly through the structure and content of the current rule base.
+Within this set of studies, none jointly evaluates whether a recent global relevance estimate, relevance recomputed
+inside individual rule regions, feature weights stored by the rules, and feature dependence of the predictions remain
+aligned after a change in the stream. Our study addresses this narrower temporal question by treating these as
+separate views and comparing their stability and adaptation under one experimental protocol.
