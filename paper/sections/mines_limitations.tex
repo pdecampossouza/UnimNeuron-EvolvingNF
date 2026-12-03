@@ -23,8 +23,8 @@ because R1 depends only on the data.
 
 \paragraph{Ten seeds}
 Each synthetic result rests on 10 seeds. With 10 paired values the smallest two-sided Wilcoxon $p$ is 0.002, so
-our tests can only detect effects that appear in almost every seed. The effects we report do (for example 10/10
-seeds in H3 and H5), but smaller or less consistent effects would go undetected. Because the model is
+our tests can only detect effects that appear in almost every seed. The effects we report do (for example \pn{wf3-s3-open-pos-seeds}/10
+seeds in H3 and \pn{sq4-s1-shuf-seeds}/10 in H5), but smaller or less consistent effects would go undetected. Because the model is
 deterministic, the seeds vary only the stream; they say nothing about variability in the model itself.
 
 \paragraph{One real stream, in one order}
@@ -42,7 +42,7 @@ model itself adapts; R4, the weights the rules actually use, does not recover af
 
 \paragraph{Choices made after seeing results}
 Several analysis choices were fixed or changed after some results were known. All of them are logged with their
-reason in PROTOCOL \S14, and at the time of writing they still await team approval. They include:
+reason in PROTOCOL \S14, and the team approved them on 3 December 2026, after the results were known. They include:
 \begin{itemize}
   \item recovery timed from the drift point, added after the protocol metric gave the same value in every seed on S2;
   \item the Agrawal pair for S5 (F0$\to$F6 by the frozen rule, F2$\to$F6 as a sensitivity analysis), decided

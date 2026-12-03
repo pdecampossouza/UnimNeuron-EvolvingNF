@@ -1,9 +1,9 @@
 # WF2 — Validity Findings (SQ3)
 
-Author: Luis Soeiro (23 Nov 2026). Research question: SQ3 — do the relevance scores rank the truly
-relevant features first?
+Author: Luis Soeiro (23 Nov 2026; R5 reading corrected 30 Nov 2026, see §6). Research question: SQ3 — do
+the relevance scores rank the truly relevant features first?
 
-All results are **exploratory** until the team tags `protocol-freeze` (PROTOCOL.md §13). Mean ± SD use
+No `protocol-freeze` tag was made; the team approved the protocol and its deviations on 3 Dec 2026, after the results were known (PROTOCOL.md header, §13 and §14 say which results are confirmatory). Mean ± SD use
 the sample SD (ddof = 1); CIs are 95% bootstrap CIs over the 10 seeds (10,000 resamples). Numbers come
 from `results_wf2/sq3/` (`python -m wf2_drift_validity.sq3_validity`).
 
@@ -14,9 +14,9 @@ from `results_wf2/sq3/` (`python -m wf2_drift_validity.sq3_validity`).
 | SQ3 — Validity | Top-3 precision of R1 after warm-up in the clean segments of S1 (both halves) | 1.00 ± 0.00 | [1.00, 1.00] | 10/10 |
 
 One line each for the report:
-- **S5 (Agrawal F0 → F6):** R1 ranks the relevant features above chance but never perfectly: top-k precision 0.45 ± 0.05 on F0 {age} (k = 1, chance 0.11) and 0.71 ± 0.02 on F6 (k = 3, chance 0.33), 0/10 seeds at 1. The 200-sample window is too short for these functions (oracle check). The F2 → F6 sensitivity pair gives the same picture.
+- **S5 (Agrawal F0 → F6):** R1 ranks the relevant features above chance but never perfectly: top-k precision 0.45 ± 0.05 on F0 {age} (k = 1, chance 0.11) and 0.71 ± 0.01 on F6 (k = 3, chance 0.33), 0/10 seeds at 1. The 200-sample window is too short for these functions (oracle check). The F2 → F6 sensitivity pair gives the same picture.
 - **S6 (non-causal copy of x0):** R1 cannot tell a non-causal copy from a relevant feature: the copy is in R1's top 3 at 66% of the checkpoints, and precision falls from 1.00 (S1) to 0.78 ± 0.02 on the same data (Wilcoxon p = 0.002, Holm 0.004).
-- **R5 (permutation importance, S1, `open`):** the model itself uses the relevant features only partly: R5 top-3 precision 0.57 ± 0.05 before and 0.42 ± 0.04 after the drift (chance 0.30), against 1.00 for R1 (p = 0.002, Holm 0.004).
+- **R5 (permutation importance, S1, `open`):** report two numbers, not the average. At 60.5% of the clean checkpoints before the drift and 81.5% after, the model predicts one label for the whole 200-sample window, so R5 is zero for every feature. At the other checkpoints R5's top 3 are the relevant features: precision 0.99 before (79 checkpoints) and 0.95 after (37), so after the drift the model does use the new features when its prediction depends on the input. The averages over all checkpoints (0.57 ± 0.05 before, 0.42 ± 0.03 after, chance 0.30) mix the two cases.
 
 ## 2. Primary result: S1
 
@@ -76,8 +76,8 @@ R1 top-k precision in the clean segments (k = size of the active relevant set). 
 
 | Stream | First concept | Second concept: F6 {salary, commission, loan}, k = 3 |
 |---|---:|---:|
-| S5: F0 {age}, k = 1 → F6 (frozen rule) | 0.45 ± 0.05 (0/10 seeds at 1) | 0.71 ± 0.02 (0/10) |
-| S5b: F2 {age, elevel}, k = 2 → F6 (sensitivity) | 0.48 ± 0.02 (0/10) | 0.71 ± 0.02 (0/10) |
+| S5: F0 {age}, k = 1 → F6 (frozen rule) | 0.45 ± 0.05 (0/10 seeds at 1) | 0.71 ± 0.01 (0/10) |
+| S5b: F2 {age, elevel}, k = 2 → F6 (sensitivity) | 0.48 ± 0.02 (0/10) | 0.71 ± 0.01 (0/10) |
 | F0 alone, stationary (failure case), k = 1 | 0.44 ± 0.03 (0/10) | — |
 
 | ROC-AUC of R1 | First concept | F6 |
@@ -127,9 +127,15 @@ R5 is a model-based check: every 500 samples, the accuracy drop when one feature
 |---|---:|---:|
 | Accuracy on the 200-sample windows before permuting, first / second half | 0.53 / 0.53 | 0.65 / 0.58 |
 | R5 top-3 precision, first half {x0, x1, x2} | 0.34 ± 0.05 | 0.57 ± 0.05 |
-| R5 top-3 precision, second half {x5, x6, x7} | 0.30 ± 0.01 | 0.42 ± 0.04 |
+| R5 top-3 precision, second half {x5, x6, x7} | 0.30 ± 0.01 | 0.42 ± 0.03 |
 | R5 ROC-AUC, first / second half | 0.53 / 0.50 | 0.69 / 0.59 |
 | R5 top 3 shared with R1's top 3, first / second half | 0.34 / 0.30 | 0.57 / 0.42 |
+| Clean checkpoints where R5 is zero for every feature (one predicted label), first / second half | 94% / 99.5% | 60.5% / 81.5% (seeds 50–70% / 75–85%) |
+| R5 top-3 precision at the other checkpoints, first / second half | 0.90 (12) / 1.00 (1) | **0.99 (79) / 0.95 (37)** |
+
+The last two rows come from `results_wf2/sq3/r5_split.csv` (checkpoints pooled over the 10 seeds; number of
+checkpoints in brackets). The precision rows above them average over all clean checkpoints, including the
+all-zero ones, where the tie puts precision at chance.
 
 | S5 (F0 → F6) | `ref` | `open` |
 |---|---:|---:|
@@ -140,11 +146,22 @@ On S5 neither variant learns anything (relevance-only), so R5 is at chance for b
 
 - `ref` ignores its input: permuting a feature almost never changes a prediction, so R5 sits at chance
   (precision 0.30, AUC 0.50). This confirms from the model's side that `ref`'s rule base is frozen.
-- `open` does use the relevant features before the drift (precision 0.57, chance 0.30), but much less
-  sharply than R1 says (R1: 1.00). After the drift the model barely uses the new features (0.42). This
-  is the same picture as R4 (FINDINGS.md): the rules keep the old weights.
-- R1 describes the data and R5 describes the model, and here they disagree. R1 being valid (SQ3) does
-  not mean the model relies on the features R1 ranks first.
+- **Correction (30 Nov 2026).** An earlier version of this section read the averages (0.57 before, 0.42
+  after) as "the model barely uses the new features after the drift". That reading was wrong. The
+  averages are low because at most checkpoints `open` predicts the same label for all 200 samples of the
+  window. Permuting a feature then changes no prediction, R5 is zero for every feature, and precision is
+  a chance-level tie.
+  - Checked by rerunning seeds 0–2: all 81 all-zero checkpoints (every 500 samples) had a constant
+    prediction, and some rule fired for every sample, so the model was not falling back to its default class.
+- At the checkpoints where predictions depend on the input, `open` uses the relevant features: R5's top 3
+  are the true ones (precision 0.99 before the drift, 0.95 after). So after the drift the model does use
+  x5–x7, while R4 (the support-weighted stored weights) still points at x0–x2 (FINDINGS.md, H6). The
+  likely route is the rules created after the drift, which are born with the new R1 weights but hold
+  little support; this was not tested rule by rule.
+- The R5 vs R1 test in §7 therefore says that R5 is often uninformative (one-label checkpoints), not that
+  the model relies on the wrong features.
+- R1 describes the data and R5 describes the model. They agree whenever R5 is informative; they disagree
+  with R4, which describes the stored rule weights.
 
 ## 7. Secondary comparisons
 
@@ -153,20 +170,23 @@ Paired by seed (Wilcoxon signed-rank, rank-biserial, sign test; Holm within this
 | Comparison | Wilcoxon p | Holm p | Rank-biserial | Meaning |
 |---|---:|---:|---:|---|
 | S6 vs S1: R1 top-3 precision, first half | 0.002 | 0.004 | −1.0 | the copy lowers R1's precision in every seed |
-| S1 `open`: R5 vs R1 top-3 precision | 0.002 | 0.004 | −1.0 | the model uses the relevant features less sharply than R1 ranks them, in every seed |
+| S1 `open`: R5 vs R1 top-3 precision | 0.002 | 0.004 | −1.0 | R5's average is lower than R1's in every seed; the gap comes from the one-label checkpoints (§6), where R5 is a chance-level tie |
 
 ## 8. Interpretation
 
 - **H4 holds for mean-shift relevance:** on S1 (and S2, S4) R1 ranks exactly the relevant features first after warm-up, in every seed (precision 1, AUC 1).
 - **It fails when relevance is not a class-mean difference or the window is too short:** on the Agrawal functions R1 is above chance but never perfect, including F0, the protocol's planned failure case.
-- **R1 is a property of the data, not of the model:** it marks a non-causal copy as relevant (S6), and the model's own importances (R5) agree with it only partly, and less after a drift.
-- So a valid R1 ranking says which features separate the classes in the recent window. It does not say which features the model's prediction depends on (R4, R5), nor which features cause the label (S6).
+- **R1 is a property of the data, not of the model:** it marks a non-causal copy as relevant (S6). The model's own importances (R5) agree with R1 whenever they are informative, before and after the drift, but at most checkpoints the model predicts one label and R5 says nothing.
+- So a valid R1 ranking says which features separate the classes in the recent window. It does not say which features cause the label (S6), and it does not say what the stored rule weights contain (R4 stays on the old features after the drift).
 
 ## 9. Limitations
 
-- Results are exploratory until `protocol-freeze`.
+- Confirmatory or exploratory: see PROTOCOL.md §13 (no freeze tag; approved 3 Dec 2026).
 - The S5 pair is pending a team decision (§3).
 - S5's precision values are averages over clean checkpoints; with k = 1 (F0) precision is simply the share
   of checkpoints where age is ranked first.
 - R5 on `ref` measures a model that predicts at chance, so its importances are close to zero for every
   feature; only `open` is interpreted.
+- R5's informative checkpoints are a minority (40% before the drift, 18.5% after), so its precision there
+  rests on 79 and 37 checkpoints pooled over seeds. The one-label reading of the all-zero checkpoints was
+  checked directly on seeds 0–2 only.

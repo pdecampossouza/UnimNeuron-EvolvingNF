@@ -145,7 +145,7 @@ def sea_stream(n=20000, drift_at=10000, variant_before=0, variant_after=2, drift
 
 
 AGRAWAL_FEATURES = ["salary", "commission", "age", "elevel", "car", "zipcode", "hvalue", "hyears", "loan"]
-# Fixed bounds read from river's generator (agrawal_source.txt = river 0.27.0). Note: commission is 0 or
+# Fixed bounds read from river's generator (data/river_0.27.0_agrawal_source.txt). Note: commission is 0 or
 # U[10k, 85k], and hvalue = (8 - zipcode) * 100k * U[0.5, 1.5], so it lies in [0, 1.2M].
 AGRAWAL_BOUNDS = {"salary": (20000.0, 150000.0), "commission": (0.0, 85000.0), "age": (20.0, 80.0),
                   "elevel": (0.0, 4.0), "car": (1.0, 20.0), "zipcode": (0.0, 8.0), "hvalue": (0.0, 1200000.0),

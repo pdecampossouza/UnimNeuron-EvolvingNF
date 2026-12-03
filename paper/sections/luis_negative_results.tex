@@ -1,0 +1,40 @@
+% Section: Discussion -- Negative results. 
+% For the Limitations / negative-results part of the Discussion (WF2). Needs \input{numbers}.
+
+\subsection{Negative Results}
+\label{sec:negative}
+
+Four results did not come out as expected, or limit claims.
+
+\paragraph{Restabilisation is no different from a placebo}
+The window analysis defined restabilisation as the weighted~$\tau$ between rankings 200 samples apart
+returning above the 10th percentile of its pre-drift values. On S1 and S2 this took \pn{wf5-s1-restab} and
+\pn{wf5-s2-restab} samples after the drift point. The same rule applied to the stationary stream S3, with a
+fake drift at 10{,}000, also ``dropped'' in \pn{wf5-placebo-dropped} of 10 seeds and ``restabilised'' after
+\pn{wf5-placebo-restab} samples on average. Neither drift stream differs from this placebo (Holm
+$p=\pn{wf5-s1-vs-placebo-holm}$ for S1 and $p=\pn{wf5-s2-vs-placebo-holm}$ for S2). The drop itself is real:
+the lowest~$\tau$ after a true drift is lower than under the placebo (S1: Holm $p=\pn{wf5-s1-trough-holm}$).
+With this rule, however, the time to restabilise cannot be told apart from stationary noise, so the top-$k$
+recovery time of SQ2 is the more informative measure of re-orientation.
+
+\paragraph{On Elec2 the no-change baseline beats the model}
+Predicting the previous label reaches \pn{elec2-nochange-acc}\% prequential accuracy on Elec2, against
+\pn{elec2-full-acc}\% for \texttt{open} and \pn{elec2-majority-acc}\% for the majority class. The labels are
+strongly autocorrelated: they compare the price with its own 24-hour moving average. Elec2 therefore
+supports the stability analysis of SQ1 but no accuracy claim. These accuracies come from the WF4 run, which
+keeps the date attribute (Section~\ref{sec:streams}).
+
+\paragraph{R1 marks a non-causal copy as relevant}
+A feature that only copies a relevant one, with a little noise, enters R1's top 3 at
+\pn{sq3-s6-copy-share}\% of the checkpoints (S6). The statistic scores each feature on its own, so it cannot
+separate a cause of the label from a feature correlated with that cause. The effect is limited to
+near-duplicates: at noise sd 0.06 the share is \pn{sq3-sweep-006-share}\%, and at 0.12 it is
+\pn{sq3-sweep-012-share}\% (Section~\ref{sec:res-sq3}).
+
+\paragraph{The published configuration does not learn on the streams}
+The reference configuration (\texttt{ref}, at most five rules) scores \pn{ref-s1-acc}\% on S1, against a
+majority-class rate of \pn{majority-s1}\%. In the learnability pilot its margin over the majority class was at
+most \pn{pilot-ref-max-margin}~pp on every stream. With the cap in place, a newly created rule is the least
+supported one and is deleted at once, so no rule created after the first hundred or so samples survives
+(Supplementary Material). All
+accuracy-based results therefore use \texttt{open}, which removes the cap and changes nothing else.

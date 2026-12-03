@@ -4,7 +4,7 @@ Author: Bruno Henriques. Revised by Luis Soeiro (23 Nov 2026) after the PR #5 re
 are listed in [Revision notes](#revision-notes).
 Research question: SQ2 — How quickly does feature relevance recover after drift?
 
-All results here are **exploratory** until the team tags `protocol-freeze` (PROTOCOL.md §13).
+No `protocol-freeze` tag was made; the team approved the protocol and its deviations on 3 Dec 2026, after the results were known (PROTOCOL.md header, §13 and §14 say which results are confirmatory).
 
 ## 1. Implementation
 
@@ -173,7 +173,7 @@ the one-checkpoint floor.
 
 - Censored values are lower bounds, not recovery times; recovered counts are always reported.
 - With 10 seeds the smallest two-sided Wilcoxon p is 0.002.
-- Results are exploratory until `protocol-freeze`.
+- Confirmatory or exploratory: see PROTOCOL.md §13 (no freeze tag; approved 3 Dec 2026).
 
 ## 8. Implementation Risks and Mitigation
 

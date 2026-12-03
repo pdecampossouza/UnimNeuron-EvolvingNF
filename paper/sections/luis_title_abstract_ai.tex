@@ -1,0 +1,49 @@
+% Title, Abstract and AI-use statement (Luis, 2 Dec 2026). Needs \input{numbers}.
+% Abstract written last, from the final Results/Discussion (guide §13.2 item 1: question, method, evaluation,
+% main finding). Every number is a \pn{key}. IEEEtran: \title{} in the preamble, the abstract right after
+% \maketitle, the AI-use statement as an unnumbered section before the References (guide §12.3).
+
+% ---------------------------------------------------------------- Title
+% Main proposal:
+\title{Identified but Not Incorporated: Feature-Relevance Drift in an Evolving Neuro-Fuzzy Classifier}
+% Alternatives (same content, different emphasis):
+%   Fast to Notice, Slow to Use: How UnimNeuron's Feature Relevance Responds to Concept Drift
+%   Do the Feature Weights of an Evolving Neuro-Fuzzy Model Explain It After Drift? A Study of UnimNeuron
+
+% ---------------------------------------------------------------- Abstract
+\begin{abstract}
+Evolving neuro-fuzzy models are often called interpretable because each rule stores a weight per feature.
+We ask whether the class-separability feature relevance of UnimNeuron stays stable when nothing changes,
+re-orients to the truly relevant features after drift, and reflects the features the model relies on. We read
+five relevance vectors from the unmodified model (a global window, recursive and per-rule local estimates, the
+weights stored in the rules, and permutation importance) on synthetic streams whose relevant features are known
+at every step, under abrupt and gradual relevance drift, against stationary, shuffled and shuffled-weight
+controls, and on the Elec2 stream (10 seeds; protocol and logged deviations in the code archive). The global relevance is stable inside a
+concept and identifies the new relevant features \pn{sq2-s1-rec} samples after an abrupt drift, but this time is set
+by its 200-sample window, not by the model. Shuffling the stored weights lowers accuracy by
+\pn{sq4-s2-shuf-loss}--\pn{sq4-s3-shuf-loss} percentage points in every seed, so the model uses them; yet they are
+copied once at rule creation and never revised. After the drift they keep ranking the old features first in all
+10 seeds, rules born after the drift hold only \pn{s1-support-after}\% of the support, and accuracy recovers in
+\pn{sq2-s1-acc-recovered} of 10 seeds. Relevance is identified quickly but incorporated slowly or not at all. We also
+document that the published configuration stays at chance because its rule cap deletes almost every new rule.
+\end{abstract}
+
+\begin{IEEEkeywords}
+data streams, concept drift, evolving fuzzy systems, feature relevance, interpretability, neuro-fuzzy models
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------- AI-use statement (unnumbered, before References)
+% Every claim below is backed by a file in the code archive (AI_USE.md, CONTRIBUTIONS.md, tests/,
+% paper/make_numbers.py, paper/references_*_verification.md). Changed 3 Dec: "no number typed by hand" was not
+% true for the Figure 3 subsection, which now uses \pn keys too.
+\section*{Use of Generative AI}
+We used three generative AI assistants: Claude (Anthropic), ChatGPT (OpenAI) and Codex (OpenAI). They helped to
+write and refactor analysis code and tests, to check statistical procedures, and to draft and shorten text.
+AI-assisted code was reviewed and run locally by the member who committed it, and it is covered by the
+repository's tests, which check that the logging code leaves the model's predictions unchanged and that the
+saved results are reproduced. Every result number in this paper is generated from the committed result files by
+\texttt{paper/make\_numbers.py}; only design constants (stream length, window sizes, seeds) are typed. References
+were checked by the authors against the publisher or a library record; the checks are listed in the code
+archive. The research question, the hypotheses and the protocol were written by the team before the
+confirmatory runs, with AI assistance for drafting and checking their wording. \texttt{AI\_USE.md} in the code
+archive lists, per member and task, the assistance recorded in the contribution log.

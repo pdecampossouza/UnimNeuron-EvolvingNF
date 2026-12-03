@@ -158,6 +158,7 @@ add("sq2-win-trend-p", q2["window_study"]["trend"]["p"], "p", J2, "Page trend te
 for s, name in (("s1", "s1_gauss_abrupt"), ("s2", "s2_gauss_gradual")):
     a = one(D2, stream=name, variant="open", metric="acc/drop/drift1")
     add(f"sq2-{s}-acc-drop", a["mean"], F2, D2, f"{s.upper()} `open`: accuracy drop after the drift (to the trough)")
+    add(f"sq2-{s}-acc-drop-pp", a["mean"], "pct", D2, f"{s.upper()} `open`: same drop in percentage points")
     r = one(D2, stream=name, variant="open", metric="acc/recovery_censored/drift1")
     add(f"sq2-{s}-acc-recovered", r["recovered"], "int", D2, f"{s.upper()} `open`: seeds whose accuracy recovered (of 10)")
     r4 = one(D2, stream=name, variant="open", metric="recovery_censored/A/drift1")
@@ -165,6 +166,72 @@ for s, name in (("s1", "s1_gauss_abrupt"), ("s2", "s2_gauss_gradual")):
 c = starts(C2, "comparison", "s1_gauss_abrupt/open: R1 vs accuracy recovery")
 add("sq2-rank-before-acc-p", c["wilcoxon_p"], "p", C2, "S1 `open`: R1 recovers before accuracy, Wilcoxon p")
 add("sq2-rank-before-acc-holm", c["holm_p"], "p", C2, "same, Holm p")
+
+DS = "results_wf2/sq2_delta_sweep.csv"           # R1 only, recomputed from the data (wf2_drift_validity/r1_delta_sweep.py)
+for d in ("0.1", "0.2", "0.3", "0.4", "0.5"):
+    r = one(DS, delta=d, seed=-1)
+    add(f"sq2-delta{d.replace('.', '')}-rec", r["recovery"], "int", DS, f"S1 R1 recovery with class-mean gap delta = {d}, samples (10 seeds)")
+    add(f"sq2-delta{d.replace('.', '')}-rec-sd", r["sd"], "int", DS, f"same, SD")
+
+# ---------------------------------------------------------------- S1 `open`: rule support, persisting gap, one rule
+section("S1 `open`: rule support and the accuracy gap (interpretability, discussion)")
+SU = "results_wf2/statistics/s1_open_support.csv"   # wf2_drift_validity/s1_rule_support.py
+m = one(SU, seed=-1)
+add("s1-rules-end", m["rules_end"], F1, SU, "S1 `open`: rules alive at 20,000 (mean)")
+add("s1-rules-born-after", m["rules_born_after"], F1, SU, "S1 `open`: of those, rules born after the drift (mean)")
+add("s1-support-after", m["support_share_after"], "pct0", SU, "S1 `open`: share of total support held by rules born after the drift, at 20,000, %")
+add("s1-support-after-sd", m["support_share_after_sd"], "pct0", SU, "same, SD in percentage points")
+add("s1-support-after-min", min(float(r["support_share_after"]) for r in rows(SU) if r["seed"] != "-1"), "pct0", SU, "same, lowest seed, %")
+add("s1-support-after-max", max(float(r["support_share_after"]) for r in rows(SU) if r["seed"] != "-1"), "pct0", SU, "same, highest seed, %")
+add("s1-acc-ref", m["acc_ref"], F2, SU, "S1 `open`: pre-drift reference accuracy (500-sample windows over (9,000, 10,000])")
+add("s1-gap-last5000", m["gap_last5000"], F2, SU, "S1 `open`: reference minus mean window accuracy over the last 5,000 samples")
+add("s1-gap-last5000-sd", m["gap_last5000_sd"], F2, SU, "same, SD")
+add("s1-gap-last1000", m["gap_last1000"], F2, SU, "S1 `open`: reference minus mean window accuracy over the last 1,000 samples")
+add("s1-gap-last5000-pp", m["gap_last5000"], "pct", SU, "S1 `open`: gap over the last 5,000 samples, percentage points")
+add("s1-gap-last5000-sd-pp", m["gap_last5000_sd"], "pct", SU, "same, SD in percentage points")
+add("s1-gap-last1000-pp", m["gap_last1000"], "pct", SU, "S1 `open`: gap over the last 1,000 samples, percentage points")
+AR = "wf1_adaptation/recovery_by_seed.csv"
+acc = [r for r in rows(AR) if r["measure"] == "Accuracy" and r["recovered"] == "True"]
+add("s1-acc-rec-min", min(float(r["recovery_time"]) for r in acc), "int", AR, "S1 `open`: earliest observed accuracy recovery, samples after the drift")
+add("s1-acc-rec-max", max(float(r["recovery_time"]) for r in acc), "int", AR, "S1 `open`: latest observed accuracy recovery, samples after the drift")
+AS = "wf1_adaptation/summary.json"                  # Figure 3 (WF1, Bruno): recovery of R1, R3, R4 and accuracy
+fs = js(AS)
+# Figure 3 and the SQ2/WF3 keys come from different scripts; they must describe the same runs.
+assert fs["R1"]["recovered"] == int(q2["recovered"]) and round(fs["R1"]["observed_recovery"]["mean"]) == round(float(q2["mean"])), "Figure 3 R1 != SQ2"
+assert fs["Accuracy"]["recovered"] == int(one(D2, stream="s1_gauss_abrupt", variant="open", metric="acc/recovery_censored/drift1")["recovered"]), "Figure 3 accuracy != SQ2"
+add("fig3-r3-recovered", fs["R3"]["recovered"], "int", AS, "S1 `open`: seeds whose R3 recovered (of 10)")
+add("s1-acc-censored", fs["Accuracy"]["censored"], "int", AS, "S1 `open`: seeds whose accuracy was right-censored at 10,000 samples after the drift")
+add("s1-acc-rec-mean", fs["Accuracy"]["observed_recovery"]["mean"], "int", AS, "S1 `open`: mean accuracy recovery time among the seeds that recovered, samples")
+add("s1-acc-rec-sd", fs["Accuracy"]["observed_recovery"]["sd"], "int", AS, "same, sample SD")
+EX = "results_wf2/statistics/s1_rule_example.csv"
+for t in ("10000", "20000"):
+    for what, uid, tag in (("R1 (global window)", "", "g"), ("R4 (support-weighted mean of w)", "", "a"), ("stored rule weights w", "51", "r51"), ("stored rule weights w", "75", "r75")):
+        hit = [r for r in rows(EX) if r["t"] == t and r["what"] == what and r["uid"] == uid]
+        if not hit:
+            continue
+        r = hit[0]
+        for j in range(10):
+            add(f"ex-{tag}-{t[:2]}k-x{j}", r[f"x{j}"], F2, EX, f"seed 0, t = {t}: {what} {uid}, feature x{j}")
+        if uid:
+            add(f"ex-{tag}-{t[:2]}k-support", r["support"], "int", EX, f"seed 0, t = {t}: support of rule {uid}")
+            add(f"ex-{tag}-birth", r["birth_t"], "int", EX, f"birth time of rule {uid}") if t == "20000" else None
+
+RX = "results_wf2/statistics/s1_rule_export.csv"   # wf2_drift_validity/export_rule_example.py (rerun of seed 0)
+for r in rows(RX):
+    tag = f"rx-r{r['uid']}-{r['t'][:2]}k"
+    add(f"{tag}-support", r["support"], "int", RX, f"rule {r['uid']} at t = {r['t']}: support")
+    add(f"{tag}-sigma", r["sigma"], F2, RX, f"rule {r['uid']} at t = {r['t']}: width sigma")
+    add(f"{tag}-p1", r["p_class1"], F2, RX, f"rule {r['uid']} at t = {r['t']}: P(y = 1) in the consequent")
+    for j in range(10):
+        add(f"{tag}-c{j}", r[f"c{j}"], F2, RX, f"rule {r['uid']} at t = {r['t']}: centre on x{j}")
+
+R51 = "wf3_relevance/evidence/rule_51.csv"         # WF3 (João): rule 51's own local window (R3), seed 0
+r = one(R51, uid=51)
+for half, col in (("first", "first_weights"), ("last", "last_weights")):
+    for j, v in enumerate(r[col].split()):
+        add(f"ex-r51-r3-{half}-x{j}", v, F2, R51, f"rule 51, R3 on its {half} valid local window, feature x{j}")
+add("ex-r51-r3-last-start", r["last_start_sample"], "int", R51, "rule 51: first sample of its last local window")
+add("ex-r51-r3-last-end", r["last_end_sample"], "int", R51, "rule 51: last sample of its last local window")
 
 # ---------------------------------------------------------------- SQ3
 section("SQ3 validity (WF2)")
@@ -225,7 +292,7 @@ for half, tag in (("first", "before"), ("second", "after")):
     add(f"sq3-r5-inf-n-{tag}", r["informative_checkpoints"], "int", R5, f"number of those checkpoints, {half} half (10 seeds pooled)")
 
 # ---------------------------------------------------------------- SQ4
-section("SQ4 information content (rerun on protocol streams, 30 Nov)")
+section("SQ4 information content (Diogo's rerun on protocol streams, `make_sq4_protocol.py`; S1/S2 split at 10,000; t-based 95% CI)")
 S4S = "wf4_baseline_q4/results_protocol/sq4_summary.csv"
 S4T = "wf4_baseline_q4/results_protocol/sq4_tests.csv"
 for k in ("S1", "S2", "S3"):
@@ -248,15 +315,99 @@ for k in ("S1", "S2", "S3"):
             t = one(S4T, stream=k, comparison=f"FULL - {mode}", part=part)
             add(f"sq4-{s}-{tag}-loss-{part}", t["loss_mean_pp"], F2, S4T, f"{k} FULL − {mode}, {part} the drift (S3: halves), pp")
 
+PR = "wf4_baseline_q4/results_protocol_per_rule/sq4_tests.csv"   # sensitivity: one permutation per rule (sq4_protocol.py)
+for k in ("S1", "S2", "S3"):
+    add(f"sq4-{k.lower()}-shuf-loss-perrule", one(PR, stream=k, comparison="FULL - SHUFFLED_W", part="whole")["loss_mean_pp"], F2, PR,
+        f"{k} FULL − SHUFFLED_W with one permutation per rule (sensitivity), pp")
+
+# ---------------------------------------------------------------- WF4 (Diogo): SQ4 extras, structure, reproduction, INC
+# Keys used by Diogo's sections (SQ4, baselines, reproducibility, structure). Reads only committed files:
+# ref meta.json in results_wf2/ (S1, S2) and results_wf5/ (S3); results_wf0/sq4_protocol_runs_v2.csv (open);
+# wf4_baseline_q4/results_protocol/*.csv (SQ4, reproduction); wf4_baseline_q4/results/wf4_runs.csv (exploratory INC).
+section("WF4 patch: SQ4 extras, structure, reproduction, exploratory INC")
+_mean = lambda xs: sum(xs) / len(xs)
+
+# ---- SQ4 extras
+T4 = "wf4_baseline_q4/results_protocol/trivial.csv"
+_tr = rows(T4)
+add("sq4-majority-prequential", 100 * _mean([float(r["majority_prequential"]) for r in _tr]), F2, T4,
+    "causal MajorityClass accuracy, mean of the 30 S1-S3 x seed runs, %")
+add("sq4-nochange", 100 * _mean([float(r["nochange"]) for r in _tr]), F2, T4,
+    "NoChange accuracy, mean of the 30 S1-S3 x seed runs, %")
+_w = one(S4T, stream="S1", comparison="FULL - SHUFFLED_W", part="whole")
+add("sq4-s1-shuf-rb", _w["r_rb"], F2, S4T, "S1 FULL vs SHUFFLED_W, matched-pairs rank-biserial")
+add("sq4-s1-shuf-holm-exact", _w["p_holm"], "{:.5f}", S4T, "S1 FULL vs SHUFFLED_W, Holm p, five decimals")
+for _s in ("s1", "s2"):
+    _a = one(S4T, stream=_s.upper(), comparison="FULL - SHUFFLED_W", part="after")
+    add(f"sq4-{_s}-shuf-seeds-after", _a["seeds_full_higher"], "int", S4T, f"{_s.upper()} seeds with FULL > SHUFFLED_W, second half (of 10)")
+for _part in ("before", "after"):
+    add(f"sq4-drift-shuf-loss-{_part}-rounded",
+        round(_mean([float(one(S4T, stream=k, comparison="FULL - SHUFFLED_W", part=_part)["loss_mean_pp"]) for k in ("S1", "S2")])),
+        "int", S4T, f"FULL - SHUFFLED_W, mean of S1 and S2, {_part} half, pp, rounded")
+
+# ---- structure: ref (WF2 S1-S2, WF5 S3) and open (SQ4 runner)
+_metas = sorted(list((ROOT / "results_wf2").glob("s[12]_*/ref/seed_*/meta.json")) + list((ROOT / "results_wf5").glob("s3_*/ref/seed_*/meta.json")))
+assert len(_metas) == 30, f"esperados 30 meta.json do ref, encontrados {len(_metas)}"
+_m = [json.loads(p.read_text(encoding="utf-8")) for p in _metas]
+_ev = [x["rule_events_final"] for x in _m]
+MS = "results_wf2/*/ref and results_wf5/*/ref, meta.json (30 runs)"
+add("struct-ref-created", _mean([e["ev_created"] for e in _ev]), "{:,.1f}", MS, "ref: rules created per run (exact events)")
+add("struct-ref-removed", _mean([e["ev_pruned"] for e in _ev]), "{:,.1f}", MS, "ref: rules pruned per run")
+add("struct-ref-merged", _mean([e["ev_merged"] for e in _ev]), "int", MS, "ref: merges per run")
+add("struct-ref-created-pct", 100 * _mean([e["ev_created"] for e in _ev]) / 20000, F2, MS, "ref: % of observations that create a rule")
+add("struct-ref-newborn-pruned-pct", 100 * sum(e["ev_newborn_pruned"] for e in _ev) / sum(e["ev_pruned"] for e in _ev), F2, MS,
+    "ref: % of prunings that remove a newly created rule")
+add("struct-ref-ms-logged", _mean([x["proc_time_s"] / x["n"] * 1000 for x in _m]), F2, MS, "ref: ms per observation, INCLUDING relevance logging")
+add("struct-ref-log-share", 100 * _mean([x["log_time_s"] / x["proc_time_s"] for x in _m]), F1, MS, "ref: logging share of processing time, %")
+V2 = "results_wf0/sq4_protocol_runs_v2.csv"
+_full = [r for r in rows(V2) if r["variant"] == "FULL"]
+assert len(_full) == 30
+add("struct-open-rules", _mean([float(r["rules_final"]) for r in _full]), F1, V2, "open: final rules, S1-S3 pooled (mean)")
+add("struct-open-rules-min", min(float(r["rules_final"]) for r in _full), "int", V2, "open: fewest final rules")
+add("struct-open-rules-max", max(float(r["rules_final"]) for r in _full), "int", V2, "open: most final rules")
+add("struct-open-ms-sq4", _mean([float(r["ms_per_sample"]) for r in _full]), F2, V2, "open: ms per observation in the SQ4 runner (no logging)")
+
+# ---- reproduction at N = 20,000
+R4 = "wf4_baseline_q4/results_protocol/repro_agrawal.csv"
+for _tag, _name in (("agrawal", "Agrawal_synth"), ("cdrift", "ConceptDrift_Agrawal")):
+    _r = one(R4, dataset=_name)
+    add(f"repro-{_tag}-ours", _r["ours_final"], F3, R4, f"{_name} final accuracy, ours")
+    add(f"repro-{_tag}-published", _r["published_final"], F3, R4, f"{_name} final accuracy, published")
+
+# ---- exploratory INC memory (supplementary only)
+W4 = "wf4_baseline_q4/results/wf4_runs.csv"
+_pk = {}
+for _r in rows(W4):
+    if _r["peak_mem_kb"] not in ("", "nan", "NaN"):
+        _pk.setdefault(_r["variant"], []).append(float(_r["peak_mem_kb"]))
+_inc = {v: _mean(x) for v, x in _pk.items() if v.startswith("INC_")}
+assert len(_pk["FULL"]) == 5 and len(_inc) == 3
+add("inc-full-peak", _mean(_pk["FULL"]), F2, W4, "FULL: mean tracemalloc peak, KB (5 observations)")
+add("inc-peak-min", min(_inc.values()), F2, W4, "INC variants: lowest mean peak, KB")
+add("inc-peak-max", max(_inc.values()), F2, W4, "INC variants: highest mean peak, KB")
+add("inc-reduction-rounded", round(100 * (1 - _mean(list(_inc.values())) / _mean(_pk["FULL"]))), "int", W4, "INC vs FULL, average memory reduction, %")
+
 # ---------------------------------------------------------------- WF3: local relevance (H3, H6)
 section("WF3 local relevance (H3, H6)")
 H6 = "wf3_relevance/evidence/h6_open.csv"
 r3 = [float(r["R3_mean_recovery"]) for r in rows(H6) if r["R3_mean_recovered"] == "True"]
 m3 = sum(r3) / len(r3)
+assert len(r3) == fs["R3"]["recovered"] and round(m3) == round(fs["R3"]["observed_recovery"]["mean"]), "Figure 3 R3 != WF3"
+assert sum(r["R4_recovered"] == "False" for r in rows(H6)) == fs["R4"]["censored"], "Figure 3 R4 != WF3"
 add("wf3-r3-rec", m3, "int", H6, "S1 `open`: R3 (weighted mean of local scores) recovery, samples")
 add("wf3-r3-rec-sd", math.sqrt(sum((x - m3) ** 2 for x in r3) / (len(r3) - 1)), "int", H6, "same, SD")
 add("wf3-r4-censored", sum(r["R4_recovered"] == "False" for r in rows(H6)), "int", H6, "S1 `open`: seeds where R4 never recovered (of 10)")
 add("wf3-r4-censor-limit", rows(H6)[0]["R4_censor_limit"], "int", H6, "R4 censoring limit, samples after the drift")
+RR = "wf3_relevance/evidence/ranking_recovery.csv"
+for lam, tag in (("0.99", "099"), ("0.995", "0995"), ("1.0", "1")):
+    v = [r for r in rows(RR) if r["stream"] == "s1_gauss_abrupt" and r["variant"] == "open" and r["method"] == f"R2_{lam}"]
+    ok = [float(r["recovery"]) for r in v if r["recovered"] == "True"]
+    add(f"wf3-r2-{tag}-recovered", len(ok), "int", RR, f"S1 `open`: seeds where R2 (lambda = {lam}) recovered (of 10)")
+    if ok:
+        add(f"wf3-r2-{tag}-rec", sum(ok) / len(ok), "int", RR, f"S1 `open`: R2 (lambda = {lam}) recovery, samples (recovered seeds)")
+WR = "wf3_relevance/evidence/runs.csv"
+cov = [float(r["coverage_pct"]) for r in rows(WR) if r["stream"] == "s1_gauss_abrupt" and r["variant"] == "open"]
+add("wf3-r3-coverage", sum(cov) / len(cov) / 100, "pct0", WR, "S1 `open`: mean R3 coverage (active rules with a valid local window), %")
 H3 = "wf3_relevance/evidence/h3_summary.csv"
 for variant in ("open", "ref"):
     add(f"wf3-s3-{variant}-r3-jac", one(H3, stream="s3_gauss_stationary", variant=variant, segment="0", method="R3")["mean_jaccard"],
@@ -313,10 +464,18 @@ def table1():
     ]
 
 
+def inputs_commit():
+    """Last commit that changed any input file (not this script, which would never reach a fixed point), so rerunning at a later commit with the same inputs
+    rewrites paper_numbers.md byte for byte (reproduce.py --stage check expects a clean `git status`)."""
+    paths = sorted({e["source"] for e in ENTRIES if (ROOT / e["source"]).exists()})
+    out = subprocess.run(["git", "log", "-1", "--format=%h", "--", *paths], cwd=ROOT, capture_output=True, text=True)
+    return out.stdout.strip() or "unknown (no git history)"
+
+
 def main():
-    git = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    git = inputs_commit()
     L = ["# Paper numbers", "",
-         f"Generated by `paper/make_numbers.py` from the result files at commit {git} (plus any uncommitted results). "
+         f"Generated by `paper/make_numbers.py`; its inputs were last changed at commit {git} (plus any uncommitted results). "
          "Do not edit by hand: change the script or rerun the experiment, then rerun the script. In LaTeX use `\\pn{key}`.", "",
          "## Table 1", ""] + table1()
     for sec in SECTIONS:

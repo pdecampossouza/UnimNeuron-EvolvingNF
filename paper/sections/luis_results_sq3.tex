@@ -1,0 +1,79 @@
+% Section: Results -- SQ3 validity.
+% Needs \input{numbers}. Every result number is \pn{key}; see paper/paper_numbers.md for the source file.
+% S5 PAIR: written with F0 -> F6 as the main pair (the frozen rule) and F2 -> F6 as sensitivity.
+
+\subsection{SQ3: Do the Weights Rank the Relevant Features First?}
+\label{sec:res-sq3}
+
+\paragraph{Mean-shift relevance}
+On S1, R1 ranks exactly the three relevant features first at every clean checkpoint, before and after the
+drift, in all \pn{sq3-s1-r1-prec-seeds} seeds (top-3 precision \pn{sq3-s1-r1-prec}, ROC-AUC
+\pn{sq3-s1-r1-auc}; Table~\ref{tab:sq3}). R1 is the same for \texttt{ref} and \texttt{open}, because it is
+computed from the data window and not from the rules. The gradual stream S2 gives the same result after the
+transition (\pn{sq3-s2-r1-prec-after}), and so does the SEA control S4 (\pn{sq3-s4-r1-prec}).
+
+The weights the rules actually store (R4) behave differently. In \texttt{open}, R4 is fully valid before the
+drift (\pn{sq3-s1-r4-open-before}) and never ranks any of the new features in its top 3 after it
+(\pn{sq3-s1-r4-open-after}, every seed). In \texttt{ref}, R4 is \pn{sq3-s1-r4-ref-before}~$\pm$~\pn{sq3-s1-r4-ref-before-sd}
+even before the drift: the rule cap deletes newly created rules, so most seeds keep the uniform initial
+weights.
+
+\begin{table}[t]
+\centering
+\caption{Top-3 precision on S1 (\texttt{open}, clean checkpoints, 10 seeds). Chance is 0.30.
+R5$^{*}$ excludes the checkpoints where the model predicts one label for the whole window.}
+\label{tab:sq3}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Measure & Before drift & After drift \\
+\midrule
+R1 global window & \pn{sq3-s1-r1-prec} & \pn{sq3-s1-r1-prec} \\
+R4 stored rule weights & \pn{sq3-s1-r4-open-before} & \pn{sq3-s1-r4-open-after} \\
+R5 permutation importance, all checkpoints & \pn{sq3-r5-before} & \pn{sq3-r5-after} \\
+\quad one-label checkpoints (\%) & \pn{sq3-r5-onelabel-before} & \pn{sq3-r5-onelabel-after} \\
+R5$^{*}$ other checkpoints & \pn{sq3-r5-inf-prec-before} (\pn{sq3-r5-inf-n-before}) & \pn{sq3-r5-inf-prec-after} (\pn{sq3-r5-inf-n-after}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the model uses}
+Permutation importance (R5) asks the model itself: every 500 samples it measures how much accuracy on the
+last 200 samples drops when one feature is shuffled. Averaged over all clean checkpoints, its top-3 precision
+is \pn{sq3-r5-before} before and \pn{sq3-r5-after} after the drift. These averages mix two kinds of checkpoint.
+At \pn{sq3-r5-onelabel-before}\% of the checkpoints before the drift and \pn{sq3-r5-onelabel-after}\% after it,
+\texttt{open} predicts the same label for all 200 samples. No permutation can then change a prediction, R5 is
+zero for every feature, and its ranking is a chance-level tie. At the other checkpoints R5's top three are the
+true features: \pn{sq3-r5-inf-prec-before} before the drift (\pn{sq3-r5-inf-n-before} checkpoints pooled over
+seeds) and \pn{sq3-r5-inf-prec-after} after it (\pn{sq3-r5-inf-n-after}). So after the drift the model does use
+$x_5$--$x_7$ whenever its prediction depends on the input, while the weights stored in its rules (R4) still
+rank $x_0$--$x_2$ first.
+
+\paragraph{Relevance that is not a class-mean difference}
+% [S5] main pair F0 -> F6
+On the Agrawal pair S5, R1 is above chance but never perfect: top-1 precision \pn{sq3-s5-f0-prec}~$\pm$~\pn{sq3-s5-f0-prec-sd}
+on F0 (relevant: age; chance 0.11) and top-3 precision \pn{sq3-s5-f6-prec}~$\pm$~\pn{sq3-s5-f6-prec-sd} on F6
+(chance 0.33), with no seed reaching 1. The oracle check, which applies R1's formula to 100{,}000 stationary
+samples per function, explains the F0 result. On 100{,}000 samples R1 does rank age first
+(\pn{sq3-oracle-f0-prec}). This happens only because the generator draws age as an integer from 20 to 80,
+which leaves a small gap between the class means. On 200-sample windows age is ranked first in only
+\pn{sq3-oracle-f0-win}\% of windows. F0 therefore fails through a noisy window, not because the statistic
+cannot see it. The functions whose labels depend on interactions between features (F1, F3, F5) are not
+detected even on 100{,}000 samples (oracle precision \pn{sq3-oracle-f1-prec}, \pn{sq3-oracle-f3-prec},
+\pn{sq3-oracle-f5-prec}).
+% [S5] sensitivity pair F2 -> F6
+The sensitivity pair F2 $\to$ F6 gives the same picture (F2: \pn{sq3-s5b-f2-prec}~$\pm$~\pn{sq3-s5b-f2-prec-sd}),
+so the choice of pair does not change the conclusion.
+
+\paragraph{A correlated but non-causal feature}
+In S6 a noisy copy of $x_0$ (noise sd 0.02) is added to S1. R1 cannot tell the copy from a relevant feature.
+The copy is in R1's top 3 at \pn{sq3-s6-copy-share}\% of the clean checkpoints before the drift, and precision
+falls from \pn{sq3-s1-r1-prec} to \pn{sq3-s6-r1-prec}~$\pm$~\pn{sq3-s6-r1-prec-sd} on otherwise identical data
+(lower in every seed; Wilcoxon $p=\pn{sq3-s6-p}$, Holm $p=\pn{sq3-s6-holm}$). A noise sweep shows that this
+needs a near-duplicate: the copy's share falls to \pn{sq3-sweep-006-share}\% at noise sd 0.06 (correlation with
+$x_0$ \pn{sq3-sweep-006-corr}) and to \pn{sq3-sweep-012-share}\% at sd 0.12 (correlation \pn{sq3-sweep-012-corr}).
+
+\paragraph{Summary}
+R1 is valid when relevance shows up as a difference between class means, and it re-orients to the new
+features after a drift. It describes the recent data, not the model. It marks a correlated copy as relevant,
+it misses relevance carried by feature interactions, and after a drift it disagrees with the weights stored
+in the rules, even though the model's input-dependent predictions already follow the new features.

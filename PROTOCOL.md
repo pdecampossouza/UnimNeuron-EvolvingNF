@@ -1,9 +1,13 @@
 # T17 Protocol: feature-relevance stability in UnimNeuron
 
 **Group 17 · Theme 17 (Track D: interpretability and structural explanation)**
-**Status: DRAFT for team approval (kick-off, Fri 20 Nov 2026).** The protocol is frozen when the team tags the
-approved commit `protocol-freeze`. After that, every change goes into [§14 Deviations](#14-deviations) with a
-date and a reason. Nothing here may be changed because of a result.
+**Status: approved by the team on 3 Dec 2026, after the results were known.** The draft was written at the
+kick-off (commit `441bbbb`, 20 Nov 2026; protocol configs and the learnability pilot in `ba76bca`, the same day).
+The plan was to freeze it by tagging the approved commit `protocol-freeze`; **that tag was never created**. The
+first protocol runs were committed on 21–22 Nov. Every change after the draft is in
+[§14 Deviations](#14-deviations), with the date it was made or logged and whether results were already known. The
+team approved the protocol and all §14 rows together on 3 Dec 2026. Nothing here may be changed because of a
+result.
 
 ---
 
@@ -39,21 +43,21 @@ Negative or inconclusive results are valid findings if the protocol is followed.
 
 ## 2. What the baseline does (read from the code)
 
-Facts that the protocol depends on. Line numbers refer to the unmodified baseline.
+Facts that the protocol depends on. Line numbers of `ENF_UnimNeuron_Safe.py` are those of the upstream file, which is byte-identical in this repository (`tests/test_baseline_unchanged.py`); those of `exp_sota_comparison.py` are those of the repository version (one guarded import, `docs/baseline_vs_upstream.diff`).
 
-- **Global weights** `current_feature_weights` ([ENF_UnimNeuron_Safe.py:87](ENF_UnimNeuron_Safe.py)): a
+- **Global weights** `current_feature_weights` ([ENF_UnimNeuron_Safe.py:85](ENF_UnimNeuron_Safe.py)): a
   between/within-class variance ratio per feature over the **last 200 samples**, recomputed when
-  `K % 50 == 0` (line 279), floored at 0.2 and scaled so the maximum is 1 (lines 115–116). They depend only on the
+  `K % 50 == 0` (line 277), floored at 0.2 and scaled so the maximum is 1 (lines 113–114). They depend only on the
   data, not on the model state.
-- **Rule weights** `rule.w` are a copy of the global weights when the rule is created (line 286) and change only
+- **Rule weights** `rule.w` are a copy of the global weights when the rule is created (line 283) and change only
   when rules merge.
 - **The rule cap freezes the rule base.** With `max_rules=5`, a new rule has support 1 and is the one pruned
-  (`argmin(support)`, line 295). Measured with `RuleEventCounter` on configs/mve.json (20,000 samples, seeds
+  (`argmin(support)`, line 292). Measured with `RuleEventCounter` on configs/mve.json (20,000 samples, seeds
   0–2): about 19,800 rules created per run, of which **99.9 % were pruned in the same step**. Merging
   never fires (`min_rules_for_merge=5`). The surviving rules are created in the first ~20 samples with uniform
   weights `1/d`.
 - `safe_threshold`, `min_firing_for_update` and `drift_sensitivity`, passed by the baseline scripts, are
-  **ignored** (`**kwargs`, line 167). The configs keep them to mirror the baseline exactly.
+  **ignored** (`**kwargs`, line 165). The configs keep them to mirror the baseline exactly.
 - The model is **deterministic** (`self.rng` is never used): seeds only change the stream.
 - The baseline's `min_max_scale` ([exp_sota_comparison.py:398](exp_sota_comparison.py)) uses the whole stream:
   **future-information leakage**. Not used here (§8).
@@ -188,7 +192,7 @@ fixed before the pilot ran ([experiments/pilot_learnability.py](experiments/pilo
 | NO_W (WF4) | weights set to 1 after every `partial_fit` (as `exp_ablation.py`) | tests weight *scale* + information together |
 | SHUFFLED_W (WF4) | the weights in a fixed random order: one derangement per run, drawn from a separate RNG seeded with the run's seed (no feature keeps its own weight), applied when rules are created, updated and merged (`wf4_baseline_q4/wrappers.py`) | same scale, no information → SQ4 primary |
 
-Ablations are wrappers around the unmodified model. The baseline files are never edited.
+Ablations are wrappers around the unmodified model. The model files are byte-identical to upstream commit `46332f7` (`tests/test_baseline_unchanged.py`). The only change to a baseline file is the guarded optional import in `exp_sota_comparison.py`, needed to run it (`docs/baseline_vs_upstream.diff`). Explanatory comments and one docstring that WF3 had added to `ENF_UnimNeuron_Safe.py` (commit `038f2ed`, no code change) were removed on 3 Dec (§14).
 
 ## 10. Drift ground truth, recovery and censoring
 
@@ -238,10 +242,10 @@ Ablations are wrappers around the unmodified model. The baseline files are never
 - R5 permutation importance is a model-based cross-check (Could).
 - SHUFFLED_W tests whether the information in the weights matters for prediction.
 
-## 13. Pre-registration status (what was seen before the freeze)
+## 13. Pre-registration status (what was seen before the protocol was written)
 
 To be stated in the report. These results are **exploratory**; confirmatory results come only from
-`configs/protocol/` with seeds 0–9 after the tag.
+`configs/protocol/` with seeds 0–9, run after the protocol draft of 20 Nov (no `protocol-freeze` tag was made).
 - `results_relevance/mve` and `results_relevance/stationary_control` (Minês, 19 Nov, `ref`, seeds 0–2,
   uniform-sum stream):
   - R1 top-3 precision 1.0 in both segments; ranking recovery 150 samples in every seed.
@@ -266,18 +270,29 @@ To be stated in the report. These results are **exploratory**; confirmatory resu
 
 | Date | Section | Change | Reason | Approved by |
 |---|---|---|---|---|
-| 23 Nov (pre-freeze) | §10 | Added `recovery_from_dp/*` (recovery timed from the drift point) for comparing abrupt and gradual drift; the protocol metric is still reported. | On S2 the protocol metric was 50 in every seed: a one-checkpoint floor, because R1 re-oriented before the transition ended. Found in the PR #5 review. | pending |
-| 23 Nov (pre-freeze) | §13, §15 | Ran the window-size part of H2 on S1 (`configs/wf2/s1_window_study.json`, windows 50–1,000, `ref` settings, seeds 0–9). | H2's second part had only been run on the uniform stream (exploratory). | pending |
-| 23 Nov (pre-freeze) | §6 | S5 = Agrawal F0 → F6 by the frozen rule; F2 → F6 run as a sensitivity analysis. | The oracle check detected F0 (see §6 Outcome), which the protocol had expected to be invisible; the rule and the F0 statement then conflict. Team to decide which pair is reported. | pending |
-| 23 Nov (pre-freeze) | §5, §6 | S5 uses k = size of the active concept's relevant set; S6's "small noise" fixed at sd 0.02 (a sixth of the feature sd); oracle check on seed 99. | Values the protocol left open, fixed before the S5/S6 runs. | pending |
-| 25 Nov 2026 (logged; freeze status unverified) | §4 | WF5 clarification: window means use clean checkpoints only. | Excludes warm-up and mixed-concept buffers; extends the existing stability rule to window means. Timing relative to viewing results is unknown. | pending team approval |
-| 25 Nov 2026 (logged; freeze status unverified) | §4 | WF5 clarification: last pre-drift window is the last full 1,000-sample window ending at or before transition start. | Prevents transition leakage, including on S2. Timing relative to viewing results is unknown. | pending team approval |
-| 25 Nov 2026 (logged; freeze status unverified) | §5, §10 | WF5 operational deviation: search from the stability trough in (transition start, transition end + 1,000 samples]. | Aligns with the accuracy-recovery construction and limits late-noise selection. Existing README describes this choice after inspecting S2 dips/late noise; it is result-informed, not claimed as pre-specified. Protocol search starts after transition end; midpoint search starts at the trough and retains signed negative offsets. | pending team approval |
-| 25 Nov 2026 (logged; freeze status unverified) | §5, §12 | Additional WF5 control: stationary Gaussian S3 with a fake drift at 10,000. | Quantifies threshold crossings from stationary noise. Timing relative to viewing results is unknown; no claim of pre-registration. | pending team approval |
-| 25 Nov 2026 (logged; freeze status unverified) | §6, §8 | Data alignment clarification: regenerate protocol Gaussian S3 because the earlier saved S3 used uniform-sum data; reuse WF1 no-date Elec2. | Matches specified stream and feature definitions rather than mixing incompatible runs. Existing WF5 README reports regeneration; no new experiment is implied by this log. Timing relative to results is unknown. | pending team approval |
-| 30 Nov 2026 (logged after WF4 results were seen) | §7, §9, §11 | SQ4 is rerun on protocol S1, S2, S3 (Gaussian, `open`, seeds 0–9) with the protocol's 5 pp gate over the majority-class rate; WF4's own S1–S4 (2 pp gate, no eligible stream) stay as exploratory results. | WF4's streams differ from the protocol's. Applying the frozen gate to the frozen streams avoids a second, looser definition of "predictive". | pending team approval |
-| 30 Nov 2026 (logged after WF4 results were seen) | §9 | SHUFFLED_W is one derangement per run, not one permutation per rule. | The wrapper keeps merging coherent (the mean of two equally permuted vectors is the permutation of the mean) and forbids fixed points; with 10 seeds it still gives 10 independent permutations. The §9 text described a different design. | pending team approval |
-
+| 23 Nov (logged the same day, after the first WF2 runs of 22 Nov) | §10 | Added `recovery_from_dp/*` (recovery timed from the drift point) for comparing abrupt and gradual drift; the protocol metric is still reported. | On S2 the protocol metric was 50 in every seed: a one-checkpoint floor, because R1 re-oriented before the transition ended. Found in the PR #5 review. | team, 3 Dec 2026 (after the results were known) |
+| 23 Nov (logged the same day, after the first WF2 runs of 22 Nov) | §13, §15 | Ran the window-size part of H2 on S1 (`configs/wf2/s1_window_study.json`, windows 50–1,000, `ref` settings, seeds 0–9). | H2's second part had only been run on the uniform stream (exploratory). | team, 3 Dec 2026 (after the results were known) |
+| 23 Nov (logged the same day, after the first WF2 runs of 22 Nov) | §6 | S5 = Agrawal F0 → F6 by the frozen rule; F2 → F6 run as a sensitivity analysis. | The oracle check detected F0 (see §6 Outcome), which the protocol had expected to be invisible; the rule and the F0 statement then conflict. Decided with the approval of 3 Dec: F0 → F6 is the main pair and F2 → F6 the sensitivity pair, as in the paper. | team, 3 Dec 2026 (after the results were known) |
+| 23 Nov (logged the same day, after the first WF2 runs of 22 Nov) | §5, §6 | S5 uses k = size of the active concept's relevant set; S6's "small noise" fixed at sd 0.02 (a sixth of the feature sd); oracle check on seed 99. | Values the protocol left open, fixed before the S5/S6 runs. | team, 3 Dec 2026 (after the results were known) |
+| 24–25 Nov 2026 (made during the WF5 analysis, commits `e42800f` and `44c1a33`; logged 25 Nov) | §4 | WF5 clarification: window means use clean checkpoints only. | Excludes warm-up and mixed-concept buffers; extends the existing stability rule to window means. Made while the WF5 results were being produced (result-informed). | team, 3 Dec 2026 (after the results were known) |
+| 24–25 Nov 2026 (made during the WF5 analysis, commits `e42800f` and `44c1a33`; logged 25 Nov) | §4 | WF5 clarification: last pre-drift window is the last full 1,000-sample window ending at or before transition start. | Prevents transition leakage, including on S2. Made while the WF5 results were being produced (result-informed). | team, 3 Dec 2026 (after the results were known) |
+| 24–25 Nov 2026 (made during the WF5 analysis, commits `e42800f` and `44c1a33`; logged 25 Nov) | §5, §10 | WF5 operational deviation: search from the stability trough in (transition start, transition end + 1,000 samples]. | Aligns with the accuracy-recovery construction and limits late-noise selection. Existing README describes this choice after inspecting S2 dips/late noise; it is result-informed, not claimed as pre-specified. Protocol search starts after transition end; midpoint search starts at the trough and retains signed negative offsets. | team, 3 Dec 2026 (after the results were known) |
+| 24–25 Nov 2026 (made during the WF5 analysis, commits `e42800f` and `44c1a33`; logged 25 Nov) | §5, §12 | Additional WF5 control: stationary Gaussian S3 with a fake drift at 10,000. | Quantifies threshold crossings from stationary noise. Made while the WF5 results were being produced (result-informed); no claim of pre-registration. | team, 3 Dec 2026 (after the results were known) |
+| 24–25 Nov 2026 (made during the WF5 analysis, commits `e42800f` and `44c1a33`; logged 25 Nov) | §6, §8 | Data alignment clarification: regenerate protocol Gaussian S3 because the earlier saved S3 used uniform-sum data; reuse WF1 no-date Elec2. | Matches specified stream and feature definitions rather than mixing incompatible runs. Existing WF5 README reports regeneration; no new experiment is implied by this log. Made while the WF5 results were being produced (result-informed). | team, 3 Dec 2026 (after the results were known) |
+| 22 Nov (WF1; logged 30 Nov) | §11 | SQ1 noise floor uses 30 shuffled copies of Elec2, not 10. | With 10 copies the smallest exact p is 0.091, so the test could never reach 0.05; with 30 it is 0.032 (`wf1_stability/PROTOCOL_SQ1.md`). The switch to 30 copies was committed with the first SQ1 results (`c0f4cd4`, 22 Nov); git cannot show whether it was made before or after a 10-copy result was seen. | team, 3 Dec 2026 (after the results were known) |
+| 22 Nov (WF1; logged 30 Nov) | §6, §8 | WF1 Elec2: fixed domain scaling (`day` → (day − 1)/6, other features as given) instead of expanding min-max, and every Elec2 result also run with `date` kept as a sensitivity analysis (§6 drops it). | Expanding min-max turns the monotone `date` into a constant in the real order but not in the shuffled order, which would bias Elec2 vs shuffled; domain scaling is leak-free and independent of row order (`PROTOCOL_SQ1.md`). The 26 Nov SQ1 review found the same top-3 at 100% of checkpoints and the same Jaccard@200 (0.703) under both scalings (check script not in the repo). | team, 3 Dec 2026 (after the results were known) |
+| 22 Nov (WF1; logged 30 Nov) | §4 | WF1 also reports lags 100 and 150. | Only to show the overlap effect (the windows share 50% and 25%); never used for conclusions (`PROTOCOL_SQ1.md`). | team, 3 Dec 2026 (after the results were known) |
+| 24 Nov (WF3; logged 30 Nov) | §4 | WF3 (R3, H3, H6) skips the first 500 samples instead of the 200-sample warm-up. The WF3 line in §4 was added together with the WF3 results (commit 038f2ed). | Reason not documented in `wf3_relevance/`; approved without a recorded reason. | team, 3 Dec 2026 (after the results were known) |
+| 26 Nov (WF4; logged 30 Nov) | §6, §7, §8, §9 | WF4's first SQ4 run (PR #13) used its own S1–S4 instead of `configs/protocol/`, a gate of +2 pp over both the majority and no-change baselines (§7: +5 pp over the majority rate), one derangement per run applied to every rule (§9: one permutation per rule), causal min-max scaling on the synthetic streams (§8: fixed bounds, no scaling), and kept `date` on Elec2 (§6: dropped). | For SQ4 these runs are replaced by the 30 Nov rerun (next row) and kept as exploratory. The Elec2 `date` difference affects WF4's Elec2 numbers only (FULL vs no-change). | team, 3 Dec 2026 (after the results were known) |
+| 30 Nov | §1 (SQ4), §7, §9, §11 | SQ4 sensitivity rerun on protocol S1, S2 and S3 with one permutation per rule (`wf4_baseline_q4/sq4_protocol.py`, results moved on 2 Dec to `wf4_baseline_q4/results_protocol_per_rule/`; the paper's SQ4 numbers come from Diogo's rerun in the row below, `make_sq4_protocol.py` → `results_protocol/`): FULL / SHUFFLED_W / NO_W, `open`, seeds 0–9. Choices the protocol left open: each rule's permutation is applied when the rule is born, from `default_rng([seed, 4])`; NO_W sets the weights to 1 after every `partial_fit`; the §7 gate is applied per stream to the mean FULL accuracy; Holm within the primary family (FULL vs SHUFFLED_W) and separately within NO_W. Added: accuracy loss before vs after the drift (S2 split at the transition start/end here; at 10,000 in Diogo's rerun). | The first WF4 run did not use the protocol streams (row above). The before/after split was added after an exploratory check on 27 Nov had shown a larger loss before the drift than after, so it is result-informed and reported as descriptive only. | team, 3 Dec 2026 (after the results were known) |
+| 30 Nov | §12 (R5) | R5 on S1 is reported as two numbers: the share of clean checkpoints where R5 is zero for every feature (the model predicts one label for the whole window), and R5's top-3 precision at the other checkpoints (`results_wf2/sq3/r5_split.csv`). The average over all checkpoints is still reported. | Found in the 27 Nov SQ3 review: the average mixes chance-level ties with informative checkpoints, and it had been read as "the model barely uses the new features". Result-informed. | team, 3 Dec 2026 (after the results were known) |
+| 1 Dec | §12 (S6) | S6 noise sweep: the S6 check repeated with copy noise sd 0, 0.02, 0.06, 0.12 and 0.24, seeds 0–9, R1 recomputed from the data (`wf2_drift_validity/s6_noise_sweep.py`, `results_wf2/sq3/s6_noise_sweep.csv`; sd 0.02 reproduces the protocol S6 run exactly). | Added after the S6 result, to show how close the copy must be for R1 to rank it as relevant. Result-informed; descriptive only. | team, 3 Dec 2026 (after the results were known) |
+| 30 Nov | §6, §8 | Elec2 preprocessing differs between workflows: protocol = expanding min-max with `date` dropped; WF1 and WF5 = fixed domain scaling, with and without `date`; WF4 = causal (expanding) min-max with `date` kept. | Decided with the approval of 3 Dec: the difference is reported, not aligned; every Elec2 number in the paper names the version it uses (Streams section, Negative Results). | team, 3 Dec 2026 (after the results were known) |
+| 30 Nov 2026 (logged after WF4 results were seen) | §7, §9, §11 | SQ4 is rerun on protocol S1, S2, S3 (Gaussian, `open`, seeds 0–9) with the protocol's 5 pp gate over the majority-class rate; WF4's own S1–S4 (2 pp gate, no eligible stream) stay as exploratory results. | WF4's streams differ from the protocol's. Applying the frozen gate to the frozen streams avoids a second, looser definition of "predictive". | team, 3 Dec 2026 (after the results were known) |
+| 30 Nov 2026 (logged after WF4 results were seen) | §9 | SHUFFLED_W is one derangement per run, not one permutation per rule. | The wrapper keeps merging coherent (the mean of two equally permuted vectors is the permutation of the mean) and forbids fixed points; with 10 seeds it still gives 10 independent permutations. The §9 text described a different design. | team, 3 Dec 2026 (after the results were known) |
+| 2 Dec | §9, §11 | Two SQ4 reruns exist: one derangement per run (Diogo, `results_wf0/sq4_protocol_runs_v2.csv`, used in the paper) and one permutation per rule at birth (Luis, `results_protocol_per_rule/`). FULL and NO_W agree; the SHUFFLED_W loss is 3.57 / 3.35 / 7.03 pp (per run) vs 2.99 / 2.77 / 5.77 pp (per rule) on S1/S2/S3, 10/10 seeds and Holm p = 0.006 in both. | On 2 Dec Diogo confirmed his rerun as final; it matches the §9 text as amended on 30 Nov. The per-rule run is reported as a sensitivity analysis; the H5 verdict does not change. | team, 3 Dec 2026 (after the results were known) |
+| 2 Dec | §5, §10, §12 | Three descriptive analyses for the Interpretability and Discussion sections, added after all results were known: (1) R1 recovery on S1 for δ = 0.1–0.5, R1 recomputed from the data with the model's own `FeatureSeparabilityBuffer` (`wf2_drift_validity/r1_delta_sweep.py`, `results_wf2/sq2_delta_sweep.csv`; δ = 0.3 reproduces the saved S1 recoveries in 10/10 seeds); (2) share of support held by rules born after the drift and the accuracy gap that persists at the end of S1 `open` (`s1_rule_support.py`, `results_wf2/statistics/s1_open_support.csv`, from the saved runs); (3) one exported rule before/after the drift, seed 0 (`export_rule_example.py`, a rerun checked against the saved `per_rule.csv`). | To show that R1's recovery time does not depend on the strength of the drift and why R4 stays outdated. Result-informed; descriptive only, no test. The accuracy gap has no protocol definition: reference (§10) minus the mean 500-sample window accuracy over the last 5,000 samples (0.05–0.06 for any end window from 500 to 5,000 samples). | team, 3 Dec 2026 (after the results were known) |
+| 3 Dec | §2, §9 | `ENF_UnimNeuron_Safe.py` restored to the upstream file (commit `46332f7`); §2 line numbers moved back to the upstream ones (2–5 lower). `tests/test_baseline_unchanged.py` checks the model files against upstream hashes; `docs/baseline_vs_upstream.diff` shows the one change to `exp_sota_comparison.py`. | Commit `038f2ed` (WF3, 24 Nov) had added comments and one docstring, with no code change, which contradicted §9. No result changes: comments do not change behaviour. | logged by Luis, 3 Dec 2026 |
 
 ## 15. Workflows, priorities and report
 
