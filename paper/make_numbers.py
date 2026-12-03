@@ -465,9 +465,9 @@ def table1():
 
 
 def inputs_commit():
-    """Last commit that changed this script or any input file, so rerunning at a later commit with the same inputs
+    """Last commit that changed any input file (not this script, which would never reach a fixed point), so rerunning at a later commit with the same inputs
     rewrites paper_numbers.md byte for byte (reproduce.py --stage check expects a clean `git status`)."""
-    paths = sorted({e["source"] for e in ENTRIES if (ROOT / e["source"]).exists()} | {"paper/make_numbers.py"})
+    paths = sorted({e["source"] for e in ENTRIES if (ROOT / e["source"]).exists()})
     out = subprocess.run(["git", "log", "-1", "--format=%h", "--", *paths], cwd=ROOT, capture_output=True, text=True)
     return out.stdout.strip() or "unknown (no git history)"
 
