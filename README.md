@@ -55,6 +55,10 @@ checks that its predictions match the original model.
  
 `reproduce_baseline.py` reproduces Experiment 1 of the original repository
 (results in `experiments/results_repro`).
+
+`rule_videos.py` makes the short animations used in the presentation (rules
+drawn as circles while the stream runs, seed 0, results in `results/videos`).
+It needs ffmpeg and does not change any result.
  
 Some scripts read the output of others, so run them in this order:
  
