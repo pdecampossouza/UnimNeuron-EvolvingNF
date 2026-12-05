@@ -203,6 +203,16 @@ add("fig3-r3-recovered", fs["R3"]["recovered"], "int", AS, "S1 `open`: seeds who
 add("s1-acc-censored", fs["Accuracy"]["censored"], "int", AS, "S1 `open`: seeds whose accuracy was right-censored at 10,000 samples after the drift")
 add("s1-acc-rec-mean", fs["Accuracy"]["observed_recovery"]["mean"], "int", AS, "S1 `open`: mean accuracy recovery time among the seeds that recovered, samples")
 add("s1-acc-rec-sd", fs["Accuracy"]["observed_recovery"]["sd"], "int", AS, "same, sample SD")
+RM = "wf1_adaptation/rule_mechanism_by_seed.csv"
+mechanism = rows(RM)
+# These CSV columns already contain percentages, not shares in [0, 1].
+new_correct = [float(r["new_correct_pct"]) for r in mechanism]
+new_support = [float(r["new_support_pct"]) for r in mechanism]
+add("fig3-new-correct-min", min(new_correct), F2, RM, "S1 `open`: lowest seed's post-drift rules with correct individual top-3 at the final checkpoint, %")
+add("fig3-new-correct-max", max(new_correct), "{:.0f}", RM, "S1 `open`: highest seed's post-drift rules with correct individual top-3 at the final checkpoint, %")
+add("fig3-new-support-min", min(new_support), F2, RM, "S1 `open`: lowest seed's post-drift share of total rule support at the final checkpoint, %")
+add("fig3-new-support-max", max(new_support), F2, RM, "S1 `open`: highest seed's post-drift share of total rule support at the final checkpoint, %")
+add("fig3-new-support-mean", sum(new_support) / len(new_support), F2, RM, "S1 `open`: mean across seeds of post-drift share of total rule support at the final checkpoint, %")
 EX = "results_wf2/statistics/s1_rule_example.csv"
 for t in ("10000", "20000"):
     for what, uid, tag in (("R1 (global window)", "", "g"), ("R4 (support-weighted mean of w)", "", "a"), ("stored rule weights w", "51", "r51"), ("stored rule weights w", "75", "r75")):

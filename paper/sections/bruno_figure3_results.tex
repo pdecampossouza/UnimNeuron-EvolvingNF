@@ -83,15 +83,15 @@ merging requires both rules to have support at least ten.
 Consistently, no changes to individual rule-weight vectors
 were observed across the exported checkpoints.
 
-At the final checkpoint, between 88.46\% and 100\% of
+At the final checkpoint, between \pn{fig3-new-correct-min}\% and \pn{fig3-new-correct-max}\% of
 post-drift rules individually ranked the newly relevant
 features $\{5,6,7\}$ as their top three.
 The support-weighted aggregate of these new rules also
 identified $\{5,6,7\}$ in all ten seeds.
 
 However, post-drift rules represented only
-7.84\%--23.61\% of total rule support, with a mean
-of 17.36\%. Pre-drift rules retained the majority of
+\pn{fig3-new-support-min}\%--\pn{fig3-new-support-max}\% of total rule support, with a mean
+of \pn{fig3-new-support-mean}\%. Pre-drift rules retained the majority of
 support and continued to favour $\{0,1,2\}$.
 Consequently, the support-weighted R4 aggregate across
 all rules still ranked $\{0,1,2\}$ first in every seed.
