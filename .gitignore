@@ -229,3 +229,12 @@ __marimo__/
 /results/7_rule_budget/**/local_details.zip
 /results/7_rule_budget/**/*.csv
 /results/7_rule_budget/**/*.csv.gz
+
+# Saved runs of the Streamlit demo
+results/demo/
+
+# Saved runs of the Streamlit demo
+results/demo/
+
+# Saved runs of the Streamlit demo
+results/demo/
