@@ -19,12 +19,45 @@ weights stored in the rules, R5 permutation importance). We use synthetic stream
 Python 3.11 or 3.12. The saved runs used Python 3.11.9 and 3.12.10, and each run records its versions in
 `meta.json`.
 
+Create a virtual environment in the repository root and install the requirements.
+
+Linux and macOS (bash or zsh):
+
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-`river` downloads Elec2 on first use. WF4's first benchmark used its own environment
-([wf4_baseline_q4/requirements.txt](wf4_baseline_q4/requirements.txt), river 0.26.1). All other runs used river 0.27.0.
+Windows (PowerShell):
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Notes for all systems:
+
+- After activation, `python` is the interpreter of the environment, and every command in this repository starts
+  with `python` and runs from the repository root. Without activating, call the interpreter directly:
+  `.venv/bin/python` on Linux and macOS, `.venv\Scripts\python.exe` on Windows.
+- Linux (Debian, Ubuntu): if `python3 -m venv` fails, install the module first with `sudo apt install python3-venv`.
+- macOS: use Python 3.11 or 3.12 from python.org or Homebrew (`brew install python@3.12`), and `python3` outside
+  the environment. The pinned packages in `requirements.txt` have binary wheels for 3.11 and 3.12.
+- Figures need no display. On a Linux server without a screen, set `MPLBACKEND=Agg` before running the plotting
+  scripts.
+- `--jobs N` starts N worker processes. It works on Linux, macOS and Windows.
+- A different virtual-environment folder is fine; only the activation line changes.
+
+`river` downloads Elec2 on first use, so the first Elec2 step needs internet access. WF4's first benchmark used
+its own environment ([wf4_baseline_q4/requirements.txt](wf4_baseline_q4/requirements.txt), Python 3.12.12,
+river 0.26.1). All other runs used river 0.27.0.
+
+Command blocks in the other READMEs (`wf3_relevance/`, `wf5_windows/`, `wf1_adaptation/`) and in
+[PROTOCOL.md](PROTOCOL.md) use the same `python ...` commands and work unchanged on Linux and macOS.
 
 ## 2. Reproduce
 
