@@ -444,6 +444,56 @@ add("wf5-placebo-restab", pl[9].split("±")[0], "int", W5, "placebo: observed 'r
 add("wf5-s1-restab", md_row(W5, "S1", after=RS)[9].split("±")[0], "int", W5, "S1: observed restabilisation from the drift point, samples (mean)")
 add("wf5-s2-restab", md_row(W5, "S2", after=RS)[9].split("±")[0], "int", W5, "S2: observed restabilisation from the drift point, samples (mean)")
 
+# ---------------------------------------------------------------- Results "Global, Local and Stored Relevance" (added 7 Dec;
+# these 29 keys were previously typed into Overleaf's numbers.tex by hand)
+section("Global, local and stored relevance: WF3 table, WF5 windows, SQ1 tau-b")
+add("sq1-elec2-taub", [float(r["tau_b@200"]) for r in rows(Q1) if r["condition"] == "Elec2"][0], F2, Q1,
+    "Elec2 τ-b over all features at lag 200")
+tbs = [float(r["tau_b@200"]) for r in rows(Q1) if r["condition"] == "Elec2 shuffled"]
+add("sq1-shuf-taub", sum(tbs) / len(tbs), F2, Q1, "shuffled Elec2: mean τ-b at lag 200")
+# WF3: R3 and R4 stability (h3_summary) and R3 precision (validity), S1/S3 `open`
+for seg, tag in (("0", "before"), ("1", "after")):
+    for meth in ("R3", "R4"):
+        add(f"wf3-s1-open-{meth.lower()}-jac-{tag}",
+            one(H3, stream="s1_gauss_abrupt", variant="open", segment=seg, method=meth)["mean_jaccard"], F3, H3,
+            f"S1 `open`: {meth} top-3 Jaccard at lag 200, {tag} the drift")
+add("wf3-s3-open-r4-jac", one(H3, stream="s3_gauss_stationary", variant="open", segment="0", method="R4")["mean_jaccard"],
+    F3, H3, "S3 `open`: R4 top-3 Jaccard at lag 200")
+WV = "wf3_relevance/evidence/validity.csv"
+for seg, tag in (("0", "before"), ("1", "after")):
+    pr = [float(r["precision"]) for r in rows(WV)
+          if r["stream"] == "s1_gauss_abrupt" and r["variant"] == "open" and r["segment"] == seg and r["method"] == "R3"]
+    add(f"wf3-s1-r3-prec-{tag}", sum(pr) / len(pr), F2, WV, f"S1 `open`: R3 top-3 precision {tag} the drift (mean of seeds)")
+# WF3: first vs last valid local window of each rule
+FL = "wf3_relevance/evidence/first_last_summary.csv"
+for stream, s in (("s1_gauss_abrupt", "s1"), ("s3_gauss_stationary", "s3")):
+    for variant in ("open", "ref"):
+        r = one(FL, stream=stream, variant=variant)
+        add(f"wf3-fl-{s}-{variant}", r["mean_jaccard"], F2, FL, f"{s.upper()} `{variant}`: top-3 Jaccard, first vs last local window of a rule")
+        add(f"wf3-fl-{s}-{variant}-n", r["run_rule_pairs"], "int", FL, f"{s.upper()} `{variant}`: rules with two valid local windows")
+# WF5: first vs last 1,000-sample window
+W5W = "wf5_windows/results/windows_per_run.csv"
+
+
+def w5(stream, col):
+    return [float(r[col]) for r in rows(W5W) if r["stream"] == stream and r[col] != ""]
+
+
+def mean(xs):
+    return sum(xs) / len(xs)
+
+
+for s, tag in (("S1", "s1"), ("S2", "s2"), ("S3", "s3"), ("S4", "s4"), ("Elec2", "elec2")):
+    add(f"wf5-{tag}-fl-jac", mean(w5(s, "first_last_jaccard")), F3, W5W, f"{s}: top-k Jaccard, first vs last 1,000-sample window (mean)")
+for s, tag in (("S1", "s1"), ("S3", "s3"), ("Elec2", "elec2")):
+    add(f"wf5-{tag}-consec-jac-min", min(w5(s, "consec_jaccard_min")), F3, W5W,
+        f"{s}: lowest Jaccard between consecutive windows within a concept (min over runs)")
+add("wf5-s1-pre-last-jac", mean(w5("S1", "pre_last_jaccard")), F3, W5W, "S1: last pre-drift window vs last window, Jaccard")
+add("wf5-s1-fl-wtau", mean(w5("S1", "first_last_wtau")), F2, W5W, "S1: weighted τ, first vs last window (mean)")
+wt3 = w5("S3", "first_last_wtau")
+add("wf5-s3-fl-wtau", mean(wt3), F2, W5W, "S3: weighted τ, first vs last window (mean)")
+add("wf5-s3-fl-wtau-sd", math.sqrt(sum((x - mean(wt3)) ** 2 for x in wt3) / (len(wt3) - 1)), F2, W5W, "S3: SD over seeds")
+
 # ---------------------------------------------------------------- Elec2 baselines (WF4)
 section("Elec2 trivial baselines (WF4; Elec2 with `date`, causal min-max)")
 E4 = "wf4_baseline_q4/results/elec2_descriptive_summary.csv"
