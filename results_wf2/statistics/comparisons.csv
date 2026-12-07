@@ -1,0 +1,8 @@
+family,comparison,meaning,n_pairs,n_nonzero,wilcoxon_p,rank_biserial,sign_test_p,holm_p,holm_family_size
+SQ2,s1_gauss_abrupt/open: R1 vs accuracy recovery,negative = the ranking recovers before accuracy (both timed from the transition end),10,10,0.001953125,-1.0,0.001953125,0.005859375,3
+SQ2,s2_gauss_gradual/open: R1 vs accuracy recovery,negative = the ranking recovers before accuracy (both timed from the transition end),10,10,0.001953125,-1.0,0.001953125,0.005859375,3
+SQ2,S1 vs S2: R1 recovery from the drift point (same origin),negative = abrupt recovers sooner than gradual; R1 is identical for ref and open,10,7,0.015625,-1.0,0.015625,0.015625,3
+H6 (secondary),s1_gauss_abrupt/ref: R1 vs R4 recovery,"negative = R1 recovers before R4; R4 never recovered, so this only restates 10/10 vs 0/10",10,10,0.001953125,-1.0,0.001953125,0.0078125,4
+H6 (secondary),s1_gauss_abrupt/open: R1 vs R4 recovery,"negative = R1 recovers before R4; R4 never recovered, so this only restates 10/10 vs 0/10",10,10,0.001953125,-1.0,0.001953125,0.0078125,4
+H6 (secondary),s2_gauss_gradual/ref: R1 vs R4 recovery,"negative = R1 recovers before R4; R4 never recovered, so this only restates 10/10 vs 0/10",10,10,0.001953125,-1.0,0.001953125,0.0078125,4
+H6 (secondary),s2_gauss_gradual/open: R1 vs R4 recovery,"negative = R1 recovers before R4; R4 never recovered, so this only restates 10/10 vs 0/10",10,10,0.001953125,-1.0,0.001953125,0.0078125,4

@@ -1,0 +1,28 @@
+
+% WF3 -- Bruno Henriques
+% Concept drift, predictive recovery, and model adaptation.
+% To be integrated with Maria Ines's feature relevance section
+% and Joao's evolving neuro-fuzzy systems section.
+% References are defined in paper/references_bruno.bib.
+
+\subsection{Concept Drift, Predictive Recovery, and Model Adaptation}
+\label{sec:rw-drift-adaptation}
+
+\paragraph{Concept drift and adaptation mechanisms.}
+Predictive models learned from data streams may become outdated as the underlying data-generating process evolves. Gama et~al.~\cite{gama2014survey} distinguish changes in the relationship between inputs and targets (real concept drift) from changes in the input distribution that do not alter this relationship (virtual drift). Their survey organizes adaptive stream learning around memory, change detection, learning, and loss estimation, and distinguishes continuous (blind) adaptation from approaches informed by explicit change signals. This modular view is important: detecting a change and updating the predictor are distinct operations, and neither alone establishes that predictive performance has recovered.
+
+\paragraph{Evaluating recovery rather than aggregate accuracy alone.}
+Shaker and H\"ullermeier~\cite{shaker2015recovery} propose recovery analysis to assess how an adaptive learner responds after drift. By constructing controlled transitions between two stationary reference concepts, their protocol permits comparison of performance loss and recovery duration. Their case study considers instance-based, tree-based, rule-based, and evolving fuzzy learners, and shows that recovery behaviour depends on the learner and the problem. A bounded observation horizon further requires care when interpreting instances in which recovery has not yet been observed. The recovery thresholds and reference curves in their protocol differ from those adopted in our experiments; the paper is therefore a methodological precedent, not a claim of metric equivalence.
+
+\paragraph{Feature selection and predictive adaptation.}
+Won et~al.~\cite{won2020minimizing} study whether feature selection can reduce the consequences of drift and the amount of new labelled data required to restore predictive performance. Their framework combines feature selection, reuse of previously labelled examples, and active learning. L1-based selection improves recovery-related measures in several tasks, but some configurations offer little benefit or perform worse than the full-feature baseline. This variation demonstrates that a feature-selection mechanism needs to be evaluated through its downstream predictive effect rather than through selected features alone.
+
+Hochma and Last~\cite{hochma2025fast} introduce OFFESEL, an unsupervised online feature-selection method that updates scores from window-level statistics without requiring class labels. Across 17 benchmark datasets and four online classifiers, they report substantially faster feature selection with generally comparable accuracy to alternatives, although using all features yields higher accuracy on several dataset--classifier combinations. Their work makes explicit the operational distinction between computing feature scores, selecting a subset, and assessing the resulting classifier. Importantly, the method does not directly validate recovery of model-internal relevance weights after known drift points.
+
+\paragraph{Localized and proactive responses to drift.}
+Not all changes affect the input space uniformly. Liu et~al.~\cite{liu2017regional} introduce Local Drift Degree, using differences in regional density to guide a density-synchronized adaptation procedure that retains potentially useful historical observations. The approach reports competitive predictive results on electricity, weather, and spam data, though it does not dominate every metric or dataset and incurs computational costs. Here, \emph{regional} refers to the location of distributional change in the input space; it is not equivalent to relevance weights attached to individual predictive rules.
+
+Guerrero Cano et~al.~\cite{guerrero2026anticipating} instead investigate when model components should be updated. Their proactive variants of the Very Fast Decision Tree adjust thresholds, change split features, construct subtrees, or train shadow trees to anticipate evolving decision boundaries. Threshold adjustment and subtree creation improve accuracy and reduce degradation episodes under controlled incremental drift, but advantages diminish on real-world and abrupt-drift streams. These results emphasize that effective structural adaptation is dependent on the drift dynamics and the mechanism actually used by the predictor.
+
+\paragraph{Relation to the present study.}
+Together, these studies motivate examining several stages of adaptation separately: observing changes in feature relevance, incorporating those changes into model parameters or structure, and recovering predictive performance. Our evaluation focuses on whether global and rule-local relevance measures reorient after known drift events, whether stored rule weights follow those changes, and whether accuracy subsequently recovers. Unlike the reviewed works, this is a comparison of relevance indicators, predictor-internal weights, and prediction under a shared experimental protocol; we do not claim that their algorithms or recovery metrics are identical to ours.

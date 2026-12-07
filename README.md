@@ -1,5 +1,6 @@
 # UnimNeuron: Automatic Connective Selection for Interpretable Evolving Neuro-Fuzzy Systems
 
+
 This repository provides a **reproducible and anonymous research codebase** accompanying the paper:
 
 > *UnimNeuron: Automatic Connective Selection for Interpretable Evolving Neuro-Fuzzy Rules*
@@ -71,6 +72,10 @@ python exp_ablation.py
 ```
 
 ---
+
+## How to run T17 (Workflow 4: SQ4 & Incremental Feature Distances)
+
+See [`wf4_baseline_q4/README.md`](wf4_baseline_q4/README.md) for installation, E0 equivalence, demo, benchmark, and statistical reproduction instructions.
 
 ## 🔍 Interpretability & Rules
 

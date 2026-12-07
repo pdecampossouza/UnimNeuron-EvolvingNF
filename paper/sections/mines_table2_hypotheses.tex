@@ -1,0 +1,66 @@
+% Table 2 -- Hypotheses H1-H6: expected, observed, verdict (WF2, Minês).
+% Needs: \input{numbers} (from paper/make_numbers.py), \usepackage{booktabs}, \usepackage{tabularx}.
+% Every result number is a \pn{key}; "Expected" is copied from PROTOCOL.md §1 (written before the experiments).
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Hypotheses (PROTOCOL \S1), what we expected, what we observed, and the verdict. Synthetic results are
+over 10 seeds; Elec2 is one real stream in its original order, compared with \pn{sq1-n-shuffles} shuffled copies.
+R1 = global window relevance, R3 = local per-rule relevance, R4 = rule weights used for prediction.}
+\label{tab:hypotheses}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+\textbf{Hypothesis} & \textbf{Expected} & \textbf{Observed} & \textbf{Verdict} \\
+\midrule
+H1 Stability
+& In stationary segments R1's top-$k$ set is stable (Jaccard $\approx 1$ at lags $\geq 200$); the order of
+  the irrelevant features is noise ($\tau_b$ over all features well below 1).
+& S1 and S3: top-3 Jaccard \pn{sq1-s1-jac} and \pn{sq1-s3-jac}, no top-3 switches; $\tau_b = \pn{sq1-s3-taub}$.
+  Shuffled Elec2, stationary by construction: \pn{sq1-shuf-jac}. Elec2: \pn{sq1-elec2-jac}, below all
+  shuffled copies ($p = {}$\pn{sq1-p}).
+& \textbf{Partly confirmed.} Both parts hold on the synthetic streams. On real data the top-3 set is not
+  stable even without temporal order. \\
+\addlinespace
+H2 Drift sensitivity
+& After an abrupt swap, R1 reaches top-$k$ precision 1 within 100--250 samples (window 200); the delay grows
+  with the window size.
+& S1: \pn{sq2-s1-rec} $\pm$ \pn{sq2-s1-rec-sd} samples, \pn{sq2-s1-rec-n}/10 seeds recovered.
+  Windows 50/100/200/500/1000: \pn{sq2-win50-rec}/\pn{sq2-win100-rec}/\pn{sq2-win200-rec}/\pn{sq2-win500-rec}/\pn{sq2-win1000-rec}
+  samples (Page $p = {}$\pn{sq2-win-trend-p}).
+& \textbf{Confirmed.} The delay is set by the window, so this describes the estimator, not the model. \\
+\addlinespace
+H3 Global vs local
+& Per-rule local relevance (R3) is less stable than global relevance (R1).
+& S3 \texttt{open}: R3 Jaccard \pn{wf3-s3-open-r3-jac} vs R1 \pn{sq1-s3-jac}, R1 more stable in
+  \pn{wf3-s3-open-pos-seeds}/10 seeds. S3 \texttt{ref}: R3 \pn{wf3-s3-ref-r3-jac}, \pn{wf3-s3-ref-pos-seeds}/10 seeds.
+& \textbf{Confirmed in \texttt{open} only.} In \texttt{ref} the frozen rule base keeps local windows almost as
+  stable as R1. \\
+\addlinespace
+H4 Validity
+& After warm-up, relevant features rank above irrelevant ones (precision 1, AUC 1) when relevance is a
+  class-mean difference; it fails when it is not (Agrawal F0).
+& S1: precision \pn{sq3-s1-r1-prec} (\pn{sq3-s1-r1-prec-seeds}/10 seeds), AUC \pn{sq3-s1-r1-auc}.
+  S5: F0 \pn{sq3-s5-f0-prec}, F6 \pn{sq3-s5-f6-prec}. Oracle on 100{,}000 samples: F0 detected
+  (\pn{sq3-oracle-f0-prec}), but age ranked first in only \pn{sq3-oracle-f0-win}\% of 200-sample windows.
+& \textbf{Partly confirmed.} Valid for mean-shift relevance; fails on Agrawal, but on F0 because the
+  200-sample estimate is noisy, not because the statistic cannot see age. \\
+\addlinespace
+H5 Information content
+& With \texttt{open}, shuffling the weights (SHUFFLED\_W) lowers accuracy.
+& FULL $-$ SHUFFLED\_W: S1 \pn{sq4-s1-shuf-loss}, S2 \pn{sq4-s2-shuf-loss}, S3 \pn{sq4-s3-shuf-loss}~pp,
+  10/10 seeds each (Holm $p = {}$\pn{sq4-s1-shuf-holm}). On S1 the loss is \pn{sq4-s1-shuf-loss-before}~pp
+  before the drift and \pn{sq4-s1-shuf-loss-after}~pp after.
+& \textbf{Confirmed} on the predictive (Gaussian) streams. After a drift the stored weights help less
+  (see H6). \\
+\addlinespace
+H6 Outdated explanations
+& After drift, the weights the rules use (R4) lag behind R1 and R3.
+& S1 \texttt{open}: R1 recovers in \pn{sq2-s1-rec} samples, R3 in \pn{wf3-r3-rec} $\pm$ \pn{wf3-r3-rec-sd};
+  R4 never recovers (\pn{wf3-r4-censored}/10 seeds censored at \pn{wf3-r4-censor-limit}).
+  R4 top-3 precision after the drift: \pn{sq3-s1-r4-open-after}.
+& \textbf{Confirmed.} The size of R4's delay is unknown: only that it exceeds \pn{wf3-r4-censor-limit} samples. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

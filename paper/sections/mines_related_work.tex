@@ -1,0 +1,52 @@
+% Related Work -- part: feature relevance in data streams + ranking stability (WF3, Minês).
+% Bruno merges this with the parts on concept/feature drift (Bruno) and evolving fuzzy systems (João).
+% Citation keys are in paper/references_mines.bib (to be merged into references.bib).
+% Every paper was checked against the publisher or a library record (see references_mines_verification.md).
+
+\subsection{Feature Relevance in Data Streams and Ranking Stability}
+\label{sec:rw-relevance}
+
+\paragraph{Relevance read from the model or the data}
+Several stream learners expose a relevance score as a by-product of learning. FIRES~\cite{haug2020fires}
+derives online feature weights from the parameters of a predictive model; it treats the parameters as random
+variables and penalises features whose importance is uncertain, which yields more stable feature sets.
+Cassidy and Deviney~\cite{cassidy2014orf} adapt the two classic random-forest importance measures, mean decrease
+in accuracy and mean decrease in Gini impurity, to an online random forest on streams with concept drift.
+The two relevance scores we study belong to this family: UnimNeuron's global weights (R1) are computed from the
+data in a sliding window, and the rule weights (R4) are stored in the model and used for prediction.
+
+\paragraph{Model-agnostic importance that follows the stream}
+A second line of work explains incrementally learned models from the outside. iPFI~\cite{fumagalli2023ipfi} is an
+incremental, model-agnostic estimator of permutation feature importance that reacts to concept drift and produces
+an explanation stream alongside the data stream in constant memory. Muschalik et~al.~\cite{muschalik2022modelchange}
+use a time-dependent permutation importance to detect and explain \emph{model change}, that is, how the model
+after an adaptation differs from the model before it. Haug et~al.~\cite{haug2022cdleeds} show that local feature
+attributions can become obsolete every time the model is updated or the data distribution drifts, and propose
+CDLEEDS to detect when they must be recomputed. Our permutation importance (R5) is a windowed variant of this
+model-based view, used as a cross-check on the built-in scores.
+
+\paragraph{Changes in importance as a drift signal}
+Importance can also be used to detect drift rather than to explain it. RFFI~\cite{duda2020rffi} monitors the
+features' importance in a random-forest-like stream classifier and uses changes in it as a drift detector. This
+assumes that importance re-orients when the concept changes, which is exactly what our SQ2 measures for R1 and
+what H6 tests for the weights the rules actually use.
+
+\paragraph{Measuring the stability of feature preferences}
+Stability of feature selection was first studied in the batch setting, as the sensitivity of the selected
+features to changes in the training set. Kalousis et~al.~\cite{kalousis2007stability} define stability measures for
+the three forms a feature preference can take (weights, rankings and selected subsets) and build stability profiles
+of selection algorithms. Nogueira et~al.~\cite{nogueira2018stability} consolidate the many proposed measures through
+a small set of desirable properties and provide a measure that allows confidence intervals and hypothesis tests.
+When rankings are compared, disagreement among the top items matters more than among the bottom ones; Vigna's
+weighted $\tau$~\cite{vigna2015weighted} weights exchanges by rank and handles ties, and is the weighted rank
+correlation we report next to top-$k$ Jaccard.
+
+\paragraph{Gap}
+These strands have not been brought together. Stability measures were developed for batch selection under
+resampling, not for a relevance score that is recomputed every 50 samples from overlapping windows of a stream.
+Streaming importance methods are evaluated on predictive accuracy or on how they react to drift, but rarely against
+a known ground-truth relevance or against a noise floor, such as a shuffled copy of the stream. To our knowledge, no
+study has measured whether the built-in relevance of an evolving neuro-fuzzy system is stable when nothing changes,
+re-orients to the truly relevant features after drift, and is actually incorporated into the rules that make the
+predictions. Our results show that these properties can come apart: R1 identifies the new relevant features within
+a few hundred samples, while the rule weights (R4) do not change at all.
