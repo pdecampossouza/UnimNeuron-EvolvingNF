@@ -41,12 +41,12 @@ be able to explain, any submitted code, equation, experiment, figure, reference 
 | 2026-11-24 | João Pinho | WF3 recursive and rule-local relevance | Codex | reviewed and tested locally |
 | 2026-11-24 | Maria Inês | WF5 window analysis | none named | — |
 | 2026-11-25 | Bruno Henriques | WF5 review and improvements | ChatGPT and Codex | reviewed and tested locally |
-| 2026-11-26 | Diogo Padilha | WF4 baseline reproduction, SQ4, incremental distances | none named | reviewed and tested locally |
+| 2026-11-26 | Diogo Padilha | WF4 baseline reproduction, SQ4, incremental distances | Claude | reviewed and tested locally |
 | 2026-11-30 | Bruno Henriques | WF1 relevance vs predictive adaptation, Figure 3 | none named | results inspected and tested locally |
 | 2026-12-01 | Maria Inês | SQ1 rerun on the protocol streams | Claude | run and checked locally |
 | 2026-12-01 | Maria Inês | Table 2 and Limitations | Claude | test-compiled with LaTeX |
 | 2026-12-01 | Maria Inês | Related Work (feature relevance, stability) | Claude | references checked online |
-| 2026-12-01 | Diogo Padilha | SQ4 rerun and baseline reproduction | none named | — |
+| 2026-12-01 | Diogo Padilha | SQ4 rerun and baseline reproduction | Claude | — |
 | 2026-12-02 | Maria Inês | Paper sections in Overleaf | Claude | compiled in Overleaf |
 | 2026-12-02 | Bruno Henriques | Related Work (drift, recovery), Figure 3 subsection | none named | reviewed against the publications |
 | 2026-12-02 | João Pinho | Paper sections: background, baseline architecture, R1–R5 definitions, related work, discussion, conclusion | none named | references verified; text checked against the code, protocol and saved results |
