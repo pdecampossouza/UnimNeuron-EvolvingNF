@@ -2,8 +2,8 @@
 
 Project Guide §12 asks for a brief statement of the tools used and the type of assistance received. The same
 statement is in the paper (unnumbered section "Use of Generative AI", `paper/sections/luis_title_abstract_ai.tex`).
-This file adds the detail per member and task. It is built from [CONTRIBUTIONS.md](CONTRIBUTIONS.md): every row
-below quotes what that log records.
+This file preserves the AI-use disclosures and validation notes recorded in the contribution log before
+its AI-assistance clauses were consolidated here. [CONTRIBUTIONS.md](CONTRIBUTIONS.md) records each member's work.
 
 ## Statement
 
@@ -27,7 +27,7 @@ be able to explain, any submitted code, equation, experiment, figure, reference 
 - **Baseline:** the model files are byte-identical to the upstream commit (`tests/test_baseline_unchanged.py`),
   so no AI-generated change reached the model.
 
-## Per member and task (from CONTRIBUTIONS.md)
+## Per member and task
 
 | Date | Member | Task | Assistant recorded | Check recorded |
 |---|---|---|---|---|
@@ -53,6 +53,7 @@ be able to explain, any submitted code, equation, experiment, figure, reference 
 | 2026-12-03 | Luis Soeiro | Submission fixes (README, requirements, run script, paper numbers, protocol status, baseline restore) | Claude | tests and `paper/make_numbers.py` rerun on a clean clone |
 | 2026-12-03 | Bruno Henriques | WF1 per-rule mechanism analysis, Figure 3 interpretation, WF3 reproducibility documentation and paper integration | ChatGPT | Results inspected across ten S1 `open` seeds; 40 WF3 runs analysed locally; 36 relevant tests passed; changes reviewed and rebased against `main` |
 | 2026-12-07 | Maria Inês | Final paper assembly (merging members' sections, wording and number checks, BibTeX entries for the added references), `make_numbers.py` keys for the hand-typed numbers | Claude | numbers regenerated with `paper/make_numbers.py` (413, missing none); references checked against the source; paper and supplementary compiled in Overleaf |
-| 2026-12-09 | Team (final phase) | Merging the sections drafted by different members, checking the paper's wording and numbers against the result files, BibTeX entries, slides and presentation script | each BibTeX entry checked against its source; numbers regenerated with `paper/make_numbers.py`; text reviewed by the team |
+| 2026-12-09 | Team (final phase) | Merging the sections drafted by different members, checking the paper's wording and numbers against the result files, BibTeX entries, slides and presentation script | not recorded | each BibTeX entry checked against its source; numbers regenerated with `paper/make_numbers.py`; text reviewed by the team |
 
-"None named" means the log entry does not mention an assistant. It does not record that none was used.
+"None named" means the original log entry did not mention an assistant. It does not record that none was used.
+"Not recorded" identifies a missing assistant attribution; no tool is inferred.

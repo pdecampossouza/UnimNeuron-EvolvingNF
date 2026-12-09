@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 from ENF_UnimNeuron_Safe import FeatureSeparabilityBuffer
 from relevance.metrics import topk_precision, auc
 from relevance.streams import (gauss_shift_stream, sea_stream, agrawal_stream, add_noisy_copy,
-                               AGRAWAL_FEATURES, AGRAWAL_RELEVANT)
+                               AGRAWAL_RELEVANT)
 from run_relevance import _git_info, _versions
 
 ORACLE_SEED = 99

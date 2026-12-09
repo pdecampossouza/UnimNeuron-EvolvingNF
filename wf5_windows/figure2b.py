@@ -7,7 +7,6 @@
 Bars = mean over seeds of the window's mean relevance; whiskers = SD over seeds (Elec2: one run, none).
 Grey bands mark the truly relevant features of the first window, outlined bands those of the last.
 """
-import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd

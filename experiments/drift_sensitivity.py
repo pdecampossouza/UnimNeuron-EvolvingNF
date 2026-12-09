@@ -81,7 +81,7 @@ for window in WINDOW_SIZES:
 
     mean = np.mean(values) if values else float("nan")
 
-    print(f"Window {window}: {mean:.2f} samples ({len(values)}/3 recovered)")
+    print(f"Window {window}: {mean:.2f} samples ({len(values)}/{len(SEEDS)} recovered)")
 
 
     # Export individual results

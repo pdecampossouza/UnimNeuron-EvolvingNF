@@ -8,7 +8,7 @@ Secondary: ROC-AUC; S2; S5 (Agrawal F0 -> F6, frozen rule) and the F2 -> F6 sens
 failure case; S6 (does R1 mark a non-causal copy of x0 as relevant?); R4; R5 permutation importance.
 Writes results_wf2/sq3/: descriptive.csv, comparisons.csv, s6_copy.csv, r5_split.csv, sq3_primary.json.
 """
-import csv, json, sys
+import json, sys
 from pathlib import Path
 import numpy as np
 

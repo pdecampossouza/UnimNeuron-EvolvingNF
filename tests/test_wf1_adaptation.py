@@ -1,7 +1,6 @@
 """Small synthetic input checks plus reconciliation with the saved experiment evidence."""
 import csv
 import json
-from pathlib import Path
 
 import numpy as np
 import pytest

@@ -19,7 +19,7 @@ Conventions:
     checkpoint (50 samples). Abrupt vs gradual is therefore compared with recovery_from_dp/*, which times
     both streams from the drift point (10,000).
 """
-import csv, json, sys
+import csv, json
 from pathlib import Path
 import numpy as np
 from scipy.stats import wilcoxon, rankdata, binomtest, page_trend_test
