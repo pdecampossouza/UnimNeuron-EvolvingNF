@@ -1,0 +1,4 @@
+# Optional dependencies for the River-based original benchmark successor.
+# External integration is not runtime-certified in this environment.
+river
+matplotlib
