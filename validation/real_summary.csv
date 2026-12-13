@@ -1,0 +1,16 @@
+dataset,model,balanced_accuracy,accuracy,merges,mean_rules,runs
+Electricity,Safe-Enhanced,0.57165219,0.63755580,763,5.00000000,1
+Electricity,Safe-corrected,0.55743001,0.62416295,0,5.00000000,1
+Electricity,Safe-merge-only,0.55869948,0.62667411,763,5.00000000,1
+Electricity,Safe-original,0.55743001,0.62416295,0,5.00000000,1
+Electricity,Safe-refresh-only,0.56870959,0.63811384,0,5.00000000,1
+Metro,Safe-Enhanced,0.51114967,0.60128348,542,5.00000000,1
+Metro,Safe-corrected,0.50056295,0.59347098,0,5.00000000,1
+Metro,Safe-merge-only,0.50821391,0.59737723,542,5.00000000,1
+Metro,Safe-original,0.50056295,0.59347098,0,5.00000000,1
+Metro,Safe-refresh-only,0.51127115,0.60156250,0,5.00000000,1
+Occupancy,Safe-Enhanced,0.78012449,0.73967634,381,5.00000000,1
+Occupancy,Safe-corrected,0.77973175,0.74107143,0,5.00000000,1
+Occupancy,Safe-merge-only,0.77992652,0.73521205,381,5.00000000,1
+Occupancy,Safe-original,0.77973175,0.74107143,0,5.00000000,1
+Occupancy,Safe-refresh-only,0.77528944,0.73688616,0,5.00000000,1

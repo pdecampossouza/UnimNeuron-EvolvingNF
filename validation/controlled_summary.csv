@@ -1,0 +1,11 @@
+dataset,model,accuracy,merges,mean_rules,rejected,runs
+controlled_recurring,Safe-Enhanced,0.62962963,248.66666667,5.00000000,109.66666667,3
+controlled_recurring,Safe-corrected,0.57222222,0.00000000,5.00000000,429.33333333,3
+controlled_recurring,Safe-merge-only,0.57654321,248.66666667,5.00000000,109.66666667,3
+controlled_recurring,Safe-original,0.57222222,0.00000000,5.00000000,429.33333333,3
+controlled_recurring,Safe-refresh-only,0.64629630,0.00000000,5.00000000,429.33333333,3
+controlled_stationary,Safe-Enhanced,0.83703704,248.66666667,5.00000000,109.66666667,3
+controlled_stationary,Safe-corrected,0.58765432,0.00000000,5.00000000,429.33333333,3
+controlled_stationary,Safe-merge-only,0.69074074,248.66666667,5.00000000,109.66666667,3
+controlled_stationary,Safe-original,0.58765432,0.00000000,5.00000000,429.33333333,3
+controlled_stationary,Safe-refresh-only,0.82037037,0.00000000,5.00000000,429.33333333,3
