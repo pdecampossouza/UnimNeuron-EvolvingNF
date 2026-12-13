@@ -142,7 +142,29 @@ exp_ablation.py
 
 The project maintainer gratefully acknowledges the student researchers whose careful reproduction attempts, independent debugging, experimental comparisons, and critical questioning identified the issues addressed in this review candidate. Their work is an essential part of this restoration. Technical corrections and student-led scientific extensions are distinguished throughout the project. Attribution of individual findings does not automatically imply article authorship, nor transfer ownership of independent student methods.
 
-Named acknowledgments, group-level credit and links to student repositories are prepared separately for review, pending confirmation of contributor authorization and the status of the original anonymous-review repository. The historical source remains available. No research extensions, student code, grades, private course records, or personal student identifiers are included here.
+### 🎓 Student team contributions
+
+Thank you to **all student teams** for your rigorous investigations, constructive criticism, reproducibility checks, and commitment to improving the model. The following acknowledgments use the original project team codes so that students can recognize their contributions without publishing individual identities.
+
+| Finding | Reported or corroborated by |
+| --- | --- |
+| BUG-001 — Safe merging restrictions and immediate candidate rejection | T01, T06, T07, T08, T11, T12, T14, T16+T29, T17, T19, T20, T26, T27, T28 |
+| BUG-002 — Incorrect merge-candidate identity after eviction | T16+T29, T19 |
+| BUG-003 — Inactive Safe configuration parameters | T01, T08, T11, T13, T14, T16+T29, T17, T19, T20, T27 |
+| BUG-004 — Drift-generator configuration | T06, T08, T11, T13, T14, T16+T29, T19, T20 |
+| BUG-005 — PA rule/consequent alignment | T05, T13, T18, T27 |
+| BUG-006 — Faithful representation of dynamic fuzzy operators | T18 |
+| BUG-007 — Causal feature normalization | T06, T07, T12, T13, T14, T17, T19, T27 |
+| BUG-008 — Inactive PA configuration parameters | T01, T13, T27 |
+| BUG-009 — Refresh of feature relevance in existing Safe rules | T01, T08, T11, T13, T17, T19, T26 |
+| BUG-010 — Missing experimental dependency/import | T11, T14, T17, T27 |
+| BUG-011 — Deterministic learner and unused random seed | T09, T17, T20 |
+| BUG-012 — Explicit RBF generator seeds | T06, T11, T12, T20 |
+| BUG-013 — Inactive PA merging parameter | T12 |
+
+**Recognition and scope.** T16+T29 denotes one joint project. These credits acknowledge reports and corroborations, not a claim that every group independently verified or implemented each correction. For BUG-001, T26 reported a related possibility of self-eviction rather than a direct merging test. The [technical correction catalog](docs/CORRECTIONS.md) distinguishes confirmed repairs, architectural decisions, and remaining validation. Student-led research extensions remain separate from this baseline.
+
+Individual names and student repository links are not included at this stage. No student code, grades, private assessment records, or personal student identifiers are published.
 
 ## 📖 Citation and license
 
