@@ -144,7 +144,7 @@ The project maintainer gratefully acknowledges the student researchers whose car
 
 ### 🎓 Student team contributions
 
-Thank you to **all student teams** for your rigorous investigations, constructive criticism, reproducibility checks, and commitment to improving the model. The following acknowledgments use the original project team codes so that students can recognize their contributions without publishing individual identities.
+Thank you to **all student teams** for your rigorous investigations, constructive criticism, reproducibility checks, and commitment to improving the model. The following acknowledgments use the original project team codes so that students can recognize their contributions without listing individual names in this documentation.
 
 | Finding | Reported or corroborated by |
 | --- | --- |
@@ -164,7 +164,27 @@ Thank you to **all student teams** for your rigorous investigations, constructiv
 
 **Recognition and scope.** T16+T29 denotes one joint project. These credits acknowledge reports and corroborations, not a claim that every group independently verified or implemented each correction. For BUG-001, T26 reported a related possibility of self-eviction rather than a direct merging test. The [technical correction catalog](docs/CORRECTIONS.md) distinguishes confirmed repairs, architectural decisions, and remaining validation. Student-led research extensions remain separate from this baseline.
 
-Individual names and student repository links are not included at this stage. No student code, grades, private assessment records, or personal student identifiers are published.
+### 🔗 Student research projects and public repositories
+
+These student-led repositories and branches document the investigations that helped motivate this audit and restoration. Please explore their work and give the original teams appropriate credit. The branch links lead to the teams' own projects; the snapshot links identify the public commits checked on 13 December 2026.
+
+| Team | Public project / branch | Research contribution |
+| --- | --- | --- |
+| **T05** | [UnimNeuron-EvolvingNF · `changes`](https://github.com/jp2oo5/UnimNeuron-EvolvingNF/tree/changes) · [snapshot](https://github.com/jp2oo5/UnimNeuron-EvolvingNF/tree/209bb3b758ef8e5fb20cddbc999ebb3ffec83f41) | PA rule/consequent alignment and an experiment-side deletion patch; independent research on minority-aware learning. |
+| **T09** | [T09-UnimNeuron · `main`](https://github.com/JoaoSilva042/T09-UnimNeuron/tree/main) · [snapshot](https://github.com/JoaoSilva042/T09-UnimNeuron/tree/ee735c4935b52e49d442d1fac9f4f3e5ea3aba3f) | Rule inactivity and proactive pruning; investigation of deterministic learner behavior and structural retention. |
+| **T14** | [dsm-t14 · `main`](https://github.com/pedrocorreia-lab/dsm-t14/tree/main) · [snapshot](https://github.com/pedrocorreia-lab/dsm-t14/tree/e7db59ea4887443eef8179a37f526aff083df9c9) | Drift-triggered structural responses, reproduction checks, candidate survival and experimental-protocol auditing. |
+| **T16+T29** | [UnimNeuron-EvolvingNF · `main`](https://github.com/marianasobrall/UnimNeuron-EvolvingNF/tree/main) · [snapshot](https://github.com/marianasobrall/UnimNeuron-EvolvingNF/tree/cf53fdfc2ab9a789cdb67e8b792f14c2e9507759) | Persistent rule identities, immediate self-eviction, blocked merging and comparative retention policies. |
+| **T19** | [UnimNeuron-T19 · `main`](https://github.com/FHunter2005/UnimNeuron-T19/tree/main) · [snapshot](https://github.com/FHunter2005/UnimNeuron-T19/tree/e02cebf955460d5d695bd4ebee69baa1401456) | Structural interpretability scorecard, rule-event instrumentation and identification of candidate-selection inconsistencies. |
+| **T20** | [DSM_T20 · `main`](https://github.com/uu324/DSM_T20/tree/main) · [snapshot](https://github.com/uu324/DSM_T20/tree/5cb22bc7782da5c10edc23693846014e239aa923) | Rule competition, ambiguity, local uncertainty and investigation of merging restrictions. |
+| **T26** | [DSM_T26 · `main`](https://github.com/constancalferreira/DSM_T26/tree/main) · [snapshot](https://github.com/constancalferreira/DSM_T26/tree/af6e879eff071f207e0377c3a7c6532cf52121c8) | Robustness under feature and label noise; identification of unrefreshed feature-relevance weights. |
+
+**Related student project:** T30 — [UnimNeuron-EvolvingNF-T30](https://github.com/LuCasRochA2023/UnimNeuron-EvolvingNF-T30) (selective rule evaluation for fraud detection). At the time of verification, its public `main` branch matched the historical baseline; the project-specific implementation could not be verified in that fork. It is listed to recognize the related research project, not as evidence of a correction incorporated here.
+
+These links are acknowledgments of independent student research, not a claim that the Enhanced implementation incorporates the teams' complete algorithms or that all their results have been independently reproduced. Alternative eviction, drift-triggered adaptation, semantic merging, class weighting, local learning and selective inference remain distinct student research directions. Credit for the findings is also given to teams whose project repositories are not publicly available or have not been verified; the table above is not an exhaustive list of contributors.
+
+The documentation uses team codes rather than listing individual names or student identifiers. Public project pages may identify their authors. No private assessment records or student source code are copied into this repository as part of these acknowledgments.
+
+**To all the student researchers: thank you for challenging the original implementation, making your experiments reproducible, and helping improve UnimNeuron. Your independent projects are an important part of its scientific evolution.**
 
 ## 📖 Citation and license
 
